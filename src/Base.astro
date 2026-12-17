@@ -1,0 +1,18 @@
+---
+import './theme.css';
+const { site, title, description = site.intro } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-site={site.look}>
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title ? `${title} | ${site.name}` : site.name}</title>
+<meta name="description" content={description} />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" />
+</head>
+<body>
+<header class="top"><nav class="w"><a class="brand" href="/">{site.name}</a><span>{site.nav.map((n) => <Fragment><a href={n.href}>{n.label}</a>{' '}</Fragment>)}</span></nav></header>
+<main><slot /></main>
+<footer class="w">{site.footer}</footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+---
+import Base from './Base.astro';
+const { site, title, description, date } = Astro.props;
+---
+<Base {site} {title} {description}><article><h1>{title}</h1><small>{date}</small><slot /></article></Base>

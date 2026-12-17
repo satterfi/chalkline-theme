@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+const { site, posts, topics } = Astro.props;
+const [first, ...rest] = posts;
+---
+<Base site={site}>
+  <section class="top"><div class="w hero"><h1>{site.headline}</h1><p>{site.intro}</p><a class="btn" href="#latest">Read the latest</a></div></section>
+  <div class="w">
+    {first && <a class="card feature" href={first.url}>{first.image ? <img class="pic" src={first.image} alt="" /> : <span class="pic" />}<div><small>{first.date}</small><h3>{first.title}</h3><p>{first.description}</p></div></a>}
+    <h2>Topics</h2>
+    <p class="topics">{topics.map((t) => <a href={t.url}>{t.name}</a>)}</p>
+    <h2 id="latest">Latest</h2>
+    <div class="grid">{rest.map((p) => <a class="card" href={p.url}>{p.image ? <img class="pic" src={p.image} alt="" loading="lazy" /> : <span class="pic" />}<div><small>{p.date}</small><h3>{p.title}</h3><p>{p.description}</p></div></a>)}</div>
+  </div>
+</Base>
