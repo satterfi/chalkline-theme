@@ -1,3 +1,14 @@
-{ "name": "site-theme", "version": "1.0.0", "type": "module",
-  "exports": { "./Base.astro": "./src/Base.astro", "./Landing.astro": "./src/Landing.astro", "./Post.astro": "./src/Post.astro" },
-  "peerDependencies": { "astro": ">=6" } }
+{
+  "name": "site-theme",
+  "version": "1.2.0",
+  "type": "module",
+  "exports": {
+    "./Base.astro": "./src/Base.astro",
+    "./Landing.astro": "./src/Landing.astro",
+    "./Post.astro": "./src/Post.astro",
+    "./Card.astro": "./src/Card.astro"
+  },
+  "peerDependencies": {
+    "astro": ">=6"
+  }
+}

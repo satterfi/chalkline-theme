@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+const { p, feature = false } = Astro.props;
+---
+<a class:list={['card', { feature }]} href={p.url}>
+  {p.image
+    ? <Image class="pic" src={p.image} alt="" widths={[400, 800, 1200]} sizes={feature ? '(min-width: 80rem) 40rem, 100vw' : '(min-width: 80rem) 20rem, (min-width: 40rem) 50vw, 100vw'} loading={feature ? 'eager' : 'lazy'} />
+    : <span class="pic" />}
+  <div><small>{p.date}</small><h3>{p.title}</h3><p>{p.description}</p></div>
+</a>

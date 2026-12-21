@@ -3,7 +3,7 @@ import './theme.css';
 const { site, title, description = site.intro } = Astro.props;
 ---
 <!doctype html>
-<html lang="en" data-site={site.look}>
+<html lang="en" data-site={site.look} style={Object.entries(site.style ?? {}).map(([k, v]) => `${k}:${v}`).join(";") || undefined}>
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title ? `${title} | ${site.name}` : site.name}</title>
