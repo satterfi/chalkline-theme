@@ -1,10 +1,24 @@
 ---
+/*
+  Card.astro: one article card (used in the landing grid and topic pages).
+  Props:
+    p        { title, description, date, url, image? }  image is an Astro image object
+    feature  true for the large featured card at the top of the home page
+*/
 import { Image } from 'astro:assets';
 const { p, feature = false } = Astro.props;
+
+// Posts without an image get generated cover art. The hue is derived from the
+// title, so the same post always gets the same colors.
+const hue = [...p.title].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 360;
 ---
 <a class:list={['card', { feature }]} href={p.url}>
   {p.image
-    ? <Image class="pic" src={p.image} alt="" widths={[400, 800, 1200]} sizes={feature ? '(min-width: 80rem) 40rem, 100vw' : '(min-width: 80rem) 20rem, (min-width: 40rem) 50vw, 100vw'} loading={feature ? 'eager' : 'lazy'} />
-    : <span class="pic" />}
+    /* Astro makes several sizes of the image at build time; the browser picks
+       the best one for the visitor's screen (srcset + sizes). */
+    ? <Image class="pic" src={p.image} alt="" widths={[400, 800, 1200]}
+        sizes={feature ? '(min-width: 80rem) 40rem, 100vw' : '(min-width: 80rem) 20rem, (min-width: 40rem) 50vw, 100vw'}
+        loading={feature ? 'eager' : 'lazy'} />
+    : <span class="pic art" style={`--h:${hue}`} />}
   <div><small>{p.date}</small><h3>{p.title}</h3><p>{p.description}</p></div>
 </a>

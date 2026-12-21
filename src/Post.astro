@@ -1,5 +1,16 @@
 ---
+/*
+  Post.astro: wrapper for a single article or page.
+  Props: site, title, description, date (already formatted text).
+  The article body is passed in through the slot.
+*/
 import Base from './Base.astro';
 const { site, title, description, date } = Astro.props;
 ---
-<Base {site} {title} {description}><article><h1>{title}</h1><small>{date}</small><slot /></article></Base>
+<Base {site} {title} {description}>
+  <article>
+    <h1>{title}</h1>
+    <small>{date}</small>
+    <slot />
+  </article>
+</Base>

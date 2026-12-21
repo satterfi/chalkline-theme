@@ -1,20 +1,93 @@
-:root{--cols:4;--page:80rem;--gap:1.5rem;--bg:#f7f8fa;--card:#fff;--ink:#131a2a;--soft:#586074;--hero:#141d33;--on:#fff;--accent:#ffd54a;--link:#2747b5;--head:'Space Grotesk',system-ui,sans-serif}
+/* ==========================================================================
+   site-theme styles
+   Every color, size and spacing value is a CSS variable, so a site can
+   override any of them from its site.json "style" setting (see README.md).
+   ========================================================================== */
+
+/* --- Default look ("mark": navy and yellow) and layout settings ----------- */
+:root{
+  --cols:4;        /* maximum number of article cards per row on wide screens */
+  --page:80rem;    /* maximum width of the page content */
+  --gap:1.5rem;    /* space between cards */
+  --bg:#f7f8fa;    /* page background */
+  --card:#fff;     /* card background */
+  --ink:#131a2a;   /* main text color */
+  --soft:#586074;  /* secondary text (dates, summaries) */
+  --hero:#141d33;  /* dark band behind the header, hero and footer */
+  --on:#fff;       /* text color on the dark band */
+  --accent:#ffd54a;/* highlight color: buttons, topic outlines */
+  --link:#2747b5;  /* link color */
+  --head:'Space Grotesk',system-ui,sans-serif; /* heading font */
+}
+
+/* --- Alternate look ("miami": teal and coral), chosen by site.json "look" -- */
 [data-site=miami]{--bg:#fbf7f2;--card:#fff;--ink:#12302f;--soft:#546b69;--hero:#0e4a50;--accent:#ff8a65;--link:#a8412a;--head:Fraunces,Georgia,serif}
-@media(prefers-color-scheme:dark){:root,[data-site=miami]{color-scheme:dark;--bg:#0f131b;--card:#181e29;--ink:#e9edf4;--soft:#a1abbd;--link:#ffc9a3}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 Inter,system-ui,sans-serif}
-h1,h2,h3,.brand{font-family:var(--head);line-height:1.1;text-wrap:balance}a{color:var(--link)}img{max-width:100%;height:auto}
-.w{width:min(var(--page),100% - 2.5rem);margin-inline:auto}
-.top{background:var(--hero);color:var(--on)}.top a{color:inherit;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding:1.25rem 0}nav span a{margin-right:1rem}.brand{font-weight:700}
-.hero{padding:4rem 0 7rem}.hero h1{font-size:clamp(2.6rem,8vw,5.5rem);max-width:14ch;margin:0 0 1rem}
-.hero p{max-width:34rem;opacity:.85}.btn{display:inline-block;background:var(--accent);color:#131a2a!important;font-weight:600;padding:.7rem 1.4rem;border-radius:99px}
+
+/* --- Dark mode: follows the visitor's device setting ---------------------- */
+@media(prefers-color-scheme:dark){
+  :root,[data-site=miami]{color-scheme:dark;--bg:#0f131b;--card:#181e29;--ink:#e9edf4;--soft:#a1abbd;--link:#ffc9a3}
+}
+
+/* --- Page basics ---------------------------------------------------------- */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:var(--head);line-height:1.1;text-wrap:balance}
+a{color:var(--link)}
+img{max-width:100%;height:auto}
+.w{width:min(var(--page),100% - 2.5rem);margin-inline:auto} /* centered content column */
+
+/* --- Header bar and landing-page hero -------------------------------------- */
+.top{background:var(--hero);color:var(--on)}
+.top a{color:inherit;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding:1.25rem 0}
+nav span a{margin-right:1rem}
+.brand{font-weight:700}
+.hero{padding:4rem 0 7rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.5rem);max-width:14ch;margin:0 0 1rem}
+.hero p{max-width:34rem;opacity:.85}
+.btn{display:inline-block;background:var(--accent);color:#131a2a!important;font-weight:600;padding:.7rem 1.4rem;border-radius:99px}
+
+/* --- Article cards ----------------------------------------------------------- */
 .card{display:block;background:var(--card);border-radius:1rem;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 8px 30px #0000001a;transition:transform .2s}
-a.card:hover{transform:translateY(-4px)}.card div{padding:1.25rem 1.5rem}.card p,.card small{color:var(--soft)}.card h3{margin:.25rem 0;font-size:1.3rem}
+a.card:hover{transform:translateY(-4px)}
+.card div{padding:1.25rem 1.5rem}
+.card p,.card small{color:var(--soft)}
+.card h3{margin:.25rem 0;font-size:1.3rem}
 .pic{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:linear-gradient(135deg,var(--hero),var(--accent))}
-.feature{margin-top:-4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}.feature .pic{height:100%}.feature h3{font-size:2rem}
+
+/* Generated cover art for posts without an image: --h (set per post from its
+   title) shifts the hue, so every post gets its own look with no photo needed. */
+.art{background:radial-gradient(circle at 18% 22%,hsl(var(--h) 75% 62%/.95),transparent 55%),radial-gradient(circle at 82% 72%,hsl(calc(var(--h) + 70) 75% 55%/.95),transparent 52%),var(--hero)}
+
+/* --- Layout of the featured card and the card grid ---------------------------- */
+.feature{margin-top:-4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.feature .pic{height:100%}
+.feature h3{font-size:2rem}
+/* Grid: as many columns as fit, never more than --cols, never narrower than 14rem */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(14rem,calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)))),1fr));gap:var(--gap)}
-.topics{display:flex;flex-wrap:wrap;gap:.75rem}.topics a{border:2px solid var(--accent);border-radius:99px;padding:.35rem 1.1rem;text-decoration:none;color:var(--ink)}
-h2{margin-top:3.5rem}footer{padding:3rem 0;color:var(--soft)}
-article{width:min(43rem,100% - 2.5rem);margin:3rem auto}article h1{font-size:clamp(2rem,6vw,3rem)}article pre,article table{display:block;overflow-x:auto}
+
+/* --- Topic chips and section headings ------------------------------------------ */
+.topics{display:flex;flex-wrap:wrap;gap:.75rem}
+.topics a{border:2px solid var(--accent);border-radius:99px;padding:.35rem 1.1rem;text-decoration:none;color:var(--ink)}
+h2{margin-top:3.5rem}
+
+/* --- Footer ----------------------------------------------------------------------- */
+.site-foot{background:var(--hero);color:var(--on);margin-top:5rem;padding:3rem 0 2rem}
+.site-foot a{color:inherit}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem}
+.foot-brand{font:700 1.4rem var(--head);margin:0 0 .5rem}
+.foot-blurb{opacity:.8;max-width:28rem;margin:0}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.foot-legal{border-top:1px solid #ffffff33;margin-top:2rem;padding-top:1.25rem;font-size:.85rem;opacity:.75}
+
+/* --- Single article page ------------------------------------------------------------ */
+article{width:min(43rem,100% - 2.5rem);margin:3rem auto}
+article h1{font-size:clamp(2rem,6vw,3rem)}
+article pre,article table{display:block;overflow-x:auto} /* wide code and tables scroll instead of breaking the page */
+article figure{margin:1.5rem 0}
+article figcaption{color:var(--soft);font-size:.85rem}
+
+/* --- Scroll effect: cards rise and fade in as they scroll into view.
+   Browsers without support, or visitors who prefer less motion, see plain cards. */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.grid .card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
 @keyframes rise{from{opacity:0;translate:0 4rem;scale:.94}to{opacity:1;translate:0;scale:1}}

@@ -8,3 +8,10 @@ Shared Astro theme. Customize a site in three levels, simplest first:
 
 Variables you can override: --cols --page --gap --bg --card --ink --soft --hero --on --accent --link --head
 To release a change: commit, then `git tag v1.x.0 && git push origin v1.x.0`, and bump the version in each site.
+
+## Footer
+In site.json, `footer` is an object: `{ "blurb": "...", "links": [{"label": "About", "href": "/about/"}], "legal": "..." }`.
+(A plain text footer from older versions still works.)
+
+## Posts without images
+They get generated cover art (colors come from the title), so no stock photo is needed.

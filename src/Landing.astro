@@ -1,11 +1,25 @@
 ---
+/*
+  Landing.astro: the whole home page.
+  Props:
+    site    site settings (name, headline, intro, ...)
+    posts   list of { title, description, date, url, image? }, featured post first
+    topics  list of { name, url } shown as chips
+*/
 import Base from './Base.astro';
 import Card from './Card.astro';
 const { site, posts, topics } = Astro.props;
-const [first, ...rest] = posts;
+const [first, ...rest] = posts; // first = featured card, rest = grid
 ---
 <Base site={site}>
-  <section class="top"><div class="w hero"><h1>{site.headline}</h1><p>{site.intro}</p><a class="btn" href="#latest">Read the latest</a></div></section>
+  <!-- Hero: big headline on the dark band -->
+  <section class="top">
+    <div class="w hero">
+      <h1>{site.headline}</h1>
+      <p>{site.intro}</p>
+      <a class="btn" href="#latest">Read the latest</a>
+    </div>
+  </section>
   <div class="w">
     {first && <Card p={first} feature />}
     <h2>Topics</h2>

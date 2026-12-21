@@ -1,18 +1,57 @@
 ---
-import './theme.css';
+/*
+  Base.astro: the page shell used by every page (header, footer, fonts, SEO tags).
+  Props:
+    site        the site's settings object (from the site's src/site.json)
+    title       page title (optional, the site name is added automatically)
+    description meta description for search engines (defaults to the site intro)
+*/
+import './theme.css'; // load the theme styles
 const { site, title, description = site.intro } = Astro.props;
+
+// Turn site.style (for example {"--cols":"3"}) into an inline style string so
+// each site can override theme variables without touching theme code.
+const overrides = Object.entries(site.style ?? {}).map(([k, v]) => `${k}:${v}`).join(';');
+
+// site.footer may be a plain string (old format) or an object (new format).
+const foot = typeof site.footer === 'string' ? { legal: site.footer } : (site.footer ?? {});
 ---
 <!doctype html>
-<html lang="en" data-site={site.look} style={Object.entries(site.style ?? {}).map(([k, v]) => `${k}:${v}`).join(";") || undefined}>
+<html lang="en" data-site={site.look} style={overrides || undefined}>
 <head>
-<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{title ? `${title} | ${site.name}` : site.name}</title>
-<meta name="description" content={description} />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} | ${site.name}` : site.name}</title>
+  <meta name="description" content={description} />
+  <!-- Web fonts: one stylesheet covering both looks -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" />
 </head>
 <body>
-<header class="top"><nav class="w"><a class="brand" href="/">{site.name}</a><span>{site.nav.map((n) => <Fragment><a href={n.href}>{n.label}</a>{' '}</Fragment>)}</span></nav></header>
-<main><slot /></main>
-<footer class="w">{site.footer}</footer>
+  <!-- Header: site name on the left, menu links on the right -->
+  <header class="top">
+    <nav class="w">
+      <a class="brand" href="/">{site.name}</a>
+      <span>{site.nav.map((n) => <Fragment><a href={n.href}>{n.label}</a>{' '}</Fragment>)}</span>
+    </nav>
+  </header>
+
+  <!-- Each page's own content goes here -->
+  <main><slot /></main>
+
+  <!-- Footer: about blurb, link list, legal line (all from site.json "footer") -->
+  <footer class="site-foot">
+    <div class="w">
+      <div class="foot-grid">
+        <div>
+          <p class="foot-brand">{site.name}</p>
+          {foot.blurb && <p class="foot-blurb">{foot.blurb}</p>}
+        </div>
+        {foot.links?.length > 0 && (
+          <ul class="foot-links">{foot.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+        )}
+      </div>
+      <p class="foot-legal">© {new Date().getFullYear()} {site.name}. {foot.legal}</p>
+    </div>
+  </footer>
 </body>
 </html>
