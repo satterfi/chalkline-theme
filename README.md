@@ -59,16 +59,9 @@ Commit and push, then `git tag v3.x.y && git push origin v3.x.0`. Change the ver
 <!-- What changed in each version of chalkline-theme. Newest goes on top. -->
 # Changelog
 
-## 3.0.1 (2026-12-22)
-- Long words and links wrap, so articles no longer scroll sideways on phones.
-- Card summaries stop at three lines.
-- Explore no longer repeats the featured article or anything in Latest.
-- Pages such as About and Contact can have their own search description.
+<!-- Pointer to the version history, kept in its own file -->
+## Version history
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
 
-## 3.0.0 (2026-12-22)
-Changes since 1.3.0:
-- Added the WordPress import and image report tools.
-- Added list pages, the tag cloud and the filter box.
-- Added the carousel, home page sections and overlapping featured card.
 - Moved page routing and content definitions into the theme.
 
