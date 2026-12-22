@@ -1,17 +1,54 @@
-# site-theme
-Shared Astro theme. Customize a site in three levels, simplest first:
+# Chalkline theme
 
-1. **site.json** (in the site repo): name, headline, intro, menu, footer, `look` (`mark` or `miami`), and `style`, a list of overrides.
-   Example: `"style": { "--cols": "3", "--accent": "#2fbf9b", "--page": "70rem" }`
-2. **Your own CSS**: add a file such as `src/custom.css` to the site and `import '../custom.css'` in a page.
-3. **Replace a piece**: copy a theme file (for example `Card.astro`) into the site and import your copy instead of the theme's.
+Chalkline: one shared theme and framework for static article sites built with Astro.
+A site is mostly a settings file (`src/site.json`) plus content. The theme adds
+the pages, so nothing is copied from site to site and nothing is hard-coded to one site.
 
-Variables you can override: --cols --page --gap --bg --card --ink --soft --hero --on --accent --link --head
-To release a change: commit, then `git tag v1.x.0 && git push origin v1.x.0`, and bump the version in each site.
+## What the theme builds for every site
+- Home page: featured article, topics, latest articles.
+- Article pages, category pages, tag pages.
+- **All-articles page** with a filter box (`/articles/` by default).
+- **Tag cloud page** (`/tags/` by default): bigger words are used on more articles.
+- Plain pages (About, Contact) and a 404 page.
+- Footer, header menu, dark mode, resized images, scroll effect.
+These pages are generated on every build, so WordPress "listing" pages are never stored as files.
 
-## Footer
-In site.json, `footer` is an object: `{ "blurb": "...", "links": [{"label": "About", "href": "/about/"}], "legal": "..." }`.
-(A plain text footer from older versions still works.)
+## Starting a new site (checklist)
+1. Create a GitHub repo with hyphens in the name, for example `theguyfrommiami-com`.
+2. Copy these files from an existing site: `package.json`, `astro.config.mjs`, `src/content.config.ts`,
+   `src/site.json`, `wrangler.jsonc`, `.github/workflows/import.yml`, `.gitignore`.
+3. Edit `src/site.json` (name, url, look, headline, menu, footer, routes, import) and `wrangler.jsonc` (name).
+4. Run `npm install`, then `npm run import` if moving from WordPress, or add posts by hand.
+5. Create the Cloudflare Worker from the repo: production branch `main`, build `npm run build`, deploy `npx wrangler deploy`.
 
-## Posts without images
-They get generated cover art (colors come from the title), so no stock photo is needed.
+## site.json settings
+| Setting | Meaning |
+| --- | --- |
+| `url` | the live address, used for canonical links |
+| `look` | `mark` (navy and yellow) or `miami` (teal and coral) |
+| `name`, `headline`, `intro` | site name and home page text |
+| `routes.posts` | where articles live: `post` gives `/post/<name>/`; `""` gives `/<name>/` |
+| `routes.categories`, `routes.tags` | where category and tag pages live |
+| `routes.tagCloud`, `routes.archive` | addresses of the tag cloud and all-articles pages; `""` turns a page off |
+| `homeCount` | how many articles the home page lists under the featured one |
+| `archive`, `tagCloud` | `title` and `intro` text of those two pages |
+| `nav`, `footer` | header menu, and footer blurb, links and legal line |
+| `style` | overrides, for example `{ "--cols": "3", "--accent": "#2fbf9b" }` |
+| `redirects` | old address to new address, for example `{ "/old-page": "/articles/" }` |
+| `import` | WordPress address, extra API addresses and which pages to import |
+
+Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --accent --link --head
+
+## Customizing beyond settings
+- **Your own CSS:** add a stylesheet to the site and import it in a page or layout.
+- **Replace a page:** create a file at the same address in the site's `src/pages/` (for example `src/pages/tags.astro`). The site's file wins.
+- **Replace a piece:** copy a theme component into the site and use your copy.
+
+## Tools (run from a site folder)
+- `npm run import` runs `chalkline-import`: copies posts, pages and images from WordPress. Run it once, before you edit posts.
+  It does not import WordPress listing pages. List the pages you want in `import.pages`.
+- `npm run images` runs `chalkline-images`: lists every image beside a post, with size and credit, as `image-report.csv`.
+
+## Releasing a change
+Commit and push, then `git tag v2.x.0 && git push origin v2.x.0`. Change the version in each site's
+`package.json`, run `npm install`, commit and push. Sites stay on the version they name until you change it.

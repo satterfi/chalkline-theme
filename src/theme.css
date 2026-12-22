@@ -1,5 +1,5 @@
 /* ==========================================================================
-   site-theme styles
+   chalkline styles
    Every color, size and spacing value is a CSS variable, so a site can
    override any of them from its site.json "style" setting (see README.md).
    ========================================================================== */
@@ -60,7 +60,7 @@ a.card:hover{transform:translateY(-4px)}
 .art{background:radial-gradient(circle at 18% 22%,hsl(var(--h) 75% 62%/.95),transparent 55%),radial-gradient(circle at 82% 72%,hsl(calc(var(--h) + 70) 75% 55%/.95),transparent 52%),var(--hero)}
 
 /* --- Layout of the featured card and the card grid ---------------------------- */
-.feature{margin-top:-4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr))}
 .feature .pic{height:100%}
 .feature h3{font-size:2rem}
 /* Grid: as many columns as fit, never more than --cols, never narrower than 14rem */
@@ -91,3 +91,23 @@ article figcaption{color:var(--soft);font-size:.85rem}
    Browsers without support, or visitors who prefer less motion, see plain cards. */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.grid .card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
 @keyframes rise{from{opacity:0;translate:0 4rem;scale:.94}to{opacity:1;translate:0;scale:1}}
+
+/* --- Added in 2.0: list pages, tag cloud, filter box ------------------------------ */
+[hidden]{display:none!important}                 /* make the filter box able to hide cards */
+.pagetitle{margin:2.5rem 0 .5rem;font-size:clamp(2rem,6vw,3.2rem)}
+.lead{max-width:44rem;color:var(--soft)}
+.filter{width:min(100%,26rem);margin:1.5rem 0;padding:.7rem 1rem;border:2px solid var(--accent);border-radius:99px;background:var(--card);color:var(--ink);font:inherit}
+.more{text-align:center;margin:2.5rem 0 0}
+/* Tag cloud: --w (0 to 1) is set per tag; bigger weight means bigger, bolder text */
+.cloud{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;line-height:1.2;margin:2rem 0}
+.cloud a{font-size:calc(.9rem + var(--w) * 1.9rem);opacity:calc(.65 + var(--w) * .35);color:var(--link);text-decoration:none}
+.cloud a:hover{text-decoration:underline;opacity:1}
+
+/* --- Added in 3.0: featured card overlap, carousel, home sections ------------------ */
+.w > .feature:first-child{margin-top:-4rem}      /* pull the featured card up over the header band */
+.carousel{margin-top:3.5rem}
+.carousel-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.carousel-head h2{margin:0}
+.carousel-btns button{border:2px solid var(--accent);background:var(--card);color:var(--ink);border-radius:99px;width:2.5rem;height:2.5rem;font-size:1.1rem;cursor:pointer;margin-left:.4rem}
+.rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding:1.25rem .25rem 1.5rem;margin-top:.5rem;scrollbar-width:thin}
+.rail .card{flex:0 0 min(82%,21rem);scroll-snap-align:start}

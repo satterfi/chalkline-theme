@@ -1,0 +1,35 @@
+---
+// A titled grid of article cards: used for categories, tags and the all-articles page.
+// Props: site, title, intro?, cards, chips? (topic links), filterable? (show a filter box)
+import Base from '../Base.astro';
+import Card from '../Card.astro';
+const { site, title, intro = '', cards, chips = [], filterable = false } = Astro.props;
+---
+<Base {site} {title} description={intro || undefined}>
+  <div class="w">
+    <h1 class="pagetitle">{title}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    {chips.length > 0 && <p class="topics">{chips.map((c) => <a href={c.url}>{c.name}</a>)}</p>}
+    {filterable && <input id="filter" class="filter" type="search" placeholder="Filter articles…" aria-label="Filter articles" />}
+    <div class="grid" id="cards">{cards.map((p) => <Card {p} />)}</div>
+    {filterable && <p id="none" hidden>No articles match.</p>}
+  </div>
+  {filterable && (
+    <script>
+      // Hide the cards whose text does not contain what was typed in the box.
+      const box = document.getElementById('filter');
+      const cards = [...document.querySelectorAll('#cards .card')];
+      const none = document.getElementById('none');
+      box?.addEventListener('input', () => {
+        const q = box.value.trim().toLowerCase();
+        let shown = 0;
+        for (const c of cards) {
+          const hit = !q || (c.textContent ?? '').toLowerCase().includes(q);
+          c.hidden = !hit;
+          if (hit) shown += 1;
+        }
+        if (none) none.hidden = shown > 0;
+      });
+    </script>
+  )}
+</Base>

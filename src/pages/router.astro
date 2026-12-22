@@ -1,0 +1,19 @@
+---
+// The single page file behind almost every address on the site.
+// getStaticPaths lists every address (see routes.mjs); the matching view then draws it.
+import site from 'virtual:chalkline-config';
+import { collectPages } from '../routes.mjs';
+import Landing from '../Landing.astro';
+import ListView from '../views/ListView.astro';
+import CloudView from '../views/CloudView.astro';
+import PostView from '../views/PostView.astro';
+import PageView from '../views/PageView.astro';
+
+export const getStaticPaths = collectPages;
+const props = Astro.props; // the data for this address, prepared by collectPages
+---
+{props.kind === 'home' && <Landing site={site} posts={props.posts} topics={props.topics} moreUrl={props.moreUrl} tagsUrl={props.tagsUrl} sections={props.sections} carousel={props.carousel} cloud={props.cloud} />}
+{props.kind === 'list' && <ListView site={site} {...props} />}
+{props.kind === 'cloud' && <CloudView site={site} {...props} />}
+{props.kind === 'post' && <PostView site={site} entry={props.entry} />}
+{props.kind === 'page' && <PageView site={site} entry={props.entry} />}

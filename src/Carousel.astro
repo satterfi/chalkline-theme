@@ -1,0 +1,42 @@
+---
+/*
+  Carousel.astro: a sideways-scrolling row of article cards. It scrolls by touch,
+  mouse wheel or the arrow buttons, and snaps to each card.
+  Props: title, cards (list of card objects), order ("random" shuffles them in the
+  browser on every page load; "latest" keeps the order given).
+  Without JavaScript it still works as a plain scrollable row.
+*/
+import Card from './Card.astro';
+const { title, cards, order = 'latest' } = Astro.props;
+---
+<section class="carousel" aria-label={title}>
+  <div class="carousel-head">
+    <h2>{title}</h2>
+    <span class="carousel-btns">
+      <button type="button" data-dir="-1" aria-label="Previous articles">←</button>
+      <button type="button" data-dir="1" aria-label="Next articles">→</button>
+    </span>
+  </div>
+  <div class="rail" data-carousel data-order={order} tabindex="0">
+    {cards.map((p) => <Card p={p} />)}
+  </div>
+</section>
+<script>
+  // Set up every carousel on the page.
+  for (const rail of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    // Random order: shuffle the cards (Fisher-Yates) and put them back in that order.
+    if (rail.dataset.order === 'random') {
+      const cards = [...rail.children];
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      for (const c of cards) rail.append(c);
+    }
+    // Arrow buttons scroll by about one screenful of cards.
+    const buttons = rail.closest('.carousel')?.querySelectorAll<HTMLElement>('[data-dir]') ?? [];
+    for (const b of buttons) {
+      b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: 'smooth' }));
+    }
+  }
+</script>

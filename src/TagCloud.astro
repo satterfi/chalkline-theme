@@ -1,0 +1,11 @@
+---
+// The tag cloud itself: a row of tag links whose size follows each tag's weight
+// (0 smallest to 1 biggest, worked out in routes.mjs). Used on the tag cloud page
+// and, when switched on, on the home page.
+const { tags } = Astro.props;
+---
+<p class="cloud">
+  {tags.map((t) => (
+    <a href={t.url} style={`--w:${t.weight.toFixed(2)}`} title={`${t.count} article${t.count === 1 ? '' : 's'}`}>{t.name}</a>
+  ))}
+</p>

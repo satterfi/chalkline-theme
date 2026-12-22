@@ -1,0 +1,82 @@
+// The theme's Astro "integration": the one thing a site adds to astro.config.mjs.
+//
+//   import chalkline from 'chalkline-theme';
+//   import site from './src/site.json';
+//   export default defineConfig({ site: site.url, integrations: [chalkline(site)] });
+//
+// It (1) fills in default settings, (2) makes the settings available to every
+// theme page, (3) adds the theme's pages to the site, and (4) sets up redirects.
+// A site can override any page by creating its own file at the same address
+// (for example src/pages/tags.astro); the site's own file always wins.
+import { fileURLToPath } from 'node:url';
+
+// Turns a path inside this package into an absolute file path.
+const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+
+// Defaults. Anything in the site's src/site.json replaces these.
+const DEFAULTS = {
+  look: 'mark',                 // "mark" (navy/yellow) or "miami" (teal/coral)
+  homeCount: 12,                // articles shown on the home page under the featured one
+  home: {
+    // Which blocks the home page shows, top to bottom. Available: featured, topics,
+    // carousel, tagCloud, latest. Keep "featured" first so it overlaps the header band.
+    sections: ['featured', 'topics', 'latest'],
+    carousel: { title: 'Explore', count: 10, order: 'random' }, // order: "random" or "latest"
+    tagCloud: { title: 'Popular tags', count: 30 },             // how many tags to show
+  },
+  routes: {
+    posts: 'post',              // /post/<name>/       use "" to put articles at /<name>/
+    categories: 'post/category',// /post/category/<name>/
+    tags: 'post/tag',           // /post/tag/<name>/
+    tagCloud: 'tags',           // /tags/              use "" to turn the page off
+    archive: 'articles',        // /articles/          use "" to turn the page off
+  },
+  archive: { title: 'Articles', intro: '' },
+  tagCloud: { title: 'Tags', intro: '' },
+  nav: [],
+  footer: {},
+  style: {},
+  redirects: {},
+};
+
+export default function chalkline(site) {
+  // Merge the site's settings over the defaults (routes are merged one by one).
+  const config = {
+    ...DEFAULTS, ...site,
+    routes: { ...DEFAULTS.routes, ...site.routes },
+    home: {
+      ...DEFAULTS.home, ...site.home,
+      carousel: { ...DEFAULTS.home.carousel, ...site.home?.carousel },
+      tagCloud: { ...DEFAULTS.home.tagCloud, ...site.home?.tagCloud },
+    },
+    archive: { ...DEFAULTS.archive, ...site.archive },
+    tagCloud: { ...DEFAULTS.tagCloud, ...site.tagCloud },
+  };
+  const VIRTUAL = 'virtual:chalkline-config';
+
+  return {
+    name: 'chalkline',
+    hooks: {
+      'astro:config:setup': ({ injectRoute, updateConfig }) => {
+        updateConfig({
+          // Old WordPress addresses that should forward to new ones.
+          redirects: config.redirects,
+          vite: {
+            // Process the theme's .astro and .mjs files like the site's own files.
+            ssr: { noExternal: ['chalkline-theme'] },
+            plugins: [{
+              // A tiny virtual file so theme pages can write: import site from 'virtual:chalkline-config'
+              name: 'chalkline-config',
+              resolveId: (id) => (id === VIRTUAL ? `\0${VIRTUAL}` : undefined),
+              load: (id) => (id === `\0${VIRTUAL}` ? `export default ${JSON.stringify(config)}` : undefined),
+            }],
+          },
+        });
+        // One catch-all page builds every address (home, articles, topics, tags,
+        // pages). The list of addresses is worked out in src/routes.mjs.
+        injectRoute({ pattern: '/[...path]', entrypoint: here('./pages/router.astro') });
+        injectRoute({ pattern: '/404', entrypoint: here('./pages/404.astro') });
+      },
+    },
+  };
+}

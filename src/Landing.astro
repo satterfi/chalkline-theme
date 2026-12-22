@@ -1,15 +1,27 @@
 ---
 /*
   Landing.astro: the whole home page.
+  The blocks below the header band are chosen and ordered by site.home.sections:
+  featured, topics, carousel, tagCloud, latest.
   Props:
-    site    site settings (name, headline, intro, ...)
-    posts   list of { title, description, date, url, image? }, featured post first
-    topics  list of { name, url } shown as chips
+    site      site settings (name, headline, intro, ...)
+    posts     list of { title, description, date, url, image? }, featured post first
+    topics    list of { name, url } shown as chips
+    sections  names of the blocks to show, in order
+    carousel  { title, order, cards } for the carousel block
+    cloud     { title, tags } for the home tag cloud block
+    moreUrl   address of the all-articles page (optional)
+    tagsUrl   address of the tag cloud page (optional)
 */
 import Base from './Base.astro';
 import Card from './Card.astro';
-const { site, posts, topics } = Astro.props;
-const [first, ...rest] = posts; // first = featured card, rest = grid
+import Carousel from './Carousel.astro';
+import TagCloud from './TagCloud.astro';
+const {
+  site, posts, topics, sections = ['featured', 'topics', 'latest'],
+  carousel = null, cloud = null, moreUrl = null, tagsUrl = null,
+} = Astro.props;
+const [first, ...rest] = posts; // first = featured card, rest = the "latest" grid
 ---
 <Base site={site}>
   <!-- Hero: big headline on the dark band -->
@@ -21,10 +33,32 @@ const [first, ...rest] = posts; // first = featured card, rest = grid
     </div>
   </section>
   <div class="w">
-    {first && <Card p={first} feature />}
-    <h2>Topics</h2>
-    <p class="topics">{topics.map((t) => <a href={t.url}>{t.name}</a>)}</p>
-    <h2 id="latest">Latest</h2>
-    <div class="grid">{rest.map((p) => <Card p={p} />)}</div>
+    {sections.map((name) => (
+      <Fragment>
+        {name === 'featured' && first && <Card p={first} feature />}
+        {name === 'topics' && (
+          <Fragment>
+            <h2>Topics</h2>
+            <p class="topics">{topics.map((t) => <a href={t.url}>{t.name}</a>)}</p>
+            {tagsUrl && <p><a href={tagsUrl}>Browse the tag cloud →</a></p>}
+          </Fragment>
+        )}
+        {name === 'carousel' && carousel && carousel.cards.length > 0 && <Carousel {...carousel} />}
+        {name === 'tagCloud' && cloud && cloud.tags.length > 0 && (
+          <Fragment>
+            <h2>{cloud.title}</h2>
+            <TagCloud tags={cloud.tags} />
+            {tagsUrl && <p><a href={tagsUrl}>All tags →</a></p>}
+          </Fragment>
+        )}
+        {name === 'latest' && (
+          <Fragment>
+            <h2 id="latest">Latest</h2>
+            <div class="grid">{rest.map((p) => <Card p={p} />)}</div>
+            {moreUrl && <p class="more"><a class="btn" href={moreUrl}>All articles</a></p>}
+          </Fragment>
+        )}
+      </Fragment>
+    ))}
   </div>
 </Base>
