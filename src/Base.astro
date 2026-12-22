@@ -39,19 +39,20 @@ const foot = typeof site.footer === 'string' ? { legal: site.footer } : (site.fo
   <main><slot /></main>
 
   <!-- Footer: about blurb, link list, legal line (all from site.json "footer") -->
-  <footer class="site-foot">
-    <div class="w">
-      <div class="foot-grid">
-        <div>
-          <p class="foot-brand">{site.name}</p>
-          {foot.blurb && <p class="foot-blurb">{foot.blurb}</p>}
-        </div>
-        {foot.links?.length > 0 && (
-          <ul class="foot-links">{foot.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-        )}
-      </div>
-      <p class="foot-legal">© {new Date().getFullYear()} {site.name}. {foot.legal}</p>
-    </div>
-  </footer>
+
+<footer class="site-foot">
+  <div class="w foot-row">
+    <p>© {new Date().getFullYear()} {site.name}. {foot.legal}</p>
+
+    {foot.links?.length > 0 && (
+      <ul class="foot-links">
+        {foot.links.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+</footer>
+
 </body>
 </html>
