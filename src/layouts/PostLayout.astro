@@ -4,13 +4,14 @@
   Props: site, title, description, date (already formatted text).
   The article body is passed in through the slot.
 */
-import Base from './Base.astro';
+import BaseLayout from './BaseLayout.astro';
+
 const { site, title, description, date } = Astro.props;
 ---
-<Base {site} {title} {description}>
+<BaseLayout {site} {title} {description}>
   <article>
     <h1>{title}</h1>
     <small>{date}</small>
     <slot />
   </article>
-</Base>
+</BaseLayout>

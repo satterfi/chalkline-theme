@@ -1,0 +1,14 @@
+---
+const { site } = Astro.props;
+---
+
+<header class="top">
+  <nav class="w">
+    <a class="brand" href="/">{site.name}</a>
+    <span>
+      {site.nav.map((n) => (
+        <Fragment><a href={n.href}>{n.label}</a>{' '}</Fragment>
+      ))}
+    </span>
+  </nav>
+</header>

@@ -1,0 +1,23 @@
+---
+const { site } = Astro.props;
+
+// site.footer may be a plain string (old format) or an object (new format).
+const foot =
+  typeof site.footer === 'string'
+    ? { legal: site.footer }
+    : (site.footer ?? {});
+---
+
+<footer class="site-foot">
+  <div class="w foot-row">
+    <p>© {new Date().getFullYear()} {site.name}. {foot.legal}</p>
+
+    {foot.links?.length > 0 && (
+      <ul class="foot-links">
+        {foot.links.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    )}
+  </div>
+</footer>

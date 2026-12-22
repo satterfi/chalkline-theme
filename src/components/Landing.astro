@@ -13,17 +13,19 @@
     moreUrl   address of the all-articles page (optional)
     tagsUrl   address of the tag cloud page (optional)
 */
-import Base from './Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from './Card.astro';
 import Carousel from './Carousel.astro';
 import TagCloud from './TagCloud.astro';
+
+
 const {
   site, posts, topics, sections = ['featured', 'topics', 'latest'],
   carousel = null, cloud = null, moreUrl = null, tagsUrl = null,
 } = Astro.props;
 const [first, ...rest] = posts; // first = featured card, rest = the "latest" grid
 ---
-<Base site={site}>
+<BaseLayout site={site}>
   <!-- Hero: big headline on the dark band -->
   <section class="top">
     <div class="w hero">
@@ -61,4 +63,4 @@ const [first, ...rest] = posts; // first = featured card, rest = the "latest" gr
       </Fragment>
     ))}
   </div>
-</Base>
+</BaseLayout>

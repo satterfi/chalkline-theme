@@ -2,14 +2,14 @@
 // The tag cloud page. Each tag's size follows its "weight" (0 smallest, 1 biggest),
 // worked out in routes.mjs from how many articles use the tag.
 const { site, title, intro = '', tags, topics = [] } = Astro.props;
-import Base from '../Base.astro';
-import TagCloud from '../TagCloud.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TagCloud from './TagCloud.astro';
 ---
-<Base {site} {title} description={intro || undefined}>
+<BaseLayout {site} {title} description={intro || undefined}>
   <div class="w">
     <h1 class="pagetitle">{title}</h1>
     {intro && <p class="lead">{intro}</p>}
     <TagCloud tags={tags} />
     {topics.length > 0 && (<><h2>Topics</h2><p class="topics">{topics.map((c) => <a href={c.url}>{c.name}</a>)}</p></>)}
   </div>
-</Base>
+</BaseLayout>
