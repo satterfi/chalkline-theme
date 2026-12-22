@@ -76,13 +76,12 @@ a.card:hover{transform:translateY(-4px)}
 h2{margin-top:3.5rem}
 
 /* --- Footer ----------------------------------------------------------------------- */
-.site-foot{background:var(--hero);color:var(--on);margin-top:5rem;padding:3rem 0 2rem}
+.site-foot{background:var(--hero);color:var(--on);margin-top:5rem;padding:1.5rem 0}
 .site-foot a{color:inherit}
-.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:2rem}
-.foot-brand{font:700 1.4rem var(--head);margin:0 0 .5rem}
-.foot-blurb{opacity:.8;max-width:28rem;margin:0}
-.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
-.foot-legal{border-top:1px solid #ffffff33;margin-top:2rem;padding-top:1.25rem;font-size:.85rem;opacity:.75}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem}
+.foot-row p{margin:0;font-size:.9rem;opacity:.8}
+.foot-links{display:flex;flex-wrap:wrap;gap:1.25rem;list-style:none;margin:0;padding:0}
+
 
 /* --- Single article page ------------------------------------------------------------ */
 article{width:min(43rem,100% - 2.5rem);margin:3rem auto}
