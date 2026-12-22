@@ -31,7 +31,10 @@ const posts = defineCollection({
 // Pages such as About and Contact only need a title.
 const pages = defineCollection({
   loader: glob({ pattern: '**/index.md', base: './src/content/pages', generateId }),
-  schema: z.object({ title: z.string() }),
+
+  // A page needs a title; the search engine description is optional.
+  schema: z.object({ title: z.string(), description: z.string().optional() }),  
+
 });
 
 export const collections = { posts, pages };
