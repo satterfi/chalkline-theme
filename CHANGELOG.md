@@ -1,0 +1,45 @@
+<!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
+# Changelog
+
+## 3.0.1 (2026-12-22)
+
+### Fixed
+- **Sideways scrolling on phones.** In `src/theme.css`, `overflow-wrap: break-word`
+  on `article` wraps long words, and `overflow-wrap: anywhere` on article links
+  lets long web addresses break at any character.
+- **Long, cut-off card summaries.** In `src/theme.css`, `-webkit-line-clamp: 3`
+  on `.card p` shows three lines and ends with an ellipsis. The stored summaries
+  are unchanged.
+- **Explore repeating Latest.** In `src/routes.mjs`, the carousel's pool was
+  `ordered.slice(1)`, which skipped only the featured article. It is now
+  `ordered.slice(1 + site.homeCount)`, which also skips the Latest articles.
+
+### Added
+- **Search descriptions for pages.** `src/content.mjs` now accepts an optional
+  `description` on pages, and `src/views/PageView.astro` passes it to
+  `Base.astro`. Pages without one use the site intro.
+
+## 3.0.0 (2026-12-22)
+Changes since 1.3.0.
+
+### Added
+- **One-line site setup.** `src/integration.mjs` fills in default settings,
+  adds the theme's pages and sets up redirects.
+- **Automatic pages.** `src/routes.mjs` lists every address from the content,
+  and `src/pages/router.astro` picks the matching view.
+- **Content rules.** `src/content.mjs` defines the fields posts and pages may
+  have. The build stops if one is wrong.
+- **Carousel.** `src/Carousel.astro` is a scrolling row with arrow buttons.
+  A small script shuffles the cards on each visit when the order is "random".
+- **Home page sections.** `src/Landing.astro` shows the blocks listed in
+  `home.sections` in `site.json`, in that order.
+- **Overlapping featured card.** A negative top margin in `src/theme.css`
+  pulls the card up over the dark header.
+- **Filter box.** `src/views/ListView.astro` hides cards that don't contain
+  the typed text.
+- **Tag cloud.** `src/routes.mjs` sizes each tag by how often it is used,
+  on a log scale so one popular tag doesn't dwarf the rest.
+- **WordPress import.** `bin/import.mjs` reads the WordPress API, converts
+  posts to Markdown and downloads their images.
+- **Image report.** `bin/image-report.mjs` lists every post image and its size
+  in a CSV file.
