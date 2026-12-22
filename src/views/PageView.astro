@@ -4,7 +4,10 @@ import { render } from 'astro:content';
 import Base from '../Base.astro';
 const { site, entry } = Astro.props;
 const { Content } = await render(entry);
+
+// Pass the page's description on; without one, Base uses the site intro.
 ---
-<Base {site} title={entry.data.title}>
+<Base {site} title={entry.data.title} description={entry.data.description}>
+
   <article><h1>{entry.data.title}</h1><Content /></article>
 </Base>
