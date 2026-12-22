@@ -63,8 +63,15 @@ export async function collectPages() {
   const ordered = lead ? [lead, ...posts.filter((p) => p !== lead)] : posts;
   const weighted = withWeights(tags);
   const h = site.home;
+
+  
   // Carousel: any article except the featured one, newest or randomly chosen.
-  const pool = ordered.slice(1);
+  
+    // Carousel: only articles that are not already the featured card or in Latest.
+  const pool = ordered.slice(1 + site.homeCount);
+
+
+  
   const carouselPosts = h.carousel.order === 'random' ? sample(pool, h.carousel.count) : pool.slice(0, h.carousel.count);
   // Home tag cloud: the most used tags, shown alphabetically.
   const homeTags = [...weighted].sort((a, b) => b.count - a.count).slice(0, h.tagCloud.count)
