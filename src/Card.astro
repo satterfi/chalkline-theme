@@ -20,5 +20,10 @@ const hue = [...p.title].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 360;
         sizes={feature ? '(min-width: 80rem) 40rem, 100vw' : '(min-width: 80rem) 20rem, (min-width: 40rem) 50vw, 100vw'}
         loading={feature ? 'eager' : 'lazy'} />
     : <span class="pic art" style={`--h:${hue}`} />}
-  <div><small>{p.date}</small><h3>{p.title}</h3><p>{p.description}</p></div>
+<div>
+  {feature && <span class="eyebrow">Featured</span>}
+  <small>{p.date}</small>
+  <h3>{p.title}</h3>
+  <p>{p.description}</p>
+</div>
 </a>

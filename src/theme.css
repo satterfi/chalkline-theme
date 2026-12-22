@@ -42,7 +42,7 @@ img{max-width:100%;height:auto}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;padding:1.25rem 0}
 nav span a{margin-right:1rem}
 .brand{font-weight:700}
-.hero{padding:4rem 0 7rem}
+.hero{padding:4rem 0 5.5rem}
 .hero h1{font-size:clamp(2.6rem,8vw,5.5rem);max-width:14ch;margin:0 0 1rem}
 .hero p{max-width:34rem;opacity:.85}
 .btn{display:inline-block;background:var(--accent);color:#131a2a!important;font-weight:600;padding:.7rem 1.4rem;border-radius:99px}
@@ -53,6 +53,10 @@ a.card:hover{transform:translateY(-4px)}
 .card div{padding:1.25rem 1.5rem}
 .card p,.card small{color:var(--soft)}
 .card h3{margin:.25rem 0;font-size:1.3rem}
+.eyebrow{display:block;text-transform:uppercase;letter-spacing:.12em;
+  font-size:.75rem;font-weight:700;color:var(--link);margin-bottom:.35rem}
+
+
 .pic{aspect-ratio:16/9;width:100%;object-fit:cover;display:block;background:linear-gradient(135deg,var(--hero),var(--accent))}
 
 /* Generated cover art for posts without an image: --h (set per post from its
