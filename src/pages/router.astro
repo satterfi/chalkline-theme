@@ -3,11 +3,14 @@
 // getStaticPaths lists every address (see routes.mjs); the matching view then draws it.
 import site from 'virtual:chalkline-config';
 import { collectPages } from '../routes.mjs';
-import Landing from '../Landing.astro';
-import ListView from '../views/ListView.astro';
-import CloudView from '../views/CloudView.astro';
-import PostView from '../views/PostView.astro';
-import PageView from '../views/PageView.astro';
+
+
+import Landing from '../components/Landing.astro';
+import ListView from '../components/ListView.astro';
+import CloudView from '../components/CloudView.astro';
+import PostView from '../components/PostView.astro';
+import PageView from '../components/PageView.astro';
+
 
 export const getStaticPaths = collectPages;
 const props = Astro.props; // the data for this address, prepared by collectPages

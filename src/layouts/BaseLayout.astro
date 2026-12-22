@@ -1,20 +1,26 @@
 ---
 /*
-  Base.astro: the page shell used by every page (header, footer, fonts, SEO tags).
+  BaseLayout.astro: the page shell used by every page (header, footer, fonts, SEO tags).
   Props:
     site        the site's settings object (from the site's src/site.json)
     title       page title (optional, the site name is added automatically)
     description meta description for search engines (defaults to the site intro)
 */
-import './theme.css'; // load the theme styles
+
+
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+
 const { site, title, description = site.intro } = Astro.props;
 
 // Turn site.style (for example {"--cols":"3"}) into an inline style string so
 // each site can override theme variables without touching theme code.
 const overrides = Object.entries(site.style ?? {}).map(([k, v]) => `${k}:${v}`).join(';');
 
-// site.footer may be a plain string (old format) or an object (new format).
-const foot = typeof site.footer === 'string' ? { legal: site.footer } : (site.footer ?? {});
+
+
 ---
 <!doctype html>
 <html lang="en" data-site={site.look} style={overrides || undefined}>
@@ -27,32 +33,13 @@ const foot = typeof site.footer === 'string' ? { legal: site.footer } : (site.fo
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" />
 </head>
 <body>
-  <!-- Header: site name on the left, menu links on the right -->
-  <header class="top">
-    <nav class="w">
-      <a class="brand" href="/">{site.name}</a>
-      <span>{site.nav.map((n) => <Fragment><a href={n.href}>{n.label}</a>{' '}</Fragment>)}</span>
-    </nav>
-  </header>
+
+  <Header {site} />
 
   <!-- Each page's own content goes here -->
   <main><slot /></main>
-
-  <!-- Footer: about blurb, link list, legal line (all from site.json "footer") -->
-
-<footer class="site-foot">
-  <div class="w foot-row">
-    <p>© {new Date().getFullYear()} {site.name}. {foot.legal}</p>
-
-    {foot.links?.length > 0 && (
-      <ul class="foot-links">
-        {foot.links.map((l) => (
-          <li><a href={l.href}>{l.label}</a></li>
-        ))}
-      </ul>
-    )}
-  </div>
-</footer>
+  
+  <Footer {site} />
 
 </body>
 </html>

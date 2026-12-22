@@ -1,6 +1,6 @@
 // Works out every address the site should have, and the data each page needs.
 // Called by pages/router.astro. Adding a new kind of page means adding it here
-// and a matching view in src/views/.
+// and a matching view in src/components/.
 import { getCollection } from 'astro:content';
 import site from 'virtual:chalkline-config';
 import { allPosts, addr, slug, tagName, urlFor, toCard } from './lib.mjs';

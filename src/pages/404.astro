@@ -1,9 +1,10 @@
 ---
 // The "page not found" page. Cloudflare shows it for any unknown address.
 import site from 'virtual:chalkline-config';
-import Base from '../Base.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
 import { urlFor } from '../lib.mjs';
 ---
-<Base {site} title="Page not found">
+<BaseLayout {site} title="Page not found">
   <div class="w"><h1>Page not found</h1><p><a href={site.routes.archive ? urlFor.archive() : '/'}>Browse all articles</a></p></div>
-</Base>
+</BaseLayout>

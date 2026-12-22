@@ -1,5 +1,11 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
+## 3.1.0 (2026-12-22)
+
+### Changed
+
+- **Conventional Astro layout.** Components moved to `src/components/`, layouts to `src/layouts/`, and styles to `src/styles/global.css`. Header and Footer were split out of the old `Base.astro` into `src/components/Header.astro` and `src/components/Footer.astro`. No site configuration changes required; old export names remain as compatibility aliases.
+
 
 ## 3.0.1 (2026-12-22)
 

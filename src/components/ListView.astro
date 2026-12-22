@@ -1,11 +1,14 @@
 ---
 // A titled grid of article cards: used for categories, tags and the all-articles page.
 // Props: site, title, intro?, cards, chips? (topic links), filterable? (show a filter box)
-import Base from '../Base.astro';
-import Card from '../Card.astro';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from './Card.astro';
+
+
 const { site, title, intro = '', cards, chips = [], filterable = false } = Astro.props;
 ---
-<Base {site} {title} description={intro || undefined}>
+<BaseLayout {site} {title} description={intro || undefined}>
   <div class="w">
     <h1 class="pagetitle">{title}</h1>
     {intro && <p class="lead">{intro}</p>}
@@ -32,4 +35,4 @@ const { site, title, intro = '', cards, chips = [], filterable = false } = Astro
       });
     </script>
   )}
-</Base>
+</BaseLayout>

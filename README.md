@@ -32,7 +32,7 @@ These pages are generated on every build, so WordPress "listing" pages are never
 | `routes.tagCloud`, `routes.archive` | addresses of the tag cloud and all-articles pages; `""` turns a page off |
 | `homeCount` | how many articles the home page lists under the featured one |
 | `archive`, `tagCloud` | `title` and `intro` text of those two pages |
-| `nav`, `footer` | header menu, and footer blurb, links and legal line |
+| `nav`, `footer` | header menu, and footer links and legal line |
 | `style` | overrides, for example `{ "--cols": "3", "--accent": "#2fbf9b" }` |
 | `redirects` | old address to new address, for example `{ "/old-page": "/articles/" }` |
 | `import` | WordPress address, extra API addresses and which pages to import |

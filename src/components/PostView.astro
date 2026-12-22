@@ -2,13 +2,15 @@
 // One article page. The article text itself is converted from Markdown by render().
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
-import Post from '../Post.astro';
+import PostLayout from '../layouts/PostLayout.astro';
+
+
 import { day, tagName, urlFor } from '../lib.mjs';
 const { site, entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, updated, description, categories, tags, image, imageAlt, imageCredit } = entry.data;
 ---
-<Post {site} {title} {description} date={day(date)}>
+<PostLayout {site} {title} {description} date={day(date)}>
   {updated && <p><small>Updated {day(updated)}</small></p>}
   <!-- Category and tag links -->
   <p class="topics">
@@ -23,4 +25,4 @@ const { title, date, updated, description, categories, tags, image, imageAlt, im
     </figure>
   )}
   <Content />
-</Post>
+</PostLayout>
