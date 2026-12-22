@@ -111,3 +111,17 @@ article figcaption{color:var(--soft);font-size:.85rem}
 .carousel-btns button{border:2px solid var(--accent);background:var(--card);color:var(--ink);border-radius:99px;width:2.5rem;height:2.5rem;font-size:1.1rem;cursor:pointer;margin-left:.4rem}
 .rail{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding:1.25rem .25rem 1.5rem;margin-top:.5rem;scrollbar-width:thin}
 .rail .card{flex:0 0 min(82%,21rem);scroll-snap-align:start}
+
+
+/* Let long words and web addresses wrap, so articles don't scroll sideways on phones */
+article { overflow-wrap: break-word; }   /* wrap a long word only when it can't fit */
+article a { overflow-wrap: anywhere; }   /* links may break at any character */
+
+/* Keep card summaries to three lines, ending in an ellipsis */
+.card p {
+  display: -webkit-box;          /* box type that line clamping requires */
+  -webkit-box-orient: vertical;  /* stack the lines from top to bottom */
+  -webkit-line-clamp: 3;         /* show no more than three lines */
+  overflow: hidden;              /* hide the rest */
+}
+
