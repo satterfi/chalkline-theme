@@ -50,5 +50,8 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
 - `npm run images` runs `chalkline-images`: lists every image beside a post, with size and credit, as `image-report.csv`.
 
 ## Releasing a change
-Commit and push, then `git tag v2.x.0 && git push origin v2.x.0`. Change the version in each site's
+Commit and push, then `git tag v3.x.y && git push origin v3.x.0`. Change the version in each site's
 `package.json`, run `npm install`, commit and push. Sites stay on the version they name until you change it.
+
+## CHANGELOG
+
