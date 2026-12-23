@@ -1,6 +1,6 @@
 {
   "name": "chalkline-theme",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Shared Astro theme and framework for static article sites",
   "type": "module",
   "exports": {
@@ -15,6 +15,7 @@
     "./Post.astro": "./src/layouts/PostLayout.astro"
   },
   "bin": {
+    "chalkline-new": "./bin/new-site.mjs",
     "chalkline-import": "./bin/import.mjs",
     "chalkline-images": "./bin/image-report.mjs"
   },

@@ -13,13 +13,52 @@ the pages, so nothing is copied from site to site and nothing is hard-coded to o
 - Footer, header menu, dark mode, resized images, scroll effect.
 These pages are generated on every build, so WordPress "listing" pages are never stored as files.
 
-## Starting a new site (checklist)
-1. Create a GitHub repo with hyphens in the name, for example `theguyfrommiami-com`.
-2. Copy these files from an existing site: `package.json`, `astro.config.mjs`, `src/content.config.ts`,
-   `src/site.json`, `wrangler.jsonc`, `.github/workflows/import.yml`, `.gitignore`.
-3. Edit `src/site.json` (name, url, look, headline, menu, footer, routes, import) and `wrangler.jsonc` (name).
-4. Run `npm install`, then `npm run import` if moving from WordPress, or add posts by hand.
-5. Create the Cloudflare Worker from the repo: production branch `main`, build `npm run build`, deploy `npx wrangler deploy`.
+## Start a new site
+
+You need a GitHub account, a Cloudflare account and, for your own address, a domain added to
+Cloudflare. The commands run in a GitHub Codespace, or on any computer with Node 22.12 or newer and Git.
+
+### 1. Create the site
+1. On GitHub, create a repo named after your domain with hyphens (`mysite-com`). Check **Add a README**.
+2. Open it in a Codespace (**Code > Codespaces > Create**) and run, using your own domain:
+
+```bash
+# Copy the starter into this folder and fill in your domain
+npx --yes --package=github:satterfi/chalkline-theme#v3.2.0 chalkline-new . mysite.com
+# Install, then check that the site builds
+npm install && npm run build
+# Save to main, then create the dev branch for your edits
+git add -A && git commit -m "Start site" && git push
+git switch -c dev && git push -u origin dev
+```
+
+To preview while editing, run `npm run dev` and open the address it shows.
+
+### 2. Make it yours (on `dev`)
+- `src/site.json`: site name, headline, intro, menu, footer and colors (table below).
+- `src/content/pages/about/index.md` and `contact/index.md`: your own text.
+- **New article:** copy the `src/content/posts/welcome` folder, rename it (the name becomes the web
+  address) and edit its `index.md`. Put pictures in the same folder and link them as `![description](./photo.jpg)`.
+  A card picture is set with `image: "./photo.jpg"`. Give only one article `featured: true`.
+  Delete `welcome` once you have your own.
+
+### 3. Publish with Cloudflare
+1. **Workers & Pages > Create**, then import your GitHub repo.
+2. Use the Worker name `mysite-com` (it must match `wrangler.jsonc`), production branch `main`,
+   build command `npm run build`, deploy command `npx wrangler deploy`.
+3. Check the `workers.dev` address, then add `www.mysite.com` under the Worker's domain settings.
+
+To publish later changes: open a pull request with **base: main**, **compare: dev**, and merge it.
+
+## Move a WordPress site
+Do steps 1 and 2 first, and keep WordPress online until you have checked every picture.
+1. Add to `src/site.json` (put a comma after the entry before it):
+   `"import": { "wordpress": "https://www.mysite.com", "pages": ["about", "contact"] }`
+2. Run `npx chalkline-import --force`. **This replaces all posts and pages**, including the sample ones.
+3. Run `npm run build`. Then search for pictures left behind; this should print nothing:
+   `grep -rn "wp-content" src/content`
+4. Commit, publish and check the site before pointing your domain at Cloudflare.
+   If your old uploads are in another folder, add `"uploadFolders": ["/old"]` to `import` and repeat.
 
 ## site.json settings
 | Setting | Meaning |
@@ -45,23 +84,21 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
 - **Replace a piece:** copy a theme component into the site and use your copy.
 
 ## Tools (run from a site folder)
-- `npm run import` runs `chalkline-import`: copies posts, pages and images from WordPress. Run it once, before you edit posts.
-  It does not import WordPress listing pages. List the pages you want in `import.pages`.
-- `npm run images` runs `chalkline-images`: lists every image beside a post, with size and credit, as `image-report.csv`.
+- `npx chalkline-new <folder> <domain>` copies the starter site. It never overwrites files.
+- `npx chalkline-import` copies posts, pages and images from WordPress. It stops if content exists
+  unless you add `--force`. It skips WordPress listing pages, which the theme generates.
+- `npm run images` lists every image beside a post, with size and credit, in `image-report.csv`.
 
-## Releasing a change
-Commit and push, then `git tag v3.x.y && git push origin v3.x.0`. Change the version in each site's
-`package.json`, run `npm install`, commit and push. Sites stay on the version they name until you change it.
+## Update a site to a newer theme
+On `dev`, change the number after `#` in `package.json`, run `npm install && npm run build`,
+commit, push and merge into `main`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
+## Release a new theme version (theme maintainers)
+1. Set `"version"` in `package.json`, the version in `starter/package.json` and in the `npx` command
+   above, and add a `CHANGELOG.md` entry.
+2. Merge into `main`, then tag it:
 
-
-
-<!-- What changed in each version of chalkline-theme. Newest goes on top. -->
-# Changelog
-
-<!-- Pointer to the version history, kept in its own file -->
-## Version history
-See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
-
-- Moved page routing and content definitions into the theme.
-
+```bash
+git switch main && git pull
+git tag v3.x.y && git push origin v3.x.y
+```

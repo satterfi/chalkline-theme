@@ -1,0 +1,18 @@
+{
+  "_about": "Settings for this site. Names starting with _ are notes; the theme ignores them.",
+  "url": "https://www.example.com",
+  "_look": "\"mark\" (navy and yellow) or \"miami\" (teal and coral)",
+  "look": "mark",
+  "name": "My Site",
+  "headline": "Your headline here.",
+  "intro": "One sentence saying what this site is about.",
+  "_homeCount": "Number of articles under Latest",
+  "homeCount": 4,
+  "nav": [
+    { "label": "Articles", "href": "/articles/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
+  "footer": { "legal": "All rights reserved.", "links": [{ "label": "Contact", "href": "/contact/" }] },
+  "home": { "sections": ["featured", "topics", "latest"] }
+}
