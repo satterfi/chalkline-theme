@@ -26,6 +26,7 @@ const overrides = Object.entries(site.style ?? {}).map(([k, v]) => `${k}:${v}`).
 <html lang="en" data-site={site.look} style={overrides || undefined}>
 <head>
   <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
+
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title ? `${title} | ${site.name}` : site.name}</title>
