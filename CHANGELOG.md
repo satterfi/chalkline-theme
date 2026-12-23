@@ -2,6 +2,10 @@
 # Changelog
 
 <!-- Fixes to the WordPress import tool -->
+## 3.2.0 (2026-12-23)
+- Added a generic starter site (`starter/`) and the `chalkline-new` command to copy it.
+- Rewrote the README with complete setup, WordPress, update and release steps.
+
 ## 3.1.1 (2026-12-22)
 - The import stops if posts or pages already exist, unless run with `--force`.
 - WordPress is read before anything is deleted.
