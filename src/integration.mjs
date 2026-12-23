@@ -9,6 +9,7 @@
 // A site can override any page by creating its own file at the same address
 // (for example src/pages/tags.astro); the site's own file always wins.
 import { fileURLToPath } from 'node:url';
+import { appendFile } from 'node:fs/promises';
 
 // Turns a path inside this package into an absolute file path.
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -82,6 +83,12 @@ export default function chalkline(site) {
         injectRoute({ pattern: '/feed.xml', entrypoint: here('./pages/feed.xml.mjs') });
         injectRoute({ pattern: '/sitemap.xml', entrypoint: here('./pages/sitemap.xml.mjs') });
         injectRoute({ pattern: '/robots.txt', entrypoint: here('./pages/robots.txt.mjs') });
+      },
+
+      // WordPress served the feed at /feed/. A real 301 (not a meta-refresh
+      // page) so feed readers follow it: Cloudflare reads _redirects.
+      'astro:build:done': async ({ dir }) => {
+        await appendFile(new URL('_redirects', dir), '/feed /feed.xml 301\n');
       },
     },
   };
