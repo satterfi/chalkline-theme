@@ -77,6 +77,16 @@ export default function chalkline(site) {
         // pages). The list of addresses is worked out in src/routes.mjs.
         injectRoute({ pattern: '/[...path]', entrypoint: here('./pages/router.astro') });
         injectRoute({ pattern: '/404', entrypoint: here('./pages/404.astro') });
+
+                // Feed, sitemap and robots.txt, generated from the same content.
+        injectRoute({ pattern: '/feed.xml', entrypoint: here('./pages/feed.xml.mjs') });
+        injectRoute({ pattern: '/sitemap.xml', entrypoint: here('./pages/sitemap.xml.mjs') });
+        injectRoute({ pattern: '/robots.txt', entrypoint: here('./pages/robots.txt.mjs') });
+
+
+
+
+        
       },
     },
   };
