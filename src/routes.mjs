@@ -57,7 +57,8 @@ export async function collectPages() {
 
 // Topic chips (categories) used on several pages. The count is the
 // number of articles in the category; components show it when the
-// site's showCounts setting is true.const topics = categories.map((c) => ({
+// site's showCounts setting is true.
+const topics = categories.map((c) => ({
   name: c.name,
   count: c.count,
   url: urlFor.category(c.name),
