@@ -10,6 +10,7 @@
     "./Header.astro": "./src/components/Header.astro",
     "./Footer.astro": "./src/components/Footer.astro",
     "./Card.astro": "./src/components/Card.astro",
+    "./TopicChips.astro": "./src/components/TopicChips.astro",
     "./Base.astro": "./src/layouts/BaseLayout.astro",
     "./Landing.astro": "./src/components/Landing.astro",
     "./Post.astro": "./src/layouts/PostLayout.astro"
