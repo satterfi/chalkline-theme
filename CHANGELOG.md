@@ -2,7 +2,18 @@
 # Changelog
 
 
+
 ## 3.3.1 (2026-12-22)
+
+### Fixed
+
+- Fixed a syntax error in `src/routes.mjs` introduced with topic counters in 3.3.0. The `const topics` declaration had been placed on the same line as a comment, so it was commented out and builds failed.
+
+
+
+
+
+## 3.3.0 (2026-12-22)
 
 ### Added
 
