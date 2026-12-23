@@ -15,9 +15,9 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 // Defaults. Anything in the site's src/site.json replaces these.
 const DEFAULTS = {
-  showCounts: true,             // true shows the topics/tags counts for each, while false disables them
   look: 'mark',                 // "mark" (navy/yellow) or "miami" (teal/coral)
   homeCount: 12,                // articles shown on the home page under the featured one
+  showCounts: true,             // show article counts beside categories and tags; set false in site.json to hide them
   home: {
     // Which blocks the home page shows, top to bottom. Available: featured, topics,
     // carousel, tagCloud, latest. Keep "featured" first so it overlaps the header band.
