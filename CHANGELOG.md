@@ -1,7 +1,36 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.4.0 (2026-12-23)
 
+### Added
+
+- **RSS feed, sitemap and robots.txt for every site.** The theme now
+  generates `/feed.xml` (newest 20 articles), `/sitemap.xml` (every page
+  address, from the same route list that builds the site) and
+  `/robots.txt` (allows indexing, points at the sitemap). Every page
+  advertises the feed in its head so feed readers can find it. Nothing to
+  configure; name, address and intro come from `site.json`. Note the feed
+  address is `/feed.xml`, not WordPress's `/feed/`.
+
+### Changed
+
+- The 404 page heading and browser-tab title now read
+  "404 - Page not found".
+
+## 3.3.5 (2026-12-22)
+
+### Fixed
+
+- Topic counters working release after the broken 3.3.0/3.3.1 builds:
+  `routes.mjs` syntax, missing frontmatter delimiters in `TopicChips.astro`
+  and `TagCloud.astro`, and a default empty tag list in `TagCloud`.
+  Versions 3.3.2–3.3.4 were intermediate fixes and should not be used.
+
+
+
+
+  
 
 ## 3.3.1 (2026-12-22)
 
