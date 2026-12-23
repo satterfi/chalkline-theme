@@ -1,11 +1,40 @@
+/*
+  TagCloud.astro: tag links whose size follows each tag's weight.
+
+  The weight is worked out in src/routes.mjs: tags used by more articles
+  get a larger weight and therefore larger text. This component is used
+  on the home page and on the full tags page.
+
+  Props:
+    tags      list of { name, count, url, weight }
+              name   tag name shown to the visitor
+              count  number of articles using that tag
+              url    tag page address
+              weight 0 (smallest) to 1 (biggest), used for font size
+
+    showCount true shows the article count in parentheses, for example
+              "privacy (7)". False shows only the tag name.
+              The value comes from site.json "showCounts" and defaults
+              to true in src/integration.mjs.
+*/
+
+const { tags, showCount = true } = Astro.props;
 ---
-// The tag cloud itself: a row of tag links whose size follows each tag's weight
-// (0 smallest to 1 biggest, worked out in routes.mjs). Used on the tag cloud page
-// and, when switched on, on the home page.
-const { tags } = Astro.props;
----
+
 <p class="cloud">
   {tags.map((t) => (
-    <a href={t.url} style={`--w:${t.weight.toFixed(2)}`} title={`${t.count} article${t.count === 1 ? '' : 's'}`}>{t.name}</a>
+    <a
+      href={t.url}
+      style={`--w:${t.weight.toFixed(2)}`}
+      title={`${t.count} article${t.count === 1 ? '' : 's'}`}
+      aria-label={
+        showCount
+          ? `${t.name}, ${t.count} article${t.count === 1 ? '' : 's'}`
+          : t.name
+      }
+    >
+      {t.name}
+      {showCount && <span class="count">({t.count})</span>}
+    </a>
   ))}
 </p>
