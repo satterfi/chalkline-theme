@@ -1,7 +1,8 @@
 // feed.xml.mjs: RSS feed of the newest articles, at /feed.xml.
 // Injected by the theme integration (src/integration.mjs); sites do not
-// create this file. WordPress served the feed at /feed/, so a site coming
-// from WordPress should redirect /feed to /feed.xml in site.json.
+// create this file. WordPress served the feed at /feed/; the integration
+// generates a _redirects 301 from /feed to /feed.xml at build time.
+
 import site from 'virtual:chalkline-config';
 import { allPosts, urlFor } from '../lib.mjs';
 
