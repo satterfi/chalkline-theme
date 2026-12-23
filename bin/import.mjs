@@ -7,12 +7,14 @@
 //     "wordpress": "https://www.example.com",        the WordPress site to read (required)
 //     "extraApiBases": ["https://www.example.com/wp2/wp-json/wp/v2/"],  other API addresses to try (optional)
 //     "pages": ["about", "contact"]                  which WordPress pages to import (optional; default all)
+//     "uploadFolders": ["/old"]                      extra folders to search for images (optional)
 //   }
 // It writes:
 //   src/content/posts/<name>/index.md   one folder per article, images beside it
 //   src/content/pages/<name>/index.md   the chosen pages, such as About
-// WARNING: it deletes and rebuilds all posts and pages, so use it only before
-// you begin editing articles in GitHub. Skip WordPress "listing" pages (article
+// WARNING: it deletes and rebuilds all posts and pages. If any already exist it
+// stops, unless you run:  npm run import -- --force
+// Skip WordPress "listing" pages (article
 // grids, tag clouds, carousels): the theme generates those automatically.
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -22,6 +24,19 @@ import { gfm } from 'turndown-plugin-gfm';       // adds table support
 // --- Read this site's settings ---------------------------------------------------
 const site = JSON.parse(await fs.readFile('src/site.json', 'utf8'));
 const cfg = site.import;
+
+// --- Overwrite guard: never replace existing content by accident ---------------------
+const force = process.argv.includes('--force');       // the deliberate "yes, replace it"
+const existing = [];                                   // Markdown files already in the site
+for (const d of ['src/content/posts', 'src/content/pages']) {
+  const names = await fs.readdir(d, { recursive: true }).catch(() => []); // no folder yet is fine
+  existing.push(...names.filter((n) => /\.mdx?$/.test(n)));
+}
+if (existing.length && !force) {
+  console.error(`Stopped: ${existing.length} posts or pages already exist and would be replaced.`);
+  console.error('To replace them anyway, run:  npm run import -- --force');
+  process.exit(1);
+}
 if (!cfg?.wordpress) throw new Error('Add an "import": { "wordpress": "https://..." } section to src/site.json');
 const origin = new URL(cfg.wordpress).origin;               // e.g. https://www.example.com
 const host = new URL(cfg.wordpress).hostname.replace(/^www\./, ''); // e.g. example.com
@@ -42,7 +57,7 @@ const text = (h) => decode(h.replace(/<[^>]+>/g, '')).replace(/\[…\]/, '…').
 
 const IMAGE = /\.(jpe?g|png|gif|webp|avif|svg)$/i;  // file names that are pictures
 // Matches any link to this WordPress site's uploads folder (images and other files).
-const UPLOAD = new RegExp(`https?://(?:www\\.)?${esc(host)}/(?:[\\w-]+/)?wp-content/uploads/[^\\s)"'<>]+`, 'g');
+const UPLOAD = new RegExp(`https?://(?:i\\d\\.wp\\.com/)?(?:www\\.)?${esc(host)}/(?:[\\w-]+/)*wp-content/uploads/[^\\s)"'<>]+`, 'g');
 // Matches links to the old site's own addresses (used to make them site-relative).
 const OWN = new RegExp(`https?://(?:www\\.)?${esc(host)}(?=/)`, 'g');
 
@@ -66,20 +81,52 @@ async function api(route) {
 // copies named like photo-150x150.jpg, so we strip that suffix to fetch the original.
 // Other files (PDFs and so on) go to public/files/<article>/.
 // "got" remembers files already saved for this article so each is downloaded once.
+
+// Old links can point to a folder that no longer exists, so also try the site root,
+// the folder of every extra API address, and any listed in "uploadFolders".
+const FOLDERS = ['',
+  ...(cfg.extraApiBases ?? []).map((u) => new URL(u).pathname.split('/wp-json')[0]),
+  ...(cfg.uploadFolders ?? [])];
+
+// Download one address. Returns null for a failure or an error page.
+async function get(url) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok || (r.headers.get('content-type') ?? '').startsWith('text/html')) return null;
+    return Buffer.from(await r.arrayBuffer());
+  } catch {
+    return null;                                          // network problem
+  }
+}
+
 async function grab(url, slug, dir, got) {
-  const clean = url.split('?')[0];
+  // Turn a cached i1.wp.com address back into the site's own, without "?..." settings
+  const clean = url.replace(/\/\/i\d\.wp\.com\//, '//').split('?')[0];
   const original = clean.replace(/-(?:\d+x\d+|scaled)(?=\.\w+$)/, ''); // drop -150x150 / -scaled
   if (got.has(original)) return got.get(original);
-  for (const u of new Set([original, clean])) {          // try the original, then the small copy
-    const r = await fetch(u);
-    if (!r.ok) continue;
-    // Tidy file name: lowercase, hyphens instead of spaces and symbols.
-    const name = decodeURIComponent(path.basename(new URL(u).pathname)).toLowerCase()
-      .replace(/[^a-z0-9.]+/g, '-').replace(/-+\./g, '.').replace(/^-/, '');
+
+  const [before] = clean.split('/wp-content/');
+  const linked = new URL(before + '/').pathname.replace(/\/$/, '');     // folder named in the link
+  const candidates = new Set();
+  for (const folder of [linked, ...FOLDERS]) {
+    for (const u of [original, clean]) {                  // try the original, then the small copy
+      const rest = u.split('/wp-content/')[1];
+      candidates.add(rest ? `${new URL(u).origin}${folder}/wp-content/${rest}` : u);
+    }
+  }
+
+  for (const u of candidates) {
+    const data = await get(u);
+    if (!data) continue;
+    // Tidy file name: lowercase, hyphens instead of spaces and symbols. Dated uploads get
+    // "year-month-" in front, so two files called image.png don't overwrite each other.
+    const dated = new URL(u).pathname.match(/\/(\d{4})\/(\d{2})\/[^/]+$/);
+    const name = ((dated ? `${dated[1]}-${dated[2]}-` : '') + decodeURIComponent(path.basename(new URL(u).pathname)))
+      .toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/-+\./g, '.').replace(/^-/, '');
     const isImage = IMAGE.test(name);
     const target = isImage ? dir : `public/files/${slug}`;
     await fs.mkdir(target, { recursive: true });
-    await fs.writeFile(path.join(target, name), Buffer.from(await r.arrayBuffer()));
+    await fs.writeFile(path.join(target, name), data);
     const ref = isImage ? `./${name}` : `/files/${slug}/${name}`; // how the Markdown refers to it
     got.set(original, ref);
     return ref;
@@ -108,13 +155,16 @@ async function save(dir, data, md) {
   await fs.writeFile(`${dir}/index.md`, `---\n${head}\n---\n\n${md}\n`);
 }
 
+// --- Posts ------------------------------------------------------------------------------------------------------
+const posts = await api('posts');
+const wanted = cfg.pages;                                // page names to import (all if unset)
+const allPages = await api('pages');
+
 // --- Start clean: remove everything a previous import produced ---------------------------------------------
 for (const d of ['src/content/posts', 'src/content/pages', 'public/images', 'public/files']) {
   await fs.rm(d, { recursive: true, force: true });
 }
 
-// --- Posts ------------------------------------------------------------------------------------------------------
-const posts = await api('posts');
 for (const p of posts) {
   const dir = `src/content/posts/${p.slug}`, got = new Map();
   await fs.mkdir(dir, { recursive: true });
@@ -137,8 +187,7 @@ for (const p of posts) {
 }
 
 // --- Pages (About, Contact, ...): only the ones listed in "pages", or all if none listed --------------------------
-const wanted = cfg.pages;
-const pages = (await api('pages')).filter((p) => !wanted || wanted.includes(p.slug));
+const pages = allPages.filter((p) => !wanted || wanted.includes(p.slug));
 for (const p of pages) {
   const dir = `src/content/pages/${p.slug}`;
   await save(dir, { title: text(p.title.rendered) }, await body(p.content.rendered, p.slug, dir, new Map()));
