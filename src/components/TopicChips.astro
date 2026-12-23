@@ -1,4 +1,25 @@
+cat > src/components/TopicChips.astro <<'EOF'
 ---
+/*
+  TopicChips.astro: category/topic links shown as chips.
+
+  Used by:
+    - Landing.astro   home-page Topics section
+    - CloudView.astro Topics section under the tag cloud
+    - ListView.astro  topic chips on the all-articles page
+
+  Props:
+    topics    list of { name, count, url }
+              name  category name shown to the visitor
+              count number of articles in that category
+              url   category page address
+
+    showCount true shows the article count in parentheses, for example
+              "Computer security (18)". False shows only the name.
+              The value comes from site.json "showCounts" and defaults
+              to true in src/integration.mjs.
+*/
+
 const { topics = [], showCount = true } = Astro.props;
 ---
 
@@ -19,3 +40,4 @@ const { topics = [], showCount = true } = Astro.props;
     ))}
   </p>
 )}
+EOF
