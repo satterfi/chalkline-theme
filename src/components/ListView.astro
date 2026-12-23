@@ -4,6 +4,7 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from './Card.astro';
+import TopicChips from './TopicChips.astro';
 
 
 const { site, title, intro = '', cards, chips = [], filterable = false } = Astro.props;
@@ -11,8 +12,15 @@ const { site, title, intro = '', cards, chips = [], filterable = false } = Astro
 <BaseLayout {site} {title} description={intro || undefined}>
   <div class="w">
     <h1 class="pagetitle">{title}</h1>
+
+    {site.showCounts && (
+  <p class="lead">{cards.length} article{cards.length === 1 ? '' : 's'}</p>
+)}
+    
     {intro && <p class="lead">{intro}</p>}
-    {chips.length > 0 && <p class="topics">{chips.map((c) => <a href={c.url}>{c.name}</a>)}</p>}
+
+    <TopicChips topics={chips} showCount={site.showCounts} />
+    
     {filterable && <input id="filter" class="filter" type="search" placeholder="Filter articles…" aria-label="Filter articles" />}
     <div class="grid" id="cards">{cards.map((p) => <Card {p} />)}</div>
     {filterable && <p id="none" hidden>No articles match.</p>}
