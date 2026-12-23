@@ -6,8 +6,7 @@
   Props:
     site      site settings (name, headline, intro, ...)
     posts     list of { title, description, date, url, image? }, featured post first
-    topics    list of { name, url } shown as chips
-    sections  names of the blocks to show, in order
+    topics    list of { name, count, url } shown as chips    sections  names of the blocks to show, in order
     carousel  { title, order, cards } for the carousel block
     cloud     { title, tags } for the home tag cloud block
     moreUrl   address of the all-articles page (optional)
@@ -17,6 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from './Card.astro';
 import Carousel from './Carousel.astro';
 import TagCloud from './TagCloud.astro';
+import TopicChips from './TopicChips.astro';
 
 
 const {
@@ -41,15 +41,17 @@ const [first, ...rest] = posts; // first = featured card, rest = the "latest" gr
         {name === 'topics' && (
           <Fragment>
             <h2>Topics</h2>
-            <p class="topics">{topics.map((t) => <a href={t.url}>{t.name}</a>)}</p>
-            {tagsUrl && <p><a href={tagsUrl}>Browse the tag cloud →</a></p>}
+              <TopicChips {topics} showCount={site.showCounts} />
+              {tagsUrl && <p><a href={tagsUrl}>Browse the tag cloud →</a></p>}
           </Fragment>
         )}
         {name === 'carousel' && carousel && carousel.cards.length > 0 && <Carousel {...carousel} />}
         {name === 'tagCloud' && cloud && cloud.tags.length > 0 && (
           <Fragment>
             <h2>{cloud.title}</h2>
-            <TagCloud tags={cloud.tags} />
+            
+            <TagCloud tags={cloud.tags} showCount={site.showCounts} />
+            
             {tagsUrl && <p><a href={tagsUrl}>All tags →</a></p>}
           </Fragment>
         )}
