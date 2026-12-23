@@ -10,8 +10,9 @@
   address, from the same route list that builds the site) and
   `/robots.txt` (allows indexing, points at the sitemap). Every page
   advertises the feed in its head so feed readers can find it. Nothing to
-  configure; name, address and intro come from `site.json`. Note the feed
-  address is `/feed.xml`, not WordPress's `/feed/`.
+  configure; name, address and intro come from `site.json`. The old
+  WordPress feed address `/feed/` redirects to `/feed.xml` with a 301
+  (generated `_redirects` file), so existing subscriptions keep working.
 
 ### Changed
 
