@@ -1,6 +1,15 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+
+## 3.3.0 (2026-12-22)
+
+### Added
+
+- **Configurable article counters.** Categories and tags now show article counts in parentheses, for example `Computer security (18)` and `privacy (7)`, on the home page, articles page, tags page, and category/tag pages. Counts are shown by default; set `"showCounts": false` in a site's `src/site.json` to hide them.
+
+
+
 <!-- Fixes to the WordPress import tool -->
 ## 3.2.0 (2026-12-23)
 - Added a generic starter site (`starter/`) and the `chalkline-new` command to copy it.
