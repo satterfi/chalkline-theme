@@ -55,9 +55,16 @@ export async function collectPages() {
     out.set(url, props); owners.set(url, what);
   };
 
-  // Topic chips (categories) used on several pages.
-  const topics = categories.map((c) => ({ name: c.name, url: urlFor.category(c.name) }));
+// Topic chips (categories) used on several pages. The count is the
+// number of articles in the category; components show it when the
+// site's showCounts setting is true.const topics = categories.map((c) => ({
+  name: c.name,
+  count: c.count,
+  url: urlFor.category(c.name),
+}));
 
+
+  
   // Home page: a post marked featured goes first, otherwise the newest.
   const lead = posts.find((p) => p.data.featured);
   const ordered = lead ? [lead, ...posts.filter((p) => p !== lead)] : posts;
