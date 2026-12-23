@@ -1,0 +1,21 @@
+---
+const { topics = [], showCount = true } = Astro.props;
+---
+
+{topics.length > 0 && (
+  <p class="topics">
+    {topics.map((topic) => (
+      <a
+        href={topic.url}
+        aria-label={
+          showCount
+            ? `${topic.name}, ${topic.count} article${topic.count === 1 ? '' : 's'}`
+            : topic.name
+        }
+      >
+        {topic.name}
+        {showCount && <span class="count">({topic.count})</span>}
+      </a>
+    ))}
+  </p>
+)}
