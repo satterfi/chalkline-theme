@@ -7,6 +7,15 @@
 - **Conventional Astro layout.** Components moved to `src/components/`, layouts to `src/layouts/`, and styles to `src/styles/global.css`. Header and Footer were split out of the old `Base.astro` into `src/components/Header.astro` and `src/components/Footer.astro`. No site configuration changes required; old export names remain as compatibility aliases.
 
 
+## 3.0.3 (2026-12-22)
+- Simplified the footer to one row and removed the footer blurb.
+- Removed the "Read the latest" button from the home page.
+
+## 3.0.2 (2026-12-22)
+- Added a "Featured" label to the featured card.
+- Reduced the padding under the home page headline.
+
+
 ## 3.0.1 (2026-12-22)
 
 ### Fixed
