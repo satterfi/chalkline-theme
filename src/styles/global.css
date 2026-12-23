@@ -128,3 +128,23 @@ article a { overflow-wrap: anywhere; }   /* links may break at any character */
   overflow: hidden;              /* hide the rest */
 }
 
+
+
+/* --- Article counts beside categories and tags --------------------------- */
+
+/* The count is quieter than the category/tag name: "privacy (7)". */
+.count{
+  margin-left:.35em;
+  opacity:.65;
+  font-size:.82em;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* In the tag cloud, tag names can be very large. Keep the count smaller
+   than the tag name and lift it slightly so it reads as a counter. */
+.cloud .count{
+  font-size:.55em;
+  vertical-align:.35em;
+}
+
