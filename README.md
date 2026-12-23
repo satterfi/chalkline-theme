@@ -72,6 +72,7 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
 | `homeCount` | how many articles the home page lists under the featured one |
 | `archive`, `tagCloud` | `title` and `intro` text of those two pages |
 | `nav`, `footer` | header menu, and footer links and legal line |
+| `showCounts` | show article counts beside categories and tags, for example `privacy (7)`; default `true`, set `false` to hide counts |
 | `style` | overrides, for example `{ "--cols": "3", "--accent": "#2fbf9b" }` |
 | `redirects` | old address to new address, for example `{ "/old-page": "/articles/" }` |
 | `import` | WordPress address, extra API addresses and which pages to import |
