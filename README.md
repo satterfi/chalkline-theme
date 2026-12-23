@@ -60,7 +60,7 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
    `grep -rn "wp-content" src/content`
 4. Commit, publish and check the site before pointing your domain at Cloudflare.
    If your old uploads are in another folder, add `"uploadFolders": ["/old"]` to `import` and repeat.
-5. The feed moves from WordPress's `/feed/` to `/feed.xml`; old feed subscriptions will need the new address.
+5. The feed moves from WordPress's `/feed/` to `/feed.xml`; the theme redirects the old address with a 301, so existing subscriptions keep working.
 
 ## site.json settings
 | Setting | Meaning |
