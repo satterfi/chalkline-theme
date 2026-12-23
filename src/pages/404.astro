@@ -5,6 +5,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 import { urlFor } from '../lib.mjs';
 ---
-<BaseLayout {site} title="x404 - Page not found">
-  <div class="w"><h1>Page not found</h1><p><a href={site.routes.archive ? urlFor.archive() : '/'}>Browse all articles</a></p></div>
+<BaseLayout {site} title="Page not found">
+  <div class="w"><h1>x404 - Page not found</h1><p><a href={site.routes.archive ? urlFor.archive() : '/'}>Browse all articles</a></p></div>
 </BaseLayout>
