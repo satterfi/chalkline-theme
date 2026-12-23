@@ -1,5 +1,17 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
+
+<!-- Fixes to the WordPress import tool -->
+## 3.1.1 (2026-12-22)
+- The import stops if posts or pages already exist, unless run with `--force`.
+- WordPress is read before anything is deleted.
+- Images are found at any folder depth and in other upload folders.
+- Image files are prefixed with year and month so names don't clash.
+
+
+
+
+
 ## 3.1.0 (2026-12-22)
 
 ### Changed
