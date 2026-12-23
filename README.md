@@ -10,6 +10,7 @@ the pages, so nothing is copied from site to site and nothing is hard-coded to o
 - **All-articles page** with a filter box (`/articles/` by default).
 - **Tag cloud page** (`/tags/` by default): bigger words are used on more articles.
 - Plain pages (About, Contact) and a 404 page.
+- **RSS feed** (`/feed.xml`), **sitemap** (`/sitemap.xml`) and **robots.txt**, generated from the same content.
 - Footer, header menu, dark mode, resized images, scroll effect.
 These pages are generated on every build, so WordPress "listing" pages are never stored as files.
 
@@ -24,7 +25,7 @@ Cloudflare. The commands run in a GitHub Codespace, or on any computer with Node
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.3.1 chalkline-new . mysite.com
+npx --yes --package=github:satterfi/chalkline-theme#v3.4.0 chalkline-new . mysite.com
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -59,6 +60,7 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
    `grep -rn "wp-content" src/content`
 4. Commit, publish and check the site before pointing your domain at Cloudflare.
    If your old uploads are in another folder, add `"uploadFolders": ["/old"]` to `import` and repeat.
+5. The feed moves from WordPress's `/feed/` to `/feed.xml`; old feed subscriptions will need the new address.
 
 ## site.json settings
 | Setting | Meaning |
