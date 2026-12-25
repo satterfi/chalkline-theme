@@ -27,6 +27,8 @@ const { tags = [], showCount = true } = Astro.props;
   {tags.map((t) => (
     <a
       href={t.url}
+      data-filter-item
+
       style={`--w:${t.weight.toFixed(2)}`}
       title={`${t.count} article${t.count === 1 ? '' : 's'}`}
       aria-label={
