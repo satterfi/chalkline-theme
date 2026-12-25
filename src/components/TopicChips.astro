@@ -28,6 +28,8 @@ const { topics = [], showCount = true } = Astro.props;
     {topics.map((topic) => (
       <a
         href={topic.url}
+        data-filter-item
+
         aria-label={
           showCount
             ? `${topic.name}, ${topic.count} article${topic.count === 1 ? '' : 's'}`
