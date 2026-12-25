@@ -1,14 +1,16 @@
 ---
 /*
-  Post.astro: wrapper for a single article or page.
-  Props: site, title, description, date (already formatted text).
+  PostLayout.astro: wrapper for a single article or page.
+  Props: site, title, description, date (already formatted text), plus the
+  share-card props passed straight to BaseLayout: image, imageAlt, type,
+  published, modified.
   The article body is passed in through the slot.
 */
 import BaseLayout from './BaseLayout.astro';
 
-const { site, title, description, date } = Astro.props;
+const { site, title, description, date, image, imageAlt, type, published, modified } = Astro.props;
 ---
-<BaseLayout {site} {title} {description}>
+<BaseLayout {site} {title} {description} {image} {imageAlt} {type} {published} {modified}>
   <article>
     <h1>{title}</h1>
     <small>{date}</small>

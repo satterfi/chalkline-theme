@@ -5,13 +5,21 @@ import { Image } from 'astro:assets';
 import PostLayout from '../layouts/PostLayout.astro';
 
 
-import { day, tagName, urlFor } from '../lib.mjs';
+import { day, readMinutes, tagName, urlFor } from '../lib.mjs';
 const { site, entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, date, updated, description, categories, tags, image, imageAlt, imageCredit } = entry.data;
 ---
-<PostLayout {site} {title} {description} date={day(date)}>
-  {updated && <p><small>Updated {day(updated)}</small></p>}
+<PostLayout {site} {title} {description} date={day(date)}
+  {image} {imageAlt} type="article" published={date} modified={updated}>
+  {(site.showReadTime || updated) && (
+    <p><small>
+      {site.showReadTime && `${readMinutes(entry)} min read`}
+      {site.showReadTime && updated && ' · '}
+      {updated && `Updated ${day(updated)}`}
+    </small></p>
+  )}
+
   <!-- Category and tag links -->
   <p class="topics">
     {categories.map((c) => <a href={urlFor.category(c)}>{c}</a>)}

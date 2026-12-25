@@ -1,0 +1,46 @@
+# Build check: proves the theme still builds a site before anything is
+# merged or tagged. Runs on every push and pull request. The starter site
+# is copied aside and pointed at this checkout of the theme, so the code
+# being tested is the code in the branch, not the last released tag.
+name: Build check
+# Cost: free and unlimited on a public repo (standard runner). On a
+# private repo it uses your included Actions allowance, about 1-2
+# minutes a run. To switch it off, set the repository variable
+# CHALKLINE_BUILD_CHECK to "off" (Settings > Secrets and variables >
+# Actions > Variables). See COSTS.md.
+on:
+  push:
+    paths-ignore: ['**.md']       # documentation-only changes need no build
+  pull_request:
+    paths-ignore: ['**.md']
+# If you push again while a run is going, cancel the older run instead
+# of paying (in minutes) for both.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: vars.CHALKLINE_BUILD_CHECK != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10           # a hung build cannot run up minutes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Syntax-check the plain JavaScript files first: fast, clear failures.
+      - run: for f in bin/*.mjs src/*.mjs src/pages/*.mjs; do node --check "$f"; done
+      # Build the starter site against this theme.
+      - run: |
+          cp -r starter ../test-site
+          cd ../test-site
+          npm pkg set dependencies.chalkline-theme="file:$GITHUB_WORKSPACE"
+          npm install
+          npm run build
+      # The build must produce the generated files, with the new head tags.
+      - run: |
+          cd ../test-site/dist
+          test -f feed.xml && test -f sitemap.xml && test -f robots.txt
+          test -f search-index.json && test -f 404.html
+          grep -q 'rel="canonical"' index.html
+          grep -q 'property="og:title"' index.html
+          grep -q 'min read' index.html

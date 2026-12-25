@@ -7,17 +7,29 @@ the pages, so nothing is copied from site to site and nothing is hard-coded to o
 ## What the theme builds for every site
 - Home page: featured article, topics, latest articles.
 - Article pages, category pages, tag pages.
-- **All-articles page** with a filter box (`/articles/` by default).
+- **All-articles, category and tag pages** with a filter box that searches the full text of every article. The tags page filters tags and topics by name.
 - **Tag cloud page** (`/tags/` by default): bigger words are used on more articles.
 - Plain pages (About, Contact) and a 404 page.
 - **RSS feed** (`/feed.xml`), **sitemap** (`/sitemap.xml`) and **robots.txt**, generated from the same content.
+- Canonical links, share cards (Open Graph/Twitter), structured data and read time (`4 min read`) on cards and articles.
 - Footer, header menu, dark mode, resized images, scroll effect.
 These pages are generated on every build, so WordPress "listing" pages are never stored as files.
+
+## What it costs
+
+Chalkline is free, and a site can run at $0: GitHub repo and web editor,
+the build-check workflow on a public repo, and Cloudflare static hosting
+are all free, and the only unavoidable cost is a domain name if you want
+one. The metered traps are Codespaces storage and private-repo Actions
+minutes past the free allowance. [COSTS.md](COSTS.md) lists everything
+that can cost money, the free allowances, the switch that turns the
+build check off, and how to set $0 budgets so GitHub blocks usage
+instead of billing you. Read it before your first Codespace.
 
 ## Start a new site
 
 You need a GitHub account, a Cloudflare account and, for your own address, a domain added to
-Cloudflare. The commands run in a GitHub Codespace, or on any computer with Node 22.12 or newer and Git.
+Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, or in a GitHub Codespace (metered past a free quota — see [COSTS.md](COSTS.md); delete the codespace when you are done).
 
 ### 1. Create the site
 1. On GitHub, create a repo named after your domain with hyphens (`mysite-com`). Check **Add a README**.
@@ -25,7 +37,7 @@ Cloudflare. The commands run in a GitHub Codespace, or on any computer with Node
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.4.0 chalkline-new . mysite.com
+npx --yes --package=github:satterfi/chalkline-theme#v3.5.0 chalkline-new . mysite.com
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -75,6 +87,10 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
 | `archive`, `tagCloud` | `title` and `intro` text of those two pages |
 | `nav`, `footer` | header menu, and footer links and legal line |
 | `showCounts` | show article counts beside categories and tags, for example `privacy (7)`; default `true`, set `false` to hide counts |
+| `showReadTime` | show `4 min read` on cards and articles; default `true`, set `false` to hide it |
+| `author` | author name for article structured data (default: the site `name`) |
+| `image` | default share image, a path in the site `public` folder, for example `/share.jpg` (articles use their own top image) |
+| `favicon` | browser-tab icon, a path in the site `public` folder, for example `/favicon.svg` |
 | `style` | overrides, for example `{ "--cols": "3", "--accent": "#2fbf9b" }` |
 | `redirects` | old address to new address, for example `{ "/old-page": "/articles/" }` |
 | `import` | WordPress address, extra API addresses and which pages to import |

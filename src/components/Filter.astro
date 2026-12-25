@@ -1,0 +1,66 @@
+---
+/*
+  Filter.astro: the filter box on listing pages (articles, category, tag
+  and tags pages).
+
+  How it works: every item that can be hidden carries data-filter-item.
+  Article cards also carry data-url; when the visitor types, the box
+  downloads /search-index.json once (the full text of every article,
+  generated at build time) and matches against the whole article, not
+  just the words printed on the card. Tag and topic links have no
+  data-url, so they match on their visible name.
+
+  The box only touches items inside the nearest data-filter-scope
+  wrapper, so topic chips above the grid are left alone. A block marked
+  data-filter-group (for example the Topics heading and its chips) is
+  hidden when everything inside it is hidden.
+
+  Props:
+    placeholder text shown in the empty box
+    label       name screen readers announce for the box
+*/
+const { placeholder = 'Filter articles…', label = 'Filter articles' } = Astro.props;
+---
+<input class="filter" type="search" placeholder={placeholder} aria-label={label} data-filter-box />
+<p hidden data-filter-none>No matches.</p>
+<script>
+  // Set up every filter box on the page (there is normally one).
+  for (const box of document.querySelectorAll('[data-filter-box]')) {
+    const scope = box.closest('[data-filter-scope]') ?? document;
+    const items = [...scope.querySelectorAll('[data-filter-item]')];
+    const groups = [...scope.querySelectorAll('[data-filter-group]')];
+    const none = scope.querySelector('[data-filter-none]');
+    let index = null; // article address -> full text, loaded on first use
+
+    // Download the search index once. If it fails, filtering still works
+    // on the visible card text.
+    const loadIndex = async () => {
+      try {
+        const rows = await (await fetch('/search-index.json')).json();
+        index = new Map(rows.map((r) => [r.url, r.text]));
+      } catch {
+        index = new Map();
+      }
+    };
+
+    box.addEventListener('input', async () => {
+      const typed = box.value;
+      const words = typed.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      // Only article cards need the full text; load it before matching.
+      if (words.length && !index && items.some((i) => i.dataset.url)) await loadIndex();
+      if (box.value !== typed) return; // the visitor kept typing; that run wins
+      let shown = 0;
+      for (const item of items) {
+        const haystack = `${item.textContent ?? ''} ${index?.get(item.dataset.url) ?? ''}`.toLowerCase();
+        const hit = words.every((w) => haystack.includes(w));
+        item.hidden = !hit;
+        if (hit) shown += 1;
+      }
+      // Hide a heading block when all of its items are hidden.
+      for (const group of groups) {
+        group.hidden = ![...group.querySelectorAll('[data-filter-item]')].some((i) => !i.hidden);
+      }
+      if (none) none.hidden = shown > 0;
+    });
+  }
+</script>

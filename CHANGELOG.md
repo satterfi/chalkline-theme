@@ -1,6 +1,36 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.5.0 (2026-12-25)
+
+### Added
+- **Share cards and search basics on every page.** Canonical link, Open
+  Graph and Twitter tags (article pages use their top image and publish
+  dates), structured data, and a phone browser-chrome color. Optional
+  site.json settings: `author`, `image` (default share image) and
+  `favicon`.
+- **Read time.** Cards and article pages show `4 min read`, counted at
+  build time from the article text. Set `"showReadTime": false` in a
+  site's `src/site.json` to hide it.
+- **Full-text filtering.** The filter box now appears on the articles,
+  category, tag and tags pages, and matches words anywhere in an
+  article, using a generated `/search-index.json` downloaded when a
+  visitor starts typing.
+- **Build check.** GitHub Actions builds the starter site against the
+  theme on every push and pull request, so a broken theme is caught
+  before it is tagged. Free on public repos; on a private repo it uses
+  the included Actions allowance and can be switched off with the
+  `CHALKLINE_BUILD_CHECK=off` repository variable.
+- **COSTS.md.** Everything in the workflow that can cost money
+  (Actions, Codespaces, Cloudflare, domain), the free allowances, and
+  how to stay at $0 with $0 budgets.
+
+### Removed
+- The stale `package-lock.json` (it still said 3.1.1). Sites install the
+  theme by git tag and resolve its two dependencies themselves.
+
+
+
 ## 3.4.0 (2026-12-23)
 
 ### Added

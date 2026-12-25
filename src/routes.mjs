@@ -99,8 +99,8 @@ const topics = categories.map((c) => ({
   // One page per plain page (About, Contact, ...), at /<name>/.
   for (const p of pages) add(addr(p.id), `the page "${p.id}"`, { kind: 'page', entry: p });
   // One page per category and per tag.
-  for (const c of categories) add(urlFor.category(c.name), `the category "${c.name}"`, { kind: 'list', title: c.name, cards: c.posts.map(toCard) });
-  for (const t of tags) add(urlFor.tag(t.name), `the tag "${t.name}"`, { kind: 'list', title: `#${t.name}`, cards: t.posts.map(toCard) });
+  for (const c of categories) add(urlFor.category(c.name), `the category "${c.name}"`, { kind: 'list', title: c.name, cards: c.posts.map(toCard), filterable: true });
+  for (const t of tags) add(urlFor.tag(t.name), `the tag "${t.name}"`, { kind: 'list', title: `#${t.name}`, cards: t.posts.map(toCard), filterable: true });
 
   // The all-articles page, with a filter box and the topic chips.
   if (r.archive) add(urlFor.archive(), 'the articles page', {

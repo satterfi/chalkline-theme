@@ -1,46 +1,27 @@
 ---
 // A titled grid of article cards: used for categories, tags and the all-articles page.
 // Props: site, title, intro?, cards, chips? (topic links), filterable? (show a filter box)
-
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from './Card.astro';
+import Filter from './Filter.astro';
 import TopicChips from './TopicChips.astro';
-
 
 const { site, title, intro = '', cards, chips = [], filterable = false } = Astro.props;
 ---
 <BaseLayout {site} {title} description={intro || undefined}>
   <div class="w">
     <h1 class="pagetitle">{title}</h1>
-
     {site.showCounts && (
-  <p class="lead">{cards.length} article{cards.length === 1 ? '' : 's'}</p>
-)}
-    
+      <p class="lead">{cards.length} article{cards.length === 1 ? '' : 's'}</p>
+    )}
     {intro && <p class="lead">{intro}</p>}
-
     <TopicChips topics={chips} showCount={site.showCounts} />
-    
-    {filterable && <input id="filter" class="filter" type="search" placeholder="Filter articles…" aria-label="Filter articles" />}
-    <div class="grid" id="cards">{cards.map((p) => <Card {p} />)}</div>
-    {filterable && <p id="none" hidden>No articles match.</p>}
+    {/* The filter box searches the full text of every article (see
+        Filter.astro). The scope wrapper keeps it to the cards below,
+        so the topic chips above are not hidden while typing. */}
+    <div data-filter-scope>
+      {filterable && <Filter />}
+      <div class="grid" id="cards">{cards.map((p) => <Card {p} />)}</div>
+    </div>
   </div>
-  {filterable && (
-    <script>
-      // Hide the cards whose text does not contain what was typed in the box.
-      const box = document.getElementById('filter');
-      const cards = [...document.querySelectorAll('#cards .card')];
-      const none = document.getElementById('none');
-      box?.addEventListener('input', () => {
-        const q = box.value.trim().toLowerCase();
-        let shown = 0;
-        for (const c of cards) {
-          const hit = !q || (c.textContent ?? '').toLowerCase().includes(q);
-          c.hidden = !hit;
-          if (hit) shown += 1;
-        }
-        if (none) none.hidden = shown > 0;
-      });
-    </script>
-  )}
 </BaseLayout>
