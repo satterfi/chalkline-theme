@@ -6,13 +6,14 @@
     feature  true for the large featured card at the top of the home page
 */
 import { Image } from 'astro:assets';
+import site from 'virtual:chalkline-config';
 const { p, feature = false } = Astro.props;
 
 // Posts without an image get generated cover art. The hue is derived from the
 // title, so the same post always gets the same colors.
 const hue = [...p.title].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 360;
 ---
-<a class:list={['card', { feature }]} href={p.url}>
+<a class:list={['card', { feature }]} href={p.url} data-filter-item data-url={p.url}>
   {p.image
     /* Astro makes several sizes of the image at build time; the browser picks
        the best one for the visitor's screen (srcset + sizes). */
@@ -22,7 +23,7 @@ const hue = [...p.title].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 360;
     : <span class="pic art" style={`--h:${hue}`} />}
 <div>
   {feature && <span class="eyebrow">Featured</span>}
-  <small>{p.date}</small>
+  <small>{p.date}{site.showReadTime && p.minutes && ` · ${p.minutes} min read`}</small>
   <h3>{p.title}</h3>
   <p>{p.description}</p>
 </div>
