@@ -19,6 +19,7 @@ const DEFAULTS = {
   look: 'mark',                 // "mark" (navy/yellow) or "miami" (teal/coral)
   homeCount: 12,                // articles shown on the home page under the featured one
   showCounts: true,             // show article counts beside categories and tags; set false in site.json to hide them
+  showReadTime: true,           // show "4 min read" on cards and articles; set false in site.json to hide it
   home: {
     // Which blocks the home page shows, top to bottom. Available: featured, topics,
     // carousel, tagCloud, latest. Keep "featured" first so it overlaps the header band.
@@ -83,6 +84,8 @@ export default function chalkline(site) {
         injectRoute({ pattern: '/feed.xml', entrypoint: here('./pages/feed.xml.mjs') });
         injectRoute({ pattern: '/sitemap.xml', entrypoint: here('./pages/sitemap.xml.mjs') });
         injectRoute({ pattern: '/robots.txt', entrypoint: here('./pages/robots.txt.mjs') });
+        // Full text of every article, for the filter box on listing pages.
+        injectRoute({ pattern: '/search-index.json', entrypoint: here('./pages/search-index.json.mjs') });
       },
 
       // WordPress served the feed at /feed/. A real 301 (not a meta-refresh
