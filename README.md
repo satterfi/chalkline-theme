@@ -25,7 +25,7 @@ Cloudflare. The commands run in a GitHub Codespace, or on any computer with Node
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.4.0 chalkline-new . mysite.com
+npx --yes --package=github:satterfi/chalkline-theme#v3.5.0 chalkline-new . mysite.com
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
