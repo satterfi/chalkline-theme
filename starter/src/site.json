@@ -1,5 +1,7 @@
 {
   "_about": "Settings for this site. Names starting with _ are notes; the theme ignores them.",
+  "_costs": "What can cost money (Codespaces, private-repo Actions, hosting, domain) and how to keep it at $0: see COSTS.md in the chalkline-theme repo.",
+
   "url": "https://www.example.com",
   "_look": "\"mark\" (navy and yellow) or \"miami\" (teal and coral)",
   "look": "mark",
