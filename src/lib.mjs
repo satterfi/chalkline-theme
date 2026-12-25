@@ -35,11 +35,28 @@ export const allPosts = async () =>
   (await getCollection('posts', (p) => import.meta.env.DEV || !p.data.draft))
     .sort((a, b) => +b.data.date - +a.data.date);
 
+// The words of an article with the Markdown stripped out: no code blocks,
+// no image links, no HTML tags. Used for read time and the search index.
+export const plainText = (md = '') => md
+  .replace(/```[\s\S]*?```/g, ' ')            // drop fenced code blocks
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')     // drop images
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')   // links keep their text
+  .replace(/<[^>]+>/g, ' ')                    // drop HTML tags
+  .replace(/[#>*_`~|]/g, ' ');                 // drop Markdown punctuation
+
+// How long an article takes to read, in whole minutes (200 words a
+// minute, never less than 1). Counted at build time from the body text.
+export const readMinutes = (p) =>
+  Math.max(1, Math.round(plainText(p.body).split(/\s+/).filter(Boolean).length / 200));
+
+
 // The small summary object the Card component displays.
 export const toCard = (p) => ({
   title: p.data.title,
   description: p.data.description,
   date: day(p.data.date),
+  minutes: readMinutes(p),
   url: urlFor.post(p.id),
   image: p.data.image,
 });
+
