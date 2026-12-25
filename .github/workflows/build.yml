@@ -31,14 +31,14 @@ jobs:
       - run: for f in bin/*.mjs src/*.mjs src/pages/*.mjs; do node --check "$f"; done
       # Build the starter site against this theme.
       - run: |
-          cp -r starter /tmp/test-site
-          cd /tmp/test-site
+          cp -r starter ../test-site
+          cd ../test-site
           npm pkg set dependencies.chalkline-theme="file:$GITHUB_WORKSPACE"
           npm install
           npm run build
       # The build must produce the generated files, with the new head tags.
       - run: |
-          cd /tmp/test-site/dist
+          cd ../test-site/dist
           test -f feed.xml && test -f sitemap.xml && test -f robots.txt
           test -f search-index.json && test -f 404.html
           grep -q 'rel="canonical"' index.html
