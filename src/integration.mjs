@@ -16,7 +16,7 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 
 // Defaults. Anything in the site's src/site.json replaces these.
 const DEFAULTS = {
-  look: 'mark',                 // "mark" (navy/yellow) or "miami" (teal/coral)
+  look: 'professional',         // "professional", "warm" or "accessible" (see global.css); old names still work
   homeCount: 12,                // articles shown on the home page under the featured one
   showCounts: true,             // show article counts beside categories and tags; set false in site.json to hide them
   showReadTime: true,           // show "4 min read" on cards and articles; set false in site.json to hide it
@@ -52,6 +52,8 @@ export default function chalkline(site) {
       carousel: { ...DEFAULTS.home.carousel, ...site.home?.carousel },
       tagCloud: { ...DEFAULTS.home.tagCloud, ...site.home?.tagCloud },
     },
+    // Old look names from before 3.6.0 keep working.
+    look: { mark: 'professional', navy: 'professional', miami: 'warm', teal: 'warm' }[site.look] ?? site.look ?? DEFAULTS.look,
     archive: { ...DEFAULTS.archive, ...site.archive },
     tagCloud: { ...DEFAULTS.tagCloud, ...site.tagCloud },
   };

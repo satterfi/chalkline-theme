@@ -35,7 +35,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const share = image ?? site.image;
 const imageUrl = share ? new URL(share.src ?? share, site.url).href : undefined;
 // Browser chrome color on phones: the header band color of the chosen look.
-const themeColor = site.look === 'miami' ? '#0e4a50' : '#141d33';
+const themeColor = { warm: '#0e4a50', accessible: '#0b3d2e' }[site.look] ?? '#141d33';
 
 // Structured data: a machine-readable label saying what this page is.
 // Articles get BlogPosting; everything else describes the site itself.
@@ -62,7 +62,7 @@ const jsonLd = type === 'article'
 const jsonLdText = JSON.stringify(jsonLd).replaceAll('<', '\\u003c');
 ---
 <!doctype html>
-<html lang="en" data-site={site.look} style={overrides || undefined}>
+<html lang="en" data-look={site.look} style={overrides || undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -70,6 +70,19 @@ const jsonLdText = JSON.stringify(jsonLd).replaceAll('<', '\\u003c');
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta name="theme-color" content={themeColor} />
+  <!-- Look preview: ?look=warm (or professional/accessible) previews another
+       color scheme without rebuilding or changing the site. Preview only:
+       nothing is stored, and visitors without the parameter see the
+       site.json look. -->
+  <script is:inline>
+    const preview = new URLSearchParams(location.search).get('look');
+    const look = { mark: 'professional', navy: 'professional', miami: 'warm', teal: 'warm' }[preview] ?? preview;
+    if (['professional', 'warm', 'accessible'].includes(look)) {
+      document.documentElement.dataset.look = look;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',
+        { warm: '#0e4a50', accessible: '#0b3d2e' }[look] ?? '#141d33');
+    }
+  </script>
   {site.favicon && <link rel="icon" href={site.favicon} />}
   <link rel="alternate" type="application/rss+xml" title={site.name} href="/feed.xml" />
   <!-- Share cards: what LinkedIn, Facebook and chat apps show for a link -->
