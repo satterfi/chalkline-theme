@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 // chalkline-new: copies the starter site into a folder.
-//   chalkline-new <folder> <domain>      for example:  chalkline-new . mysite.com
+//   chalkline-new <folder> <domain> [github-name]
+//   for example:  chalkline-new . mysite.com your-github-name
+// The GitHub name fills in the web editor (public/admin/config.yml) so
+// /admin/ can save edits back to the repo. Without it, the starter keeps
+// the placeholder YOUR-GITHUB-NAME, which you replace by hand.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const [folder, domain] = process.argv.slice(2);
+const [folder, domain, owner] = process.argv.slice(2);
 if (!folder || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain ?? '')) {
-  console.error('Usage: chalkline-new <folder> <domain>   (domain like mysite.com, without www)');
+  console.error('Usage: chalkline-new <folder> <domain> [github-name]   (domain like mysite.com, without www)');
   process.exit(1);
 }
 const bare = domain.toLowerCase().replace(/^www\./, '');   // mysite.com
@@ -33,10 +37,12 @@ for (const [, to] of files) {
 
 // Copy, filling in this site's own names
 for (const [from, to] of files) {
-  const text = (await fs.readFile(from, 'utf8'))
+  let text = (await fs.readFile(from, 'utf8'))
     .replaceAll('example-com', name)
     .replaceAll('example.com', bare);
+  if (owner) text = text.replaceAll('YOUR-GITHUB-NAME', owner);
   await fs.mkdir(path.dirname(to), { recursive: true });
   await fs.writeFile(to, text);
 }
 console.log(`Created ${name} (${files.length} files).\nNext: npm install && npm run build`);
+if (!owner) console.log('Note: replace YOUR-GITHUB-NAME in public/admin/config.yml with your GitHub name so the /admin/ editor can save.');
