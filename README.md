@@ -37,7 +37,7 @@ Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, o
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.5.0 chalkline-new . mysite.com
+npx --yes --package=github:satterfi/chalkline-theme#v3.6.0 chalkline-new . mysite.com your-github-name
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -50,6 +50,9 @@ To preview while editing, run `npm run dev` and open the address it shows.
 ### 2. Make it yours (on `dev`)
 - `src/site.json`: site name, headline, intro, menu, footer and colors (table below).
 - `src/content/pages/about/index.md` and `contact/index.md`: your own text.
+- **Web editor:** once the site is published, `/admin/` (Sveltia CMS) edits posts
+  and pages in the browser and saves to the `dev` branch. It needs your GitHub
+  name in `public/admin/config.yml` (filled in by `chalkline-new` if you gave it).
 - **New article:** copy the `src/content/posts/welcome` folder, rename it (the name becomes the web
   address) and edit its `index.md`. Put pictures in the same folder and link them as `![description](./photo.jpg)`.
   A card picture is set with `image: "./photo.jpg"`. Give only one article `featured: true`.
@@ -67,7 +70,12 @@ To publish later changes: open a pull request with **base: main**, **compare: de
 Do steps 1 and 2 first, and keep WordPress online until you have checked every picture.
 1. Add to `src/site.json` (put a comma after the entry before it):
    `"import": { "wordpress": "https://www.mysite.com", "pages": ["about", "contact"] }`
-2. Run `npx chalkline-import --force`. **This replaces all posts and pages**, including the sample ones.
+2. Run it from the repo's **Actions** tab ("Import from WordPress" > **Run workflow**),
+   or on your own computer with `npm run import -- --force`. **This replaces all
+   posts and pages**, including the sample ones. The importer ends with a report:
+   what was imported, what was skipped, and any file it could not download. If a
+   file is missing it fails on purpose and the workflow commits nothing, so fix
+   the cause and run it again.
 3. Run `npm run build`. Then search for pictures left behind; this should print nothing:
    `grep -rn "wp-content" src/content`
 4. Commit, publish and check the site before pointing your domain at Cloudflare.
@@ -78,7 +86,7 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
 | Setting | Meaning |
 | --- | --- |
 | `url` | the live address, used for canonical links |
-| `look` | `mark` (navy and yellow) or `miami` (teal and coral) |
+| `look` | `professional` (navy/yellow, technical), `warm` (teal/coral, serif, roomier) or `accessible` (large text, high contrast, fewer columns); old names still work; preview any with `?look=warm` in the address |
 | `name`, `headline`, `intro` | site name and home page text |
 | `routes.posts` | where articles live: `post` gives `/post/<name>/`; `""` gives `/<name>/` |
 | `routes.categories`, `routes.tags` | where category and tag pages live |
@@ -95,7 +103,7 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
 | `redirects` | old address to new address, for example `{ "/old-page": "/articles/" }` |
 | `import` | WordPress address, extra API addresses and which pages to import |
 
-Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --accent --link --head
+Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --accent --link --head --size --radius
 
 ## Customizing beyond settings
 - **Your own CSS:** add a stylesheet to the site and import it in a page or layout.
@@ -103,7 +111,9 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
 - **Replace a piece:** copy a theme component into the site and use your copy.
 
 ## Tools (run from a site folder)
-- `npx chalkline-new <folder> <domain>` copies the starter site. It never overwrites files.
+- `npx chalkline-new <folder> <domain> [github-name]` copies the starter site,
+  including the `/admin/` web editor and the WordPress import workflow. It never
+  overwrites files. The GitHub name lets the editor save back to your repo.
 - `npx chalkline-import` copies posts, pages and images from WordPress. It stops if content exists
   unless you add `--force`. It skips WordPress listing pages, which the theme generates.
 - `npm run images` lists every image beside a post, with size and credit, in `image-report.csv`.
