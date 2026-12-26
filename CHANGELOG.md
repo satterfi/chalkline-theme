@@ -1,6 +1,34 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.6.0 (2026-12-26)
+
+### Added
+- **Starter parity.** A new site from `chalkline-new` now includes the
+  `/admin/` web editor (Sveltia CMS, saves to the `dev` branch) and the
+  one-click "Import from WordPress" workflow, matching a hand-built
+  site. `chalkline-new` takes an optional GitHub name argument to fill
+  in the editor's repo setting.
+- **Importer report.** The WordPress importer ends with a report of
+  what was imported, pages skipped by the `pages` list, custom post
+  types it does not import, and every file it could not download.
+  Missing files now fail the run (after writing) so the import
+  workflow commits nothing instead of landing broken images silently.
+  API failures name the address and HTTP status instead of a generic
+  error. Drafts, private posts and comments remain unreadable without
+  a WordPress login, and the report says so.
+- **Purpose-named looks.** The color schemes are now `professional`
+  (navy/yellow, technical sans) and `warm` (teal/coral, serif, rounder
+  and roomier), named for their audience instead of a person and a
+  city, plus a new `accessible` look: large text, high contrast,
+  fewer columns, for sites whose readers may be on cheap phones or
+  have low vision. A look is a bundle of design tokens (palette,
+  type, shape, density); layout and behavior never change. The old
+  names `mark`, `miami`, `navy` and `teal` still work, so existing
+  sites need no change. Adding `?look=warm` (or any look name) to a
+  page address previews it without rebuilding; nothing is stored.
+  The HTML attribute is now `data-look` (was `data-site`).
+
 ## 3.5.0 (2026-12-25)
 
 ### Added
