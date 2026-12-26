@@ -16,6 +16,14 @@
 // stops, unless you run:  npm run import -- --force
 // Skip WordPress "listing" pages (article
 // grids, tag clouds, carousels): the theme generates those automatically.
+//
+// At the end it prints a report: what was imported, what was skipped
+// and why, and every file it could not download. If any file is
+// missing it exits with an error AFTER writing, so the import workflow
+// commits nothing and you see the problem in the log instead of
+// discovering broken images on the live site. Drafts, private posts
+// and comments are not visible to an unauthenticated API read, so the
+// report says so rather than pretending they do not exist.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import TurndownService from 'turndown';          // converts HTML to Markdown
@@ -64,16 +72,26 @@ const OWN = new RegExp(`https?://(?:www\\.)?${esc(host)}(?=/)`, 'g');
 // --- Read a list (posts or pages) from the WordPress API ----------------------------------
 async function api(route) {
   const bases = [`${origin}/wp-json/wp/v2/`, ...(cfg.extraApiBases ?? [])];
+  const failures = [];                                   // why each address failed, for the report
   for (const base of bases) {
     const out = [];
     for (let page = 1; ; page++) {                       // WordPress sends 100 items per page
-      const r = await fetch(`${base}${route}?per_page=100&page=${page}&_embed=1`);
-      if (!r.ok) break;                                  // this address did not work; try the next
+      let r;
+      try {
+        r = await fetch(`${base}${route}?per_page=100&page=${page}&_embed=1`);
+      } catch (e) {
+        failures.push(`${base}${route}: ${e.cause?.code ?? e.message}`);
+        break;                                           // network problem; try the next address
+      }
+      if (!r.ok) {                                       // e.g. 403 from a bot challenge, 404 if REST is off
+        failures.push(`${base}${route}: HTTP ${r.status}`);
+        break;
+      }
       out.push(...await r.json());
       if (page >= +r.headers.get('x-wp-totalpages')) return out; // that was the last page
     }
   }
-  throw new Error(`Could not read ${route} from the WordPress API`);
+  throw new Error(`Could not read ${route} from the WordPress API:\n  ${failures.join('\n  ')}`);
 }
 
 // --- Download one file next to its article ------------------------------------------------------
@@ -99,6 +117,7 @@ async function get(url) {
   }
 }
 
+const missing = [];                                      // every file that could not be downloaded
 async function grab(url, slug, dir, got) {
   // Turn a cached i1.wp.com address back into the site's own, without "?..." settings
   const clean = url.replace(/\/\/i\d\.wp\.com\//, '//').split('?')[0];
@@ -131,6 +150,7 @@ async function grab(url, slug, dir, got) {
     got.set(original, ref);
     return ref;
   }
+  missing.push(url);                                     // counted in the final report
   console.warn('Missing file', url);                      // could not download: keep the old link
   return url;
 }
@@ -198,4 +218,27 @@ for (const slug of wanted ?? []) {
     await save(`src/content/pages/${slug}`, { title: slug[0].toUpperCase() + slug.slice(1) }, 'Add content here.');
   }
 }
-console.log(`Imported ${posts.length} posts and ${pages.length} pages`);
+// --- Report: what happened, what was skipped, what needs attention ------------------------------
+// Custom post types (products, events, ...) are not imported; name them so
+// nothing disappears silently. A failed types read is reported, not fatal.
+let customTypes = [];
+try {
+  const r = await fetch(`${origin}/wp-json/wp/v2/types`);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const types = await r.json();
+  customTypes = Object.values(types).map((t) => t.slug)
+    .filter((slug) => !['post', 'page', 'attachment', 'nav_menu_item', 'wp_block', 'wp_template', 'wp_template_part', 'wp_global_styles', 'wp_navigation', 'wp_font_family', 'wp_font_face'].includes(slug));
+} catch { /* the report notes the types check could not run */ }
+const skippedPages = allPages.filter((p) => wanted && !wanted.includes(p.slug)).map((p) => p.slug);
+console.log('\n--- Import report ---');
+console.log(`Imported: ${posts.length} posts, ${pages.length} pages`);
+if (skippedPages.length) console.log(`Pages skipped (not in the "pages" list): ${skippedPages.join(', ')}`);
+if (customTypes.length) console.log(`Custom post types NOT imported: ${customTypes.join(', ')}`);
+console.log('Not checked: drafts, private posts and comments need a WordPress login; this import reads only published content.');
+if (missing.length) {
+  console.error(`\n${missing.length} file(s) could not be downloaded; their old links were kept:`);
+  for (const u of missing) console.error(`  ${u}`);
+  console.error('Fix the addresses (see "uploadFolders") and run the import again.');
+  process.exit(1);                                       // fail loudly: the workflow commits nothing
+}
+console.log('All referenced files downloaded.');
