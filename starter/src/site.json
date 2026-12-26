@@ -3,8 +3,8 @@
   "_costs": "What can cost money (Codespaces, private-repo Actions, hosting, domain) and how to keep it at $0: see COSTS.md in the chalkline-theme repo.",
 
   "url": "https://www.example.com",
-  "_look": "\"mark\" (navy and yellow) or \"miami\" (teal and coral)",
-  "look": "mark",
+  "_look": "\"professional\" (navy and yellow) or \"warm\" (teal and coral) or \"accessible\" ",
+  "look": "professional",
   "name": "My Site",
   "headline": "Your headline here.",
   "intro": "One sentence saying what this site is about.",
