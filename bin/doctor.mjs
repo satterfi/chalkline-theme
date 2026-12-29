@@ -13,14 +13,16 @@ const read = async (p) => fs.readFile(p, 'utf8').catch(() => null);
 const siteJson = JSON.parse((await read('src/site.json')) ?? 'null');
 if (!siteJson) bad.push('src/site.json missing or not valid JSON.');
 else {
-  for (const key of ['url', 'name', 'look', 'nav', 'externalLinkArrow', 'internalLinkCheck', 'externalLinkCheck', 'showRelated', 'showPrevNext', 'doctorCheck'])
+  for (const key of ['url', 'name', 'look', 'nav', 'externalLinkArrow', 'internalLinkCheck', 'externalLinkCheck', 'showRelated', 'showPrevNext'])
     if (!(key in siteJson)) warn.push(`site.json has no "${key}" option written down (the theme default applies, but nobody can see it).`);
   if (siteJson.url?.includes('example.com')) bad.push('site.json url still says example.com.');
   if (['mark', 'miami', 'navy', 'teal'].includes(siteJson.look))
     warn.push(`site.json look "${siteJson.look}" is an old name; use professional, warm or accessible.`);
-  for (const key of ['externalLinkArrow', 'showCounts', 'showReadTime', 'showRelated', 'showPrevNext', 'doctorCheck'])
+  for (const key of ['externalLinkArrow', 'showCounts', 'showReadTime', 'showRelated', 'showPrevNext'])
     if (key in siteJson && typeof siteJson[key] !== 'boolean')
       warn.push(`site.json "${key}" should be true or false, not ${JSON.stringify(siteJson[key])}.`);
+  if ('doctorCheck' in siteJson && !['warn', 'fail', 'off'].includes(siteJson.doctorCheck))
+    warn.push(`site.json "doctorCheck" should be "warn", "fail" or "off", not ${JSON.stringify(siteJson.doctorCheck)}.`);
   const nav = JSON.stringify(siteJson.nav ?? []);
   if (nav.includes('↗')) warn.push('A menu label contains ↗; the theme adds the arrow itself (externalLinkArrow).');
 }
