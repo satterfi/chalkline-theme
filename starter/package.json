@@ -8,11 +8,10 @@
     "import": "chalkline-import",
     "external-links": "chalkline-external-links",
     "images": "chalkline-images",
-    "doctor": "chalkline-doctor",
-    "sync": "chalkline-sync"
+    "doctor": "chalkline-doctor"
   },
   "dependencies": {
     "astro": "^7.5.1",
-    "chalkline-theme": "github:satterfi/chalkline-theme#v3.10.3"
+    "chalkline-theme": "github:satterfi/chalkline-theme#v3.10.4"
   }
 }
