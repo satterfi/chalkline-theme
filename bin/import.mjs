@@ -12,8 +12,10 @@
 // It writes:
 //   src/content/posts/<name>/index.md   one folder per article, images beside it
 //   src/content/pages/<name>/index.md   the chosen pages, such as About
-// WARNING: it deletes and rebuilds all posts and pages. If any already exist it
-// stops, unless you run:  npm run import -- --force
+// ONE RUN ONLY. The import replaces the starter's sample content. If any
+// real posts or pages already exist it stops with an error and changes
+// nothing: re-running would destroy every edit made since the import.
+// To import again, start over with a fresh copy of the site repository.
 // Skip WordPress "listing" pages (article
 // grids, tag clouds, carousels): the theme generates those automatically.
 //
@@ -33,16 +35,31 @@ import { gfm } from 'turndown-plugin-gfm';       // adds table support
 const site = JSON.parse(await fs.readFile('src/site.json', 'utf8'));
 const cfg = site.import;
 
-// --- Overwrite guard: never replace existing content by accident ---------------------
-const force = process.argv.includes('--force');       // the deliberate "yes, replace it"
+// --- One-run guard: the import may replace only the starter's samples -------------
+// Sample content shipped with the starter; anything else means the import
+// already ran (or real content exists) and re-running would destroy edits.
+const SAMPLES = new Set([
+  'src/content/posts/welcome/index.md',
+  'src/content/pages/about/index.md',
+  'src/content/pages/contact/index.md',
+]);
 const existing = [];                                   // Markdown files already in the site
 for (const d of ['src/content/posts', 'src/content/pages']) {
   const names = await fs.readdir(d, { recursive: true }).catch(() => []); // no folder yet is fine
-  existing.push(...names.filter((n) => /\.mdx?$/.test(n)));
+  existing.push(...names.filter((n) => /\.mdx?$/.test(n)).map((n) => `${d}/${n}`));
 }
-if (existing.length && !force) {
-  console.error(`Stopped: ${existing.length} posts or pages already exist and would be replaced.`);
-  console.error('To replace them anyway, run:  npm run import -- --force');
+const real = existing.filter((f) => !SAMPLES.has(f));
+if (real.length) {
+  console.error('Import blocked: this site already has real content');
+  console.error(`(${real.length} posts or pages), so the WordPress import has`);
+  console.error('already run, or content was added by hand. Re-running would');
+  console.error('delete and rebuild everything, destroying every edit since.');
+  console.error('');
+  console.error('The import is a one-time step. If you truly want to import');
+  console.error('again, start over: create a fresh copy of the site repository');
+  console.error('from the starter (reinstall the theme into a new GitHub repo),');
+  console.error('set the WordPress address in src/site.json, and run the import');
+  console.error('there. Nothing was changed.');
   process.exit(1);
 }
 if (!cfg?.wordpress) throw new Error('Add an "import": { "wordpress": "https://..." } section to src/site.json');
