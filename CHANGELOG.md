@@ -1,6 +1,14 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.0 (2026-12-29)
+
+### Added
+- Related articles and older/newer links under each article
+  (`showRelated`, `relatedCount`, `showPrevNext` options).
+- `chalkline-doctor` (`npm run doctor`): plain-language setup check.
+- Image audit summary: total MB, unused count, largest files.
+
 ## 3.9.0 (2026-12-29)
 
 ### Added
