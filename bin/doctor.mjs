@@ -13,12 +13,12 @@ const read = async (p) => fs.readFile(p, 'utf8').catch(() => null);
 const siteJson = JSON.parse((await read('src/site.json')) ?? 'null');
 if (!siteJson) bad.push('src/site.json missing or not valid JSON.');
 else {
-  for (const key of ['url', 'name', 'look', 'nav', 'externalLinkArrow', 'internalLinkCheck', 'externalLinkCheck', 'showRelated', 'showPrevNext'])
+  for (const key of ['url', 'name', 'look', 'nav', 'externalLinkArrow', 'internalLinkCheck', 'externalLinkCheck', 'showRelated', 'showPrevNext', 'doctorCheck'])
     if (!(key in siteJson)) warn.push(`site.json has no "${key}" option written down (the theme default applies, but nobody can see it).`);
   if (siteJson.url?.includes('example.com')) bad.push('site.json url still says example.com.');
   if (['mark', 'miami', 'navy', 'teal'].includes(siteJson.look))
     warn.push(`site.json look "${siteJson.look}" is an old name; use professional, warm or accessible.`);
-  for (const key of ['externalLinkArrow', 'showCounts', 'showReadTime', 'showRelated', 'showPrevNext'])
+  for (const key of ['externalLinkArrow', 'showCounts', 'showReadTime', 'showRelated', 'showPrevNext', 'doctorCheck'])
     if (key in siteJson && typeof siteJson[key] !== 'boolean')
       warn.push(`site.json "${key}" should be true or false, not ${JSON.stringify(siteJson[key])}.`);
   const nav = JSON.stringify(siteJson.nav ?? []);
@@ -33,9 +33,9 @@ else ok.push(`Theme pinned to ${pin.split('#')[1]}.`);
 for (const script of ['build', 'import', 'images', 'external-links', 'doctor'])
   if (!pkg.scripts?.[script]) warn.push(`package.json has no "${script}" script.`);
 
-for (const wf of ['build-check.yml', 'external-links.yml', 'import.yml', 'site-checks.yml', 'sync.yml'])
-  if (!(await exists(`.github/workflows/${wf}`))) warn.push(`.github/workflows/${wf} missing. Run "Sync from theme" in the Actions tab.`);
-// Managed workflows out of date vs the pinned theme = run sync.
+for (const wf of ['build-check.yml', 'external-links.yml', 'import.yml', 'site-checks.yml'])
+  if (!(await exists(`.github/workflows/${wf}`))) warn.push(`.github/workflows/${wf} missing. Upload it from the theme starter/.github/workflows/ folder.`);
+// Managed workflows out of date vs the pinned theme: warn.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const starterWf = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'starter', '.github', 'workflows');
@@ -43,7 +43,7 @@ for (const wf of await fs.readdir(starterWf).catch(() => [])) {
   const fresh = await read(path.join(starterWf, wf));
   const current = await read(`.github/workflows/${wf}`);
   if (current && current !== fresh)
-    warn.push(`.github/workflows/${wf} differs from the pinned theme. Run "Sync from theme" in the Actions tab.`);
+    warn.push(`.github/workflows/${wf} differs from the pinned theme. Upload the new copy from the theme starter/.github/workflows/ folder.`);
 }
 
 const admin = await read('public/admin/config.yml');
