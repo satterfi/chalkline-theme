@@ -50,7 +50,7 @@
       }
     ]
   },
-  "_externalLinkArrow": "true marks external menu links with an arrow and a screen-reader (external) note. false shows the label exactly as written.",
+  "_externalLinkArrow": "true marks external links (menu and article text) with an arrow and a screen-reader (external) note. false shows the label exactly as written.",
   "externalLinkArrow": true,
   "_home": "Home page layout. sections = blocks shown, top to bottom: featured, topics, carousel, tagCloud, latest (keep featured first). carousel: title, count, order (random or latest). tagCloud: title and count, used only if tagCloud is listed in sections.",
   "home": {
