@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Chalkline doctor: checks a site's setup and prints what is wrong in
 // plain language. Run from the site folder:  npm run doctor
+//   chalkline-doctor --strict   warnings fail too (doctorCheck: "fail")
 // Checks: site.json options documented, theme pin, npm scripts,
 // workflows present, web-editor config, sample content left behind.
 import fs from 'node:fs/promises';
@@ -29,8 +30,18 @@ else ok.push(`Theme pinned to ${pin.split('#')[1]}.`);
 for (const script of ['build', 'import', 'images', 'external-links', 'doctor'])
   if (!pkg.scripts?.[script]) warn.push(`package.json has no "${script}" script.`);
 
-for (const wf of ['build-check.yml', 'external-links.yml', 'import.yml'])
-  if (!(await exists(`.github/workflows/${wf}`))) warn.push(`.github/workflows/${wf} missing.`);
+for (const wf of ['build-check.yml', 'external-links.yml', 'import.yml', 'site-checks.yml', 'sync.yml'])
+  if (!(await exists(`.github/workflows/${wf}`))) warn.push(`.github/workflows/${wf} missing. Run "Sync from theme" in the Actions tab.`);
+// Managed workflows out of date vs the pinned theme = run sync.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const starterWf = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'starter', '.github', 'workflows');
+for (const wf of await fs.readdir(starterWf).catch(() => [])) {
+  const fresh = await read(path.join(starterWf, wf));
+  const current = await read(`.github/workflows/${wf}`);
+  if (current && current !== fresh)
+    warn.push(`.github/workflows/${wf} differs from the pinned theme. Run "Sync from theme" in the Actions tab.`);
+}
 
 const admin = await read('public/admin/config.yml');
 if (!admin) warn.push('No web editor config (public/admin/config.yml). Fine if you never use /admin/.');
@@ -45,5 +56,13 @@ if (await exists('src/content/posts/welcome/index.md'))
 for (const line of ok) console.log(`OK    ${line}`);
 for (const line of warn) console.log(`WARN  ${line}`);
 for (const line of bad) console.log(`FIX   ${line}`);
+// In GitHub Actions, warnings also become annotations on the run,
+// visible without opening the log.
+if (process.env.GITHUB_ACTIONS) {
+  for (const line of warn) console.log(`::warning title=Chalkline doctor::${line}`);
+  for (const line of bad) console.log(`::error title=Chalkline doctor::${line}`);
+}
 console.log(`\n${ok.length} ok, ${warn.length} warnings, ${bad.length} to fix.`);
-if (bad.length) process.exit(1);
+// --strict: warnings fail too. Build check uses it when site.json
+// doctorCheck is "fail". Default: only FIX items fail.
+if (bad.length || (process.argv.includes('--strict') && warn.length)) process.exit(1);
