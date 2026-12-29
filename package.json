@@ -1,6 +1,6 @@
 {
   "name": "chalkline-theme",
-  "version": "3.8.1",
+  "version": "3.8.2",
   "description": "Shared Astro theme and framework for static article sites",
   "type": "module",
   "exports": {

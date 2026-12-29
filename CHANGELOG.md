@@ -1,6 +1,11 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.8.2 (2026-12-29)
+
+### Fixed
+- External link fix mode actually included (missed in 3.8.0/3.8.1 tags).
+
 ## 3.8.1 (2026-12-29)
 
 ### Added

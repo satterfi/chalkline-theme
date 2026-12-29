@@ -5,6 +5,9 @@
 //
 //   chalkline-external-links            report only; always exits 0 (warnings)
 //   chalkline-external-links --strict   exit 1 if any link is confirmed dead
+//   chalkline-external-links --fix      update moved links to their new
+//                                       address; unlink dead links (link
+//                                       text stays); unverified untouched
 //
 // Results are classified honestly:
 //   dead        404 or 410: the page is gone, fix or remove the link
@@ -17,6 +20,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const strict = process.argv.includes('--strict');
+const fix = process.argv.includes('--fix');
 const site = JSON.parse(await fs.readFile('src/site.json', 'utf8'));
 if (site.externalLinkCheck === 'off') {
   console.log('externalLinkCheck is "off" in src/site.json; skipping.');
@@ -84,4 +88,24 @@ show('DEAD - fix or remove', results.dead);
 show('MOVED - consider updating', results.moved);
 show('UNVERIFIED - blocked or unreachable, may work for humans', results.unverified);
 console.log(`\nOK: ${results.ok}, dead: ${results.dead.length}, moved: ${results.moved.length}, unverified: ${results.unverified.length}`);
+
+if (fix && (results.moved.length || results.dead.length)) {
+  // Apply fixes in place: moved links point at their new address,
+  // dead links become plain text (the words stay, the link goes).
+  // Unverified links are never touched: blocked is not dead.
+  const files = new Set([...results.moved, ...results.dead]
+    .flatMap(([url]) => [...found.get(url)]).filter((f) => f.endsWith('.md')));
+  let changed = 0;
+  for (const file of files) {
+    let text = await fs.readFile(file, 'utf8');
+    const before = text;
+    for (const [url, target] of results.moved) text = text.split(url).join(target);
+    for (const [url] of results.dead) {
+      const esc = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      text = text.replace(new RegExp(`\\[([^\\]]+)\\]\\(${esc}\\)`, 'g'), '$1');
+    }
+    if (text !== before) { await fs.writeFile(file, text); changed++; }
+  }
+  console.log(`Fixed: updated ${results.moved.length} moved, unlinked ${results.dead.length} dead, in ${changed} file(s). Review the diff before committing.`);
+}
 if (strict && results.dead.length) process.exit(1);
