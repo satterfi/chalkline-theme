@@ -131,8 +131,10 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
   it in the Actions tab or set `externalLinkCheck: "off"`.
 
 ## Update a site to a newer theme
-On `dev`, change the number after `#` in `package.json`, run `npm install && npm run build`,
-commit, push and merge into `main`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+1. On `dev`, change the number after `#` in `package.json` to the new version. Commit and push; Build check verifies the site still builds.
+2. Actions tab > "Sync from theme" > Run workflow. Updates theme-managed files (workflows, scripts, documented options), commits to `dev`. Review the diff.
+3. Merge `dev` into `main`. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+Forgot step 2? "Site checks" (doctor) warns when managed files differ from the pinned theme.
 
 ## Release a new theme version (theme maintainers)
 1. Set `"version"` in `package.json`, the version in `starter/package.json` and in the `npx` command
