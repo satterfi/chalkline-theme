@@ -1,6 +1,16 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.4 (2026-12-29)
+
+### Changed
+- Sync removed. GitHub forbids workflow tokens pushing workflow
+  changes, so automated sync could never update the files that
+  matter most. Doctor (automatic in Build check, annotations)
+  now reports exactly which managed files differ from the pinned
+  theme; updated workflows are uploaded by hand from the starter
+  folder. No tokens, no extra button.
+
 ## 3.10.3 (2026-12-29)
 
 ### Fixed
