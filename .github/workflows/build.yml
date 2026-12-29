@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10           # a hung build cannot run up minutes
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       # Syntax-check the plain JavaScript files first: fast, clear failures.
       - run: for f in bin/*.mjs src/*.mjs src/pages/*.mjs; do node --check "$f"; done
