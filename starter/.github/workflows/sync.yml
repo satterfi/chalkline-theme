@@ -31,4 +31,4 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add -A .github package.json src/site.json
-          git commit -m "Sync new starter files from theme" && git push || echo "Nothing new to sync."
+          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Sync new starter files from theme" && git push origin HEAD:dev; fi
