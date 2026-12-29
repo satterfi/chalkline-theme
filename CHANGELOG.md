@@ -1,6 +1,15 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.1 (2026-12-29)
+
+### Added
+- Starter "Site checks" workflow: run doctor + image audit by hand
+  from the Actions tab, results in the run log. Nothing committed.
+- `chalkline-sync` (`npm run sync`) + starter "Sync from theme"
+  workflow: adds missing workflows, scripts and documented options
+  from the pinned theme. Managed workflows carry a DO NOT EDIT header and are overwritten; custom-*.yml, settings values and content are never touched.
+
 ## 3.10.0 (2026-12-29)
 
 ### Added
