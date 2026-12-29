@@ -9,7 +9,7 @@
 // A site can override any page by creating its own file at the same address
 // (for example src/pages/tags.astro); the site's own file always wins.
 import { fileURLToPath } from 'node:url';
-import { appendFile, readdir, readFile, stat } from 'node:fs/promises';
+import { appendFile, readdir, readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // Turns a path inside this package into an absolute file path.
@@ -42,7 +42,7 @@ const DEFAULTS = {
   style: {},
   redirects: {},
   internalLinkCheck: 'fail',    // internal links/assets validated at build: "fail", "warn" or "off"
-  externalLinkArrow: true,      // mark external menu links with an arrow; set false to hide it
+  externalLinkArrow: true,      // mark external links (menu and article text) with an arrow; set false to hide it
   externalLinkCheck: 'warn',    // external outlink report (npm run external-links): "warn" or "off"
 };
 
@@ -98,6 +98,30 @@ export default function chalkline(site) {
       // page) so feed readers follow it: Cloudflare reads _redirects.
       'astro:build:done': async ({ dir, logger }) => {
         await appendFile(new URL('_redirects', dir), '/feed /feed.xml 301\n');
+        // External links inside article/page text get the same arrow
+        // as menu links (externalLinkArrow). Own-domain links do not.
+        // Done on generated HTML so it works with any Markdown setup.
+        if (config.externalLinkArrow !== false) {
+          const root0 = fileURLToPath(dir);
+          const own0 = config.url ? new URL(config.url).host : null;
+          const walk0 = async (d) => {
+            for (const e of await readdir(d, { withFileTypes: true })) {
+              const p = join(d, e.name);
+              if (e.isDirectory()) await walk0(p);
+              else if (e.name.endsWith('.html')) {
+                const html = await readFile(p, 'utf8');
+                const out = html.replace(/<a\b[^>]*href="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
+                  (m, href, inner) => {
+                    if (new URL(href).host === own0) return m;
+                    if (inner.includes('\u2197') || inner.includes('<img')) return m;
+                    return m.replace(/<\/a>$/, ' <span aria-hidden="true">\u2197</span><span class="sr-only"> (external)</span></a>');
+                  });
+                if (out !== html) await writeFile(p, out);
+              }
+            }
+          };
+          await walk0(root0);
+        }
         // Internal link check: every site-relative link and asset in the
         // generated HTML must point at a generated file. Deterministic,
         // no network. External links are NOT checked here; see
@@ -145,3 +169,4 @@ export default function chalkline(site) {
     },
   };
 }
+
