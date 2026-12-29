@@ -105,6 +105,8 @@
   "internalLinkCheck": "fail",
   "_externalLinkCheck": "External outlinks are reported by npm run external-links and the monthly External links workflow: dead (404), moved, and unverified (blocked/unreachable) are listed as warnings, never build failures. warn enables the report, off makes it a no-op.",
   "externalLinkCheck": "warn",
+  "_doctorCheck": "Doctor runs in Build check. warn = annotations only. fail = warnings turn the check red. off = skip doctor.",
+  "doctorCheck": "warn",
   "_import": "Used only by the WordPress import (npm run import). WARNING: the import deletes and rebuilds all posts and pages. wordpress = source site address, extraApiBases = extra WordPress API addresses to try, pages = page slugs to import as pages instead of posts. Delete this block if the site never imports.",
   "import": {
     "wordpress": "https://www.example.com",
