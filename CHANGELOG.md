@@ -1,6 +1,16 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.7.1 (2026-12-29)
+
+### Added
+- **Starter build check workflow.** New sites now build on every push
+  and pull request in GitHub Actions, so failures - including the
+  internal link check - surface as a red X on the commit, with the
+  problem list at the end of the run log, before anything merges or
+  deploys. Off switch: disable the workflow, or set the repo variable
+  `CHALKLINE_BUILD_CHECK` to `off`.
+
 ## 3.7.0 (2026-12-29)
 
 ### Added
