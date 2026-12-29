@@ -32,3 +32,14 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: npm run build
+      # Doctor runs automatically so setup problems (including
+      # "run Sync from theme") surface as annotations on every run,
+      # not buried in a log nobody opens. site.json doctorCheck:
+      # "warn" (default, annotations only), "fail" (warnings turn
+      # the check red), "off" (skip doctor entirely).
+      - name: Doctor (setup check)
+        run: |
+          mode=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/site.json','utf8')).doctorCheck ?? 'warn')")
+          echo "doctorCheck: $mode"
+          if [ "$mode" = "off" ]; then exit 0; fi
+          if [ "$mode" = "fail" ]; then npm run doctor -- --strict; else npm run doctor; fi
