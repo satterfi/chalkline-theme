@@ -6,6 +6,9 @@
 ### Added
 - Starter "Site checks" workflow: run doctor + image audit by hand
   from the Actions tab, results in the run log. Nothing committed.
+- Doctor runs automatically in Build check; warnings become
+  annotations. `doctorCheck` option: "warn" (default), "fail"
+  (warnings turn the check red), "off".
 - `chalkline-sync` (`npm run sync`) + starter "Sync from theme"
   workflow: adds missing workflows, scripts and documented options
   from the pinned theme. Managed workflows carry a DO NOT EDIT header and are overwritten; custom-*.yml, settings values and content are never touched.
