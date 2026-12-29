@@ -1,6 +1,14 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.2 (2026-12-29)
+
+### Fixed
+- Sync/external-fix/import workflows push explicitly to `dev`
+  (`git push origin HEAD:dev`) and no longer mask a failed push
+  as "nothing to sync". A green run now means the commit landed
+  or there was genuinely nothing to commit.
+
 ## 3.10.1 (2026-12-29)
 
 ### Added

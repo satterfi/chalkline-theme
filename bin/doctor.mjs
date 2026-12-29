@@ -18,6 +18,9 @@ else {
   if (siteJson.url?.includes('example.com')) bad.push('site.json url still says example.com.');
   if (['mark', 'miami', 'navy', 'teal'].includes(siteJson.look))
     warn.push(`site.json look "${siteJson.look}" is an old name; use professional, warm or accessible.`);
+  for (const key of ['externalLinkArrow', 'showCounts', 'showReadTime', 'showRelated', 'showPrevNext'])
+    if (key in siteJson && typeof siteJson[key] !== 'boolean')
+      warn.push(`site.json "${key}" should be true or false, not ${JSON.stringify(siteJson[key])}.`);
   const nav = JSON.stringify(siteJson.nav ?? []);
   if (nav.includes('↗')) warn.push('A menu label contains ↗; the theme adds the arrow itself (externalLinkArrow).');
 }
