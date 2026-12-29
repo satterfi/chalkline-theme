@@ -1,6 +1,13 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.9.0 (2026-12-29)
+
+### Added
+- External link arrow now applies inside article and page text too,
+  not just menu links. Own-domain links are not marked. Same
+  `externalLinkArrow` option controls both.
+
 ## 3.8.2 (2026-12-29)
 
 ### Fixed
