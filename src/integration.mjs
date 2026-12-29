@@ -9,7 +9,8 @@
 // A site can override any page by creating its own file at the same address
 // (for example src/pages/tags.astro); the site's own file always wins.
 import { fileURLToPath } from 'node:url';
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readdir, readFile, stat } from 'node:fs/promises';
+import { join } from 'node:path';
 
 // Turns a path inside this package into an absolute file path.
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -40,6 +41,9 @@ const DEFAULTS = {
   footer: {},
   style: {},
   redirects: {},
+  internalLinkCheck: 'fail',    // internal links/assets validated at build: "fail", "warn" or "off"
+  externalLinkArrow: true,      // mark external menu links with an arrow; set false to hide it
+  externalLinkCheck: 'warn',    // external outlink report (npm run links): "warn" or "off"
 };
 
 export default function chalkline(site) {
@@ -92,8 +96,51 @@ export default function chalkline(site) {
 
       // WordPress served the feed at /feed/. A real 301 (not a meta-refresh
       // page) so feed readers follow it: Cloudflare reads _redirects.
-      'astro:build:done': async ({ dir }) => {
+      'astro:build:done': async ({ dir, logger }) => {
         await appendFile(new URL('_redirects', dir), '/feed /feed.xml 301\n');
+        // Internal link check: every site-relative link and asset in the
+        // generated HTML must point at a generated file. Deterministic,
+        // no network. External links are NOT checked here; see
+        // bin/links.mjs (npm run links) for the outlink report.
+        if (config.internalLinkCheck === 'off') return;
+        const root = fileURLToPath(dir);
+        const exists = async (p) => {
+          for (const c of [p, join(p, 'index.html'), `${p.replace(/\/$/, '')}.html`]) {
+            if (await stat(join(root, c)).catch(() => null)) return true;
+          }
+          return false;
+        };
+        const ownHost = config.url ? new URL(config.url).host : null;
+        const broken = [];
+        const walk = async (d) => {
+          for (const e of await readdir(d, { withFileTypes: true })) {
+            const p = join(d, e.name);
+            if (e.isDirectory()) await walk(p);
+            else if (e.name.endsWith('.html')) {
+              const html = await readFile(p, 'utf8');
+              for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+                let href = m[1];
+                if (/^(#|mailto:|tel:|data:|javascript:)/.test(href)) continue;
+                if (/^https?:\/\//.test(href)) {
+                  const u = new URL(href);
+                  if (u.host !== ownHost) continue; // external: not this check
+                  href = u.pathname;
+                }
+                if (!href.startsWith('/') || href.startsWith('//')) continue;
+                const target = decodeURIComponent(href.split(/[#?]/)[0]);
+                if (target && !(await exists(target))) {
+                  broken.push(`${href}  (in ${p.slice(root.length)})`);
+                }
+              }
+            }
+          }
+        };
+        await walk(root);
+        if (broken.length) {
+          const msg = `Internal link check: ${broken.length} broken internal link(s):\n  ${[...new Set(broken)].join('\n  ')}`;
+          if (config.internalLinkCheck === 'warn') logger.warn(msg);
+          else throw new Error(msg);
+        }
       },
     },
   };
