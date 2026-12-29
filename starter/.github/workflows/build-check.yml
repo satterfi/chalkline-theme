@@ -1,0 +1,27 @@
+# Build check: builds the site on every push and pull request, so
+# problems (including broken internal links, which fail the build)
+# surface here in GitHub before anything merges or deploys.
+# A red X means open the run log; the problem list is at the end.
+# Cost: about a minute per push on a standard runner. Free/unlimited
+# on a public repo; private repos use included allowance. To stop it:
+# Actions tab > Build check > ... > Disable workflow, or set the repo
+# variable CHALKLINE_BUILD_CHECK to "off" (Settings > Secrets and
+# variables > Actions > Variables). Do not make it a required check
+# while it is off.
+name: Build check
+on: [push, pull_request]
+permissions: { contents: read }
+concurrency:
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    if: vars.CHALKLINE_BUILD_CHECK != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run build
