@@ -85,6 +85,12 @@
   "showCounts": true,
   "_showReadTime": "true shows 4 min read on cards and articles. false hides it.",
   "showReadTime": true,
+  "_showRelated": "true shows related articles (shared categories/tags) under each article. false hides them.",
+  "showRelated": true,
+  "_relatedCount": "How many related articles to show.",
+  "relatedCount": 3,
+  "_showPrevNext": "true shows older/newer article links under each article. false hides them.",
+  "showPrevNext": true,
   "_routes": "Web address folders for posts, categories, tags, the tag cloud page and the all-articles page. Changing these breaks existing links. Empty tagCloud or archive turns that page off; empty posts puts articles at the top level.",
   "routes": {
     "posts": "post",
