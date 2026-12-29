@@ -37,7 +37,7 @@ Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, o
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.8.0 chalkline-new . mysite.com your-github-name
+npx --yes --package=github:satterfi/chalkline-theme#v3.8.1 chalkline-new . mysite.com your-github-name
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -125,9 +125,10 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
   generated pages (`internalLinkCheck` in `site.json`: `fail` default,
   `warn`, `off`). External links are never checked at build time.
 - `npm run external-links` reports external outlinks: dead (404), moved, and
-  unverified (blocked/unreachable) as warnings. The starter includes a
-  monthly "External links" workflow; disable it in the Actions tab or
-  set `externalLinkCheck: "off"`.
+  unverified (blocked/unreachable) as warnings. `--fix` updates moved
+  links and unlinks dead ones. The starter includes a monthly
+  "External links" workflow (report) with a manual fix mode; disable
+  it in the Actions tab or set `externalLinkCheck: "off"`.
 
 ## Update a site to a newer theme
 On `dev`, change the number after `#` in `package.json`, run `npm install && npm run build`,
