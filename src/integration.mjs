@@ -43,7 +43,7 @@ const DEFAULTS = {
   redirects: {},
   internalLinkCheck: 'fail',    // internal links/assets validated at build: "fail", "warn" or "off"
   externalLinkArrow: true,      // mark external menu links with an arrow; set false to hide it
-  externalLinkCheck: 'warn',    // external outlink report (npm run links): "warn" or "off"
+  externalLinkCheck: 'warn',    // external outlink report (npm run external-links): "warn" or "off"
 };
 
 export default function chalkline(site) {
@@ -101,7 +101,7 @@ export default function chalkline(site) {
         // Internal link check: every site-relative link and asset in the
         // generated HTML must point at a generated file. Deterministic,
         // no network. External links are NOT checked here; see
-        // bin/links.mjs (npm run links) for the outlink report.
+        // bin/external-links.mjs (npm run external-links) for the outlink report.
         if (config.internalLinkCheck === 'off') return;
         const root = fileURLToPath(dir);
         const exists = async (p) => {
