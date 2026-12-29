@@ -46,7 +46,8 @@ const DEFAULTS = {
   redirects: {},
   internalLinkCheck: 'fail',    // internal links/assets validated at build: "fail", "warn" or "off"
   externalLinkArrow: true,      // mark external links (menu and article text) with an arrow; set false to hide it
-  externalLinkCheck: 'warn',    // external outlink report (npm run external-links): "warn" or "off"
+  externalLinkCheck: 'warn',    // external outlink report: "warn" or "off"
+  doctorCheck: 'warn',          // doctor in Build check: "warn", "fail" or "off"
 };
 
 export default function chalkline(site) {
