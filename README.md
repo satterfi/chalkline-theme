@@ -37,7 +37,7 @@ Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, o
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.7.0 chalkline-new . mysite.com your-github-name
+npx --yes --package=github:satterfi/chalkline-theme#v3.7.1 chalkline-new . mysite.com your-github-name
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -120,6 +120,9 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
 - `npx chalkline-import` copies posts, pages and images from WordPress. It stops if content exists
   unless you add `--force`. It skips WordPress listing pages, which the theme generates.
 - `npm run images` lists every image beside a post, with size and credit, in `image-report.csv`.
+- The starter includes a "Build check" workflow that builds the site
+  on every push and pull request, so build failures (including broken
+  internal links) surface in GitHub before anything merges or deploys.
 - Internal links and images are validated at build time against the
   generated pages (`internalLinkCheck` in `site.json`: `fail` default,
   `warn`, `off`). External links are never checked at build time.
