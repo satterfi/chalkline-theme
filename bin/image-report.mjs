@@ -34,4 +34,10 @@ for (const slug of await fs.readdir(root)) {
 // Write the CSV, quoting every cell so commas in names cannot break it.
 await fs.writeFile('image-report.csv', rows.map((r) => r.map((c) => `"${c}"`).join(',')).join('\n') + '\n');
 const noCredit = rows.slice(1).filter((r) => !r[6]).length;
-console.log(`${rows.length - 1} images found; ${noCredit} have no image_credit note. Details: image-report.csv`);
+const totalMb = rows.slice(1).reduce((n, r) => n + (+r[5] || 0), 0) / 1024;
+const unused = rows.slice(1).filter((r) => r[2] === 'UNUSED');
+const largest = [...rows.slice(1)].sort((a, b) => b[5] - a[5]).slice(0, 5);
+console.log(`${rows.length - 1} images, ${totalMb.toFixed(1)} MB total; ${noCredit} have no image_credit note; ${unused.length} unused.`);
+console.log('Largest:');
+for (const r of largest) console.log(`  ${r[5]} KB  ${r[0]}/${r[1]}  (${r[2]})`);
+console.log('Details: image-report.csv');
