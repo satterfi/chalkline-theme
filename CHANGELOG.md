@@ -1,6 +1,11 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.8.1 (2026-12-29)
+
+### Added
+- External link fix mode (see 3.8.0 entry; shipped here).
+
 ## 3.8.0 (2026-12-29)
 
 ### Changed
@@ -11,6 +16,11 @@
   with a fresh copy of the site repository. The `--force` flag is
   gone. The error message is the documentation, for people who never
   read the README.
+- **External link fix mode.** `npm run external-links -- --fix`
+  updates moved links to their new address and unlinks dead links
+  (text stays); unverified links are never touched. The starter
+  workflow gains a manual fix mode that commits to `dev` for review;
+  the monthly schedule stays report-only.
 
 ## 3.7.1 (2026-12-29)
 
