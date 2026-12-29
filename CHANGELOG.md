@@ -1,6 +1,29 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.7.0 (2026-12-29)
+
+### Added
+- **Internal link check.** Every site-relative link and image in the
+  generated HTML is validated against the generated pages at build
+  time. `internalLinkCheck` in `site.json`: `"fail"` (default) stops
+  the build listing each broken link and the page it appears on,
+  `"warn"` prints the list and builds, `"off"` skips. External links
+  are never checked at build time.
+- **External link report.** `chalkline-external-links` (`npm run external-links`) checks
+  outlinks in content and menus and classifies them dead (404/410),
+  moved, or unverified (403/429/timeout - blocked checkers are never
+  reported as dead). Warnings only. The starter includes a monthly
+  "External links" workflow (1st of the month, plus manual runs);
+  disable it in the Actions tab or set `externalLinkCheck: "off"`.
+- **External menu links** in the header and footer are marked with an
+  arrow and a screen-reader "(external)" note automatically
+  (`externalLinkArrow`, default true).
+- **Build check** now verifies the starter editor config defines a
+  top-level `media_folder`, the omission that broke the editor twice.
+- **Starter `site.json` documents every option** with a note, including
+  the new link-check and arrow settings.
+
 ## 3.6.0 (2026-12-26)
 
 ### Added
