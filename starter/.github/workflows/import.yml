@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15        # a hung import cannot run up minutes
     steps:
-      - uses: actions/checkout@v4           # copy the repo into the job
+      - uses: actions/checkout@v5           # copy the repo into the job
         with: { ref: dev }                  # imported content lands on dev
-      - uses: actions/setup-node@v4         # install Node.js
+      - uses: actions/setup-node@v5         # install Node.js
         with: { node-version: 22 }
       # If the importer reports missing files it exits with an error and
       # nothing is committed, so a broken import never lands silently.
