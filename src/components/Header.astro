@@ -1,5 +1,8 @@
 ---
 const { site } = Astro.props;
+// External menu links (full https:// addresses) get an arrow and a
+// screen-reader note automatically, so labels stay clean: "LinkedIn".
+const ext = (href) => site.externalLinkArrow !== false && /^https?:\/\//.test(href);
 ---
 
 <header class="top">
@@ -7,7 +10,7 @@ const { site } = Astro.props;
     <a class="brand" href="/">{site.name}</a>
     <span>
       {site.nav.map((n) => (
-        <Fragment><a href={n.href}>{n.label}</a>{' '}</Fragment>
+        <Fragment><a href={n.href}>{n.label}{ext(n.href) && <> ↗<span class="sr-only"> (external)</span></>}</a>{' '}</Fragment>
       ))}
     </span>
   </nav>
