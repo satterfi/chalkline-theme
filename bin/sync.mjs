@@ -46,7 +46,7 @@ const starterSite = JSON.parse(await fs.readFile(path.join(starter, 'src/site.js
 // nav, headline...) are yours and are never copied from the starter.
 const OPTION_KEYS = ['look', 'externalLinkArrow', 'homeCount', 'showCounts',
   'showReadTime', 'showRelated', 'relatedCount', 'showPrevNext',
-  'internalLinkCheck', 'externalLinkCheck'];
+  'internalLinkCheck', 'externalLinkCheck', 'doctorCheck'];
 for (const key of OPTION_KEYS) {
   if (!(key in starterSite) || key in site) continue;
   const value = starterSite[key];
