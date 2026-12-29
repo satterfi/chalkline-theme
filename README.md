@@ -37,7 +37,7 @@ Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, o
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.6.0 chalkline-new . mysite.com your-github-name
+npx --yes --package=github:satterfi/chalkline-theme#v3.7.0 chalkline-new . mysite.com your-github-name
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -102,6 +102,9 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
 | `style` | overrides, for example `{ "--cols": "3", "--accent": "#2fbf9b" }` |
 | `redirects` | old address to new address, for example `{ "/old-page": "/articles/" }` |
 | `import` | WordPress address, extra API addresses and which pages to import |
+| `internalLinkCheck` | `"fail"` (default), `"warn"` or `"off"`: internal links/images validated at build time |
+| `externalLinkCheck` | `"warn"` (default) or `"off"`: external outlink report (`npm run external-links`, monthly workflow) |
+| `externalLinkArrow` | `true` (default) marks external menu links with an arrow; `false` hides it |
 
 Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --accent --link --head --size --radius
 
@@ -117,6 +120,13 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
 - `npx chalkline-import` copies posts, pages and images from WordPress. It stops if content exists
   unless you add `--force`. It skips WordPress listing pages, which the theme generates.
 - `npm run images` lists every image beside a post, with size and credit, in `image-report.csv`.
+- Internal links and images are validated at build time against the
+  generated pages (`internalLinkCheck` in `site.json`: `fail` default,
+  `warn`, `off`). External links are never checked at build time.
+- `npm run external-links` reports external outlinks: dead (404), moved, and
+  unverified (blocked/unreachable) as warnings. The starter includes a
+  monthly "External links" workflow; disable it in the Actions tab or
+  set `externalLinkCheck: "off"`.
 
 ## Update a site to a newer theme
 On `dev`, change the number after `#` in `package.json`, run `npm install && npm run build`,
