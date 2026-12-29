@@ -37,7 +37,7 @@ Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, o
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v3.7.1 chalkline-new . mysite.com your-github-name
+npx --yes --package=github:satterfi/chalkline-theme#v3.8.0 chalkline-new . mysite.com your-github-name
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
@@ -71,7 +71,6 @@ Do steps 1 and 2 first, and keep WordPress online until you have checked every p
 1. Add to `src/site.json` (put a comma after the entry before it):
    `"import": { "wordpress": "https://www.mysite.com", "pages": ["about", "contact"] }`
 2. Run it from the repo's **Actions** tab ("Import from WordPress" > **Run workflow**),
-   or on your own computer with `npm run import -- --force`. **This replaces all
    posts and pages**, including the sample ones. The importer ends with a report:
    what was imported, what was skipped, and any file it could not download. If a
    file is missing it fails on purpose and the workflow commits nothing, so fix
@@ -118,7 +117,6 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
   including the `/admin/` web editor and the WordPress import workflow. It never
   overwrites files. The GitHub name lets the editor save back to your repo.
 - `npx chalkline-import` copies posts, pages and images from WordPress. It stops if content exists
-  unless you add `--force`. It skips WordPress listing pages, which the theme generates.
 - `npm run images` lists every image beside a post, with size and credit, in `image-report.csv`.
 - The starter includes a "Build check" workflow that builds the site
   on every push and pull request, so build failures (including broken
