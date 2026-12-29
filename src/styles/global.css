@@ -36,6 +36,9 @@
   [data-look=accessible]{color-scheme:dark;--bg:#000;--card:#111;--ink:#fff;--soft:#e8e8e8;--link:#8ab4ff}
 }
 
+/* Screen-reader-only text (for example the "(external)" link note) */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 /* --- Page basics ---------------------------------------------------------- */
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--size)/1.65 Inter,system-ui,sans-serif}
