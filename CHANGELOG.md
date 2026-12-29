@@ -1,6 +1,12 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.3 (2026-12-29)
+
+### Fixed
+- Sync workflow declares `workflows: write` permission; without it
+  GitHub rejects pushes that update workflow files.
+
 ## 3.10.2 (2026-12-29)
 
 ### Fixed
