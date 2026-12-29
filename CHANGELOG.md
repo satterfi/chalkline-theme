@@ -1,6 +1,17 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.8.0 (2026-12-29)
+
+### Changed
+- **WordPress import is one run only.** The importer now replaces only
+  the starter's sample content. If any real posts or pages exist it
+  stops with an error explaining that re-running would destroy every
+  edit since the import, and that importing again means starting over
+  with a fresh copy of the site repository. The `--force` flag is
+  gone. The error message is the documentation, for people who never
+  read the README.
+
 ## 3.7.1 (2026-12-29)
 
 ### Added
