@@ -15,7 +15,9 @@
 name: Sync from theme
 on:
   workflow_dispatch:
-permissions: { contents: write }
+# workflows: write is required because sync updates workflow files;
+# without it GitHub rejects the push.
+permissions: { contents: write, workflows: write }
 jobs:
   sync:
     runs-on: ubuntu-latest
