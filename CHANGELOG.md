@@ -1,6 +1,12 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.5 (2026-12-29)
+
+### Fixed
+- Doctor no longer demands doctorCheck be true/false; it
+  validates "warn" / "fail" / "off".
+
 ## 3.10.4 (2026-12-29)
 
 ### Changed
