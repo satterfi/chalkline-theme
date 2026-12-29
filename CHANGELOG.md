@@ -1,6 +1,12 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.6 (2026-12-29)
+
+### Fixed
+- Workflows use actions/checkout@v5 and actions/setup-node@v5;
+  no more Node.js 20 deprecation annotation on every run.
+
 ## 3.10.5 (2026-12-29)
 
 ### Fixed
