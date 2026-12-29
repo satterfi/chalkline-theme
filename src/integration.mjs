@@ -20,7 +20,10 @@ const DEFAULTS = {
   look: 'professional',         // "professional", "warm" or "accessible" (see global.css); old names still work
   homeCount: 12,                // articles shown on the home page under the featured one
   showCounts: true,             // show article counts beside categories and tags; set false in site.json to hide them
-  showReadTime: true,           // show "4 min read" on cards and articles; set false in site.json to hide it
+  showReadTime: true,           // "4 min read" on cards and articles; set false to hide
+  showRelated: true,            // related articles under each article; set false to hide
+  relatedCount: 3,              // how many related articles to show
+  showPrevNext: true,           // older/newer article links; set false to hide           // show "4 min read" on cards and articles; set false in site.json to hide it
   home: {
     // Which blocks the home page shows, top to bottom. Available: featured, topics,
     // carousel, tagCloud, latest. Keep "featured" first so it overlaps the header band.
