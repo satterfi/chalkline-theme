@@ -45,3 +45,4 @@ jobs:
           grep -q 'property="og:title"' index.html
           grep -q 'min read' index.html
           test -f admin/index.html && test -f admin/config.yml
+          grep -q '^media_folder:' admin/config.yml
