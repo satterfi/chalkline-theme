@@ -1,0 +1,25 @@
+# External link (outlink) report. Runs automatically on the 1st of each
+# month, and manually from the Actions tab ("External links" > Run).
+# Warnings only: dead/moved/unverified outlinks are listed in the run
+# log; the build is never blocked. Internal links are checked at build
+# time instead (internalLinkCheck in src/site.json).
+# Cost: about a minute monthly on a standard runner. Free/unlimited on
+# a public repo; private repos use included allowance. To stop it:
+# Actions tab > External links > ... > Disable workflow, or set
+# "externalLinkCheck": "off" in src/site.json (run becomes a no-op).
+name: External links
+on:
+  schedule:
+    - cron: '0 6 1 * *'   # 06:00 UTC on the 1st of each month
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm run external-links
