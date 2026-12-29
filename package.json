@@ -18,7 +18,7 @@
   "bin": {
     "chalkline-new": "./bin/new-site.mjs",
     "chalkline-import": "./bin/import.mjs",
-    "chalkline-images": "./bin/image-report.mjs"
+    "chalkline-images": "./bin/image-report.mjs",
     "chalkline-external-links": "./bin/external-links.mjs"
   },
   "dependencies": {
