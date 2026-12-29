@@ -1,20 +1,111 @@
 {
-  "_about": "Settings for this site. Names starting with _ are notes; the theme ignores them.",
-  "_costs": "What can cost money (Codespaces, private-repo Actions, hosting, domain) and how to keep it at $0: see COSTS.md in the chalkline-theme repo.",
-
-  "url": "https://www.example.com",
-  "_look": "\"professional\" (navy and yellow) or \"warm\" (teal and coral) or \"accessible\" ",
-  "look": "professional",
-  "name": "My Site",
-  "headline": "Your headline here.",
-  "intro": "One sentence saying what this site is about.",
-  "_homeCount": "Number of articles under Latest",
-  "homeCount": 4,
-  "nav": [
-    { "label": "Articles", "href": "/articles/" },
-    { "label": "About", "href": "/about/" },
-    { "label": "Contact", "href": "/contact/" }
+  "_about": [
+    "Settings for this site. The chalkline-theme reads this file at build time.",
+    "Every available option is listed here with a note. Names starting with _",
+    "are notes; the theme ignores them. Never put a note inside \"style\" or",
+    "\"redirects\": every entry there is treated as a real setting.",
+    "Keep double quotes around text and no comma after the last item."
   ],
-  "footer": { "legal": "All rights reserved.", "links": [{ "label": "Contact", "href": "/contact/" }] },
-  "home": { "sections": ["featured", "topics", "latest"] }
+  "_costs": "What can cost money (Codespaces, private-repo Actions, hosting, domain) and how to keep it at $0: see COSTS.md in the chalkline-theme repo.",
+  "_url": "The site's public address. Used for canonical links, share cards, feed and sitemap, even on a staging copy.",
+  "url": "https://www.example.com",
+  "_name": "Site name: shown in the header, footer and browser tab.",
+  "name": "My Site",
+  "_headline": "Large heading at the top of the home page.",
+  "headline": "Your headline here.",
+  "_intro": "Sentence under the headline. Also the default search-engine description.",
+  "intro": "One sentence saying what this site is about.",
+  "_author": "Optional. Author name for article share cards and structured data. Empty means use the site name.",
+  "author": "",
+  "_image": "Optional. Default share-card image path, for example /images/share.jpg. Empty means articles use their top image and other pages have none.",
+  "image": "",
+  "_favicon": "Optional. Favicon path, for example /favicon.svg. Empty means no favicon link is emitted.",
+  "favicon": "",
+  "_look": "Design set: professional (navy/yellow, dense), warm (teal/coral, serif, rounded) or accessible (large type, high contrast, two columns).",
+  "look": "professional",
+  "_style": "Optional look overrides, for example {\"--cols\": \"3\", \"--page\": \"72rem\"}. {} means none.",
+  "style": {},
+  "_nav": "Header menu, left to right. label = text shown, href = page it opens. Full https:// addresses are external links.",
+  "nav": [
+    {
+      "label": "Articles",
+      "href": "/articles/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "_footer": "Footer text and links. legal follows the copyright year and site name. links may be [] for none.",
+  "footer": {
+    "legal": "All rights reserved.",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  "_externalLinkArrow": "true marks external menu links with an arrow and a screen-reader (external) note. false shows the label exactly as written.",
+  "externalLinkArrow": true,
+  "_home": "Home page layout. sections = blocks shown, top to bottom: featured, topics, carousel, tagCloud, latest (keep featured first). carousel: title, count, order (random or latest). tagCloud: title and count, used only if tagCloud is listed in sections.",
+  "home": {
+    "sections": [
+      "featured",
+      "topics",
+      "latest"
+    ],
+    "carousel": {
+      "title": "Explore",
+      "count": 10,
+      "order": "random"
+    },
+    "tagCloud": {
+      "title": "Popular tags",
+      "count": 30
+    }
+  },
+  "_homeCount": "Number of articles under Latest on the home page. The featured article is extra.",
+  "homeCount": 4,
+  "_archive": "Heading and introduction on the all-articles page.",
+  "archive": {
+    "title": "Articles",
+    "intro": ""
+  },
+  "_tagCloud": "Heading and introduction on the tags page.",
+  "tagCloud": {
+    "title": "Tags",
+    "intro": ""
+  },
+  "_showCounts": "true shows article counts beside categories and tags. false hides them.",
+  "showCounts": true,
+  "_showReadTime": "true shows 4 min read on cards and articles. false hides it.",
+  "showReadTime": true,
+  "_routes": "Web address folders for posts, categories, tags, the tag cloud page and the all-articles page. Changing these breaks existing links. Empty tagCloud or archive turns that page off; empty posts puts articles at the top level.",
+  "routes": {
+    "posts": "post",
+    "categories": "post/category",
+    "tags": "post/tag",
+    "tagCloud": "tags",
+    "archive": "articles"
+  },
+  "_redirects": "Forwards old addresses (left) to new ones (right), for example {\"/old-page/\": \"/new-page/\"}. {} means none.",
+  "redirects": {},
+  "_internalLinkCheck": "Internal links and images are validated at build time against the generated pages. fail stops the build listing each broken link, warn prints the list and builds anyway, off skips the check. External links are never checked at build time.",
+  "internalLinkCheck": "fail",
+  "_externalLinkCheck": "External outlinks are reported by npm run external-links and the monthly External links workflow: dead (404), moved, and unverified (blocked/unreachable) are listed as warnings, never build failures. warn enables the report, off makes it a no-op.",
+  "externalLinkCheck": "warn",
+  "_import": "Used only by the WordPress import (npm run import). WARNING: the import deletes and rebuilds all posts and pages. wordpress = source site address, extraApiBases = extra WordPress API addresses to try, pages = page slugs to import as pages instead of posts. Delete this block if the site never imports.",
+  "import": {
+    "wordpress": "https://www.example.com",
+    "extraApiBases": [],
+    "pages": [
+      "about",
+      "contact"
+    ]
+  }
 }
