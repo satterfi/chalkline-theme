@@ -13,35 +13,34 @@ the linked pages are the authority.
 | Thing | Free allowance | Can it bill you? |
 | --- | --- | --- |
 | GitHub repo, web editor, branches, pull requests, releases | Unlimited, public or private | No |
-| Build-check workflow (GitHub Actions) | Public repo: free and unlimited on standard runners. Private repo: $12/month of included compute on GitHub Free (2,000 standard Linux minutes), then $0.006/minute | Only private, past the allowance |
-| WordPress import workflow (site repo, manual button) | Same Actions allowance as above | Only private, past the allowance |
+| GitHub Actions checks and updates (build check, monthly link report, weekly theme update) | Public repo: free and unlimited on standard runners. Private repo: $12/month of included compute on GitHub Free (2,000 standard Linux minutes), then $0.006/minute | Only private, past the allowance |
+| Manual Actions (setup/images check, WordPress import) | Same Actions allowance as above | Only private, past the allowance |
 | GitHub Codespaces | Personal GitHub Free: 120 core-hours and 15 GB-months of storage a month | Yes, past the quota — storage accrues even while stopped |
 | Cloudflare Workers (hosting) | Static files: free and unlimited requests. Worker requests: 100,000/day, then requests are refused, not billed | Only if you upgrade to Workers Paid ($5/month minimum) |
 | Domain name | None | Yes — yearly registration/renewal at your registrar |
 | Git LFS, GitHub Packages, AI credits | Small included amounts | Chalkline does not use them; they only bill if you turn them on |
 | Google Fonts, npm packages | Free | No |
 
-## The switch: turn the build check off
+## The switches: turn automation off
 
-The one piece of automation Chalkline adds is the build-check workflow
-(`.github/workflows/build.yml`). It runs on a standard runner, uploads
-no artifacts, uses no cache, cancels superseded runs, skips
-documentation-only changes, and times out after 10 minutes, so a run
-costs about 1–2 minutes of compute.
+Chalkline automation is five thin workflow stubs in the site calling central
+logic in the theme. Runs are short (about 1–2 minutes, standard runner,
+10–15 minute timeouts, superseded build checks cancelled). Report artifacts
+(image/link reports) are small text files; on private repos artifact storage
+counts against the included allowance and expires automatically.
 
-- **Public repo:** it is free and unlimited. Leave it on.
-- **Private repo:** it draws on your included Actions allowance. To
-  switch it off entirely, set a repository variable *before* the
-  workflow first runs: repo **Settings → Secrets and variables →
-  Actions → Variables tab → New repository variable**, name
-  `CHALKLINE_BUILD_CHECK`, value `off`. Delete the variable (or set it
-  to anything else) to switch it back on. If you switch it off, do not
-  make "Build check" a required status check, or pull requests will
-  wait forever for a check that never runs.
-
-The WordPress import workflow in a site repo only runs when you click
-its button, so it cannot surprise you; the same private-repo allowance
-applies to that one run.
+- **Public repo:** Actions on standard runners are free and unlimited.
+- **Private repo:** runs draw on the included allowance (2,000 standard
+  Linux minutes/month on GitHub Free, then $0.006/minute). Off switches,
+  set before the first run if you want them:
+  - Build check: repository variable `CHALKLINE_CHECK_THAT_THE_SITE_BUILDS=off`
+    (Settings → Secrets and variables → Actions → Variables). Do not make it
+    a required status check while off.
+  - Theme updates: `"themeUpdates": "off"` in `src/site.json`.
+  - Monthly link report: `"checkLinksToOtherWebsites": "off"` in `src/site.json`.
+  - Any action: Actions tab → the action → **… → Disable workflow**.
+- No credentials are needed for any of it; the built-in workflow token is
+  used, and it cannot change workflow files.
 
 ## The hard backstop: $0 budgets
 
