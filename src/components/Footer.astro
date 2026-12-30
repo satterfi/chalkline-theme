@@ -6,7 +6,7 @@ const foot =
   typeof site.footer === 'string'
     ? { legal: site.footer }
     : (site.footer ?? {});
-const ext = (href) => site.externalLinkArrow !== false && /^https?:\/\//.test(href); // mark external links like the header
+const ext = (href) => site.markLinksToOtherWebsitesWithArrow !== false && /^https?:\/\//.test(href); // mark external links like the header
 ---
 
 <footer class="site-foot">

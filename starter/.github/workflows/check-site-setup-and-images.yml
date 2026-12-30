@@ -1,0 +1,15 @@
+# Chalkline stub: this file only says WHEN to run and WHAT permission
+# to grant. The real steps live in the chalkline-theme repo and update
+# automatically within v4. Do not add steps here; your own automation
+# goes in a separate custom-<something>.yml file.
+# Manual only (Actions tab > Run workflow). Read-only; changes
+# nothing. Produces a downloadable image-report.csv artifact.
+name: Check site setup and images
+on: workflow_dispatch
+permissions: { contents: read }
+concurrency:
+  group: check-site-setup-and-images
+  cancel-in-progress: true
+jobs:
+  check-site-setup-and-images:
+    uses: satterfi/chalkline-theme/.github/workflows/check-site-setup-and-images-reusable.yml@v4

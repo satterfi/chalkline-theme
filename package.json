@@ -16,11 +16,12 @@
     "./Post.astro": "./src/layouts/PostLayout.astro"
   },
   "bin": {
-    "chalkline-new": "./bin/new-site.mjs",
-    "chalkline-import": "./bin/import.mjs",
-    "chalkline-images": "./bin/image-report.mjs",
-    "chalkline-external-links": "./bin/external-links.mjs",
-    "chalkline-doctor": "bin/doctor.mjs"
+    "chalkline-create-a-new-chalkline-site": "./bin/create-a-new-chalkline-site.mjs",
+    "chalkline-import-articles-from-wordpress": "./bin/import-articles-from-wordpress.mjs",
+    "chalkline-report-site-images": "./bin/report-site-images.mjs",
+    "chalkline-check-links-to-other-websites": "./bin/check-links-to-other-websites.mjs",
+    "chalkline-check-site-setup": "./bin/check-site-setup.mjs",
+    "chalkline-update-the-chalkline-theme": "./bin/update-the-chalkline-theme.mjs"
   },
   "dependencies": {
     "turndown": "^7.2.0",

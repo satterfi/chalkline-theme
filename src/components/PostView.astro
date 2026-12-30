@@ -11,7 +11,7 @@ const { Content } = await render(entry);
 const { title, date, updated, description, categories, tags, image, imageAlt, imageCredit } = entry.data;
 // Related articles: shared categories count double, shared tags single.
 // Previous/next follow publish-date order. Both can be turned off in
-// site.json (showRelated / showPrevNext).
+// site.json (showRelatedArticles / showOlderAndNewerArticleLinks).
 const posts = await allPosts();
 const idx = posts.findIndex((p) => p.id === entry.id);
 const newer = idx > 0 ? posts[idx - 1] : null;
@@ -21,14 +21,14 @@ const score = (p) =>
   p.data.tags.map(tagName).filter((t) => tags.map(tagName).includes(t)).length;
 const related = posts.filter((p) => p.id !== entry.id && score(p) > 0)
   .sort((a, b) => score(b) - score(a) || +b.data.date - +a.data.date)
-  .slice(0, site.relatedCount ?? 3);
+  .slice(0, site.relatedArticleCount ?? 3);
 ---
 <PostLayout {site} {title} {description} date={day(date)}
   {image} {imageAlt} type="article" published={date} modified={updated}>
-  {(site.showReadTime || updated) && (
+  {(site.showReadingTime || updated) && (
     <p><small>
-      {site.showReadTime && `${readMinutes(entry)} min read`}
-      {site.showReadTime && updated && ' · '}
+      {site.showReadingTime && `${readMinutes(entry)} min read`}
+      {site.showReadingTime && updated && ' · '}
       {updated && `Updated ${day(updated)}`}
     </small></p>
   )}
@@ -46,7 +46,7 @@ const related = posts.filter((p) => p.id !== entry.id && score(p) > 0)
     </figure>
   )}
   <Content />
-  {site.showRelated !== false && related.length > 0 && (
+  {site.showRelatedArticles !== false && related.length > 0 && (
     <nav class="related" aria-label="Related articles">
       <h2>Related articles</h2>
       <ul>
@@ -54,7 +54,7 @@ const related = posts.filter((p) => p.id !== entry.id && score(p) > 0)
       </ul>
     </nav>
   )}
-  {site.showPrevNext !== false && (newer || older) && (
+  {site.showOlderAndNewerArticleLinks !== false && (newer || older) && (
     <nav class="prev-next" aria-label="More articles">
       {older && <p>← Older: <a href={urlFor.post(older.id)}>{older.data.title}</a></p>}
       {newer && <p>Newer: <a href={urlFor.post(newer.id)}>{newer.data.title}</a> →</p>}

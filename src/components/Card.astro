@@ -23,7 +23,7 @@ const hue = [...p.title].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 360;
     : <span class="pic art" style={`--h:${hue}`} />}
 <div>
   {feature && <span class="eyebrow">Featured</span>}
-  <small>{p.date}{site.showReadTime && p.minutes && ` · ${p.minutes} min read`}</small>
+  <small>{p.date}{site.showReadingTime && p.minutes && ` · ${p.minutes} min read`}</small>
   <h3>{p.title}</h3>
   <p>{p.description}</p>
 </div>

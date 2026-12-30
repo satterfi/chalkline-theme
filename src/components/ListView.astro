@@ -11,11 +11,11 @@ const { site, title, intro = '', cards, chips = [], filterable = false } = Astro
 <BaseLayout {site} {title} description={intro || undefined}>
   <div class="w">
     <h1 class="pagetitle">{title}</h1>
-    {site.showCounts && (
+    {site.showArticleCountsBesideTopics && (
       <p class="lead">{cards.length} article{cards.length === 1 ? '' : 's'}</p>
     )}
     {intro && <p class="lead">{intro}</p>}
-    <TopicChips topics={chips} showCount={site.showCounts} />
+    <TopicChips topics={chips} showCount={site.showArticleCountsBesideTopics} />
     {/* The filter box searches the full text of every article (see
         Filter.astro). The scope wrapper keeps it to the cards below,
         so the topic chips above are not hidden while typing. */}

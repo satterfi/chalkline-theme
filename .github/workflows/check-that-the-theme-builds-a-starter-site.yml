@@ -1,12 +1,12 @@
-# Build check: proves the theme still builds a site before anything is
+# Check that the theme builds a starter site before anything is
 # merged or tagged. Runs on every push and pull request. The starter site
 # is copied aside and pointed at this checkout of the theme, so the code
 # being tested is the code in the branch, not the last released tag.
-name: Build check
+name: Check that the theme builds a starter site
 # Cost: free and unlimited on a public repo (standard runner). On a
 # private repo it uses your included Actions allowance, about 1-2
 # minutes a run. To switch it off, set the repository variable
-# CHALKLINE_BUILD_CHECK to "off" (Settings > Secrets and variables >
+# CHALKLINE_CHECK_THAT_THE_THEME_BUILDS_A_STARTER_SITE to "off" (Settings > Secrets and variables >
 # Actions > Variables). See COSTS.md.
 on:
   push:
@@ -16,11 +16,11 @@ on:
 # If you push again while a run is going, cancel the older run instead
 # of paying (in minutes) for both.
 concurrency:
-  group: build-${{ github.ref }}
+  group: check-that-the-theme-builds-a-starter-site-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
-    if: vars.CHALKLINE_BUILD_CHECK != 'off'
+    if: vars.CHALKLINE_CHECK_THAT_THE_THEME_BUILDS_A_STARTER_SITE != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 10           # a hung build cannot run up minutes
     steps:
@@ -35,6 +35,8 @@ jobs:
           cd ../test-site
           npm pkg set dependencies.chalkline-theme="file:$GITHUB_WORKSPACE"
           npm install
+          sed -i "s/example.com/test-site.dev/g; s/YOUR-GITHUB-NAME/test-owner/g" src/site.json public/admin/config.yml
+          node "$GITHUB_WORKSPACE/bin/check-site-setup.mjs"
           npm run build
       # The build must produce the generated files, with the new head tags.
       - run: |

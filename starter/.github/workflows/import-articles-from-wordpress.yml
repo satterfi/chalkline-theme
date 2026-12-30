@@ -1,0 +1,18 @@
+# Chalkline stub: this file only says WHEN to run and WHAT permission
+# to grant. The real steps live in the chalkline-theme repo and update
+# automatically within v4. Do not add steps here; your own automation
+# goes in a separate custom-<something>.yml file.
+# Manual only, one time only. Commits imported articles to the
+# branch you start it from. Stops with an error if real content
+# already exists, because re-running would destroy later edits.
+name: Import articles from WordPress (one time only)
+on: workflow_dispatch
+permissions: { contents: write }
+concurrency:
+  group: import-articles-from-wordpress
+  cancel-in-progress: false
+jobs:
+  import-articles-from-wordpress:
+    uses: satterfi/chalkline-theme/.github/workflows/import-articles-from-wordpress-reusable.yml@v4
+    with:
+      branchName: ${{ github.ref_name }}

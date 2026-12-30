@@ -57,7 +57,7 @@ export async function collectPages() {
 
 // Topic chips (categories) used on several pages. The count is the
 // number of articles in the category; components show it when the
-// site's showCounts setting is true.
+// site's showArticleCountsBesideTopics setting is true.
 const topics = categories.map((c) => ({
   name: c.name,
   count: c.count,
@@ -76,7 +76,7 @@ const topics = categories.map((c) => ({
   // Carousel: any article except the featured one, newest or randomly chosen.
   
     // Carousel: only articles that are not already the featured card or in Latest.
-  const pool = ordered.slice(1 + site.homeCount);
+  const pool = ordered.slice(1 + site.latestArticleCountOnHomePage);
 
 
   
@@ -89,7 +89,7 @@ const topics = categories.map((c) => ({
     sections: h.sections,
     carousel: { title: h.carousel.title, order: h.carousel.order, cards: carouselPosts.map(toCard) },
     cloud: { title: h.tagCloud.title, tags: homeTags },
-    posts: ordered.slice(0, 1 + site.homeCount).map(toCard),
+    posts: ordered.slice(0, 1 + site.latestArticleCountOnHomePage).map(toCard),
     moreUrl: r.archive ? urlFor.archive() : null,
     tagsUrl: r.tagCloud && tags.length ? urlFor.tagCloud() : null,
   });

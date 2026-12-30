@@ -1,0 +1,58 @@
+# Central Chalkline logic. Sites call this through a thin stub;
+# editing this file updates every site on its next run (within v4).
+name: Update the Chalkline theme (central logic)
+on: workflow_call
+jobs:
+  update-the-chalkline-theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copy this site into the runner
+        uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - name: Copy the latest Chalkline v4 tools beside the site
+        uses: actions/checkout@v5
+        with: { repository: satterfi/chalkline-theme, ref: v4, path: .chalkline-theme }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Switch to the production branch and read update settings
+        id: settings
+        run: |
+          production=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/site.json','utf8')).productionBranch ?? 'main')")
+          git checkout "$production"
+          echo "productionBranch=$production" >> "$GITHUB_OUTPUT"
+      - name: Update the theme pin, settings, and scripts (never workflow files)
+        id: update
+        run: |
+          node .chalkline-theme/bin/update-the-chalkline-theme.mjs --site .
+          node -e "const r=require('./.chalkline-update-result.json'); for (const [k,v] of Object.entries(r)) if (typeof v !== 'object') console.log(k+'='+v)" >> "$GITHUB_OUTPUT"
+      - name: Stop here if updates are off or nothing changed
+        if: steps.update.outputs.themeUpdates == 'off' || steps.update.outputs.changed == 'false'
+        run: echo "No update pull request needed."
+      - name: Install, check the setup, and build before proposing anything
+        if: steps.update.outputs.themeUpdates != 'off' && steps.update.outputs.changed == 'true'
+        run: |
+          npm install
+          node .chalkline-theme/bin/check-site-setup.mjs
+          npm run build
+      - name: Open or refresh the update pull request
+        if: steps.update.outputs.themeUpdates != 'off' && steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="chalkline-theme-update-${{ steps.update.outputs.toVersion }}"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout -b "$branch"
+          git add package.json src/site.json
+          git commit -m "Update Chalkline theme to ${{ steps.update.outputs.toVersion }}"
+          git push --force-with-lease origin "$branch"
+          body=$(node -e "const r=require('./.chalkline-update-result.json'); console.log('Automatic Chalkline update '+r.fromVersion+' -> '+r.toVersion+'. Setup check and full build passed in the update run.\n\n'+r.changes.map(c=>'- '+c).join('\n'))")
+          if gh pr view "$branch" >/dev/null 2>&1; then
+            gh pr edit "$branch" --body "$body"
+          else
+            gh pr create --base "${{ steps.settings.outputs.productionBranch }}" --head "$branch" --title "Update Chalkline theme to ${{ steps.update.outputs.toVersion }}" --body "$body"
+          fi
+          if [ "${{ steps.update.outputs.themeUpdates }}" = "merge-automatically" ]; then
+            gh pr merge "$branch" --squash --auto || echo "Auto-merge was not accepted; the pull request is left open for review."
+          fi

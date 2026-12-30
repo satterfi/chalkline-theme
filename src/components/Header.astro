@@ -2,7 +2,7 @@
 const { site } = Astro.props;
 // External menu links (full https:// addresses) get an arrow and a
 // screen-reader note automatically, so labels stay clean: "LinkedIn".
-const ext = (href) => site.externalLinkArrow !== false && /^https?:\/\//.test(href);
+const ext = (href) => site.markLinksToOtherWebsitesWithArrow !== false && /^https?:\/\//.test(href);
 ---
 
 <header class="top">

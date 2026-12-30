@@ -17,12 +17,12 @@ const { site, title, intro = '', tags, topics = [] } = Astro.props;
     <div data-filter-scope>
       <Filter placeholder="Filter tags and topics…" label="Filter tags and topics" />
       <div data-filter-group>
-        <TagCloud {tags} showCount={site.showCounts} />
+        <TagCloud {tags} showCount={site.showArticleCountsBesideTopics} />
       </div>
       {topics.length > 0 && (
         <div data-filter-group>
           <h2>Topics</h2>
-          <TopicChips {topics} showCount={site.showCounts} />
+          <TopicChips {topics} showCount={site.showArticleCountsBesideTopics} />
         </div>
       )}
     </div>

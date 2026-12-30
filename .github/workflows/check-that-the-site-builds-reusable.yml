@@ -1,0 +1,26 @@
+# Central Chalkline logic. Sites call this through a thin stub;
+# editing this file updates every site on its next run (within v4).
+name: Check that the site builds (central logic)
+on: workflow_call
+jobs:
+  check-that-the-site-builds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Copy this site into the runner
+        uses: actions/checkout@v5
+      - name: Copy the latest Chalkline v4 tools beside the site
+        uses: actions/checkout@v5
+        with: { repository: satterfi/chalkline-theme, ref: v4, path: .chalkline-theme }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Install the site packages
+        run: npm install
+      - name: Check the site setup (settings, scripts, workflow stubs)
+        run: |
+          mode=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/site.json','utf8')).siteSetupCheckWarnings ?? 'warn')")
+          echo "siteSetupCheckWarnings: $mode"
+          if [ "$mode" = "off" ]; then echo "Setup check skipped by setting."; exit 0; fi
+          if [ "$mode" = "fail" ]; then node .chalkline-theme/bin/check-site-setup.mjs --strict; else node .chalkline-theme/bin/check-site-setup.mjs; fi
+      - name: Build the site (broken internal links fail here)
+        run: npm run build

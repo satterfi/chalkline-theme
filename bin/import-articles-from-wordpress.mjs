@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// WordPress importer. Run it from a site folder with:  npm run import
-// (the site's package.json maps "import" to "chalkline-import").
+// WordPress importer. Run it from a site folder with:  npm run import-articles-from-wordpress
+// (the site's package.json maps "import" to "chalkline-import-articles-from-wordpress").
 //
-// Settings come from the "import" section of the site's src/site.json:
-//   "import": {
-//     "wordpress": "https://www.example.com",        the WordPress site to read (required)
-//     "extraApiBases": ["https://www.example.com/wp2/wp-json/wp/v2/"],  other API addresses to try (optional)
-//     "pages": ["about", "contact"]                  which WordPress pages to import (optional; default all)
-//     "uploadFolders": ["/old"]                      extra folders to search for images (optional)
+// Settings come from the "wordpressImport" section of the site's src/site.json:
+//   "wordpressImport": {
+//     "wordpressSiteAddress": "https://www.example.com",        the WordPress site to read (required)
+//     "extraWordpressApiAddresses": ["https://www.example.com/wp2/wp-json/wp/v2/"],  other API addresses to try (optional)
+//     "pageSlugsToImportAsPages": ["about", "contact"]                  which WordPress pages to import (optional; default all)
+//     "extraImageUploadFolders": ["/old"]                      extra folders to search for images (optional)
 //   }
 // It writes:
 //   src/content/posts/<name>/index.md   one folder per article, images beside it
@@ -33,7 +33,7 @@ import { gfm } from 'turndown-plugin-gfm';       // adds table support
 
 // --- Read this site's settings ---------------------------------------------------
 const site = JSON.parse(await fs.readFile('src/site.json', 'utf8'));
-const cfg = site.import;
+const cfg = site.wordpressImport;
 
 // --- One-run guard: the import may replace only the starter's samples -------------
 // Sample content shipped with the starter; anything else means the import
@@ -62,9 +62,9 @@ if (real.length) {
   console.error('there. Nothing was changed.');
   process.exit(1);
 }
-if (!cfg?.wordpress) throw new Error('Add an "import": { "wordpress": "https://..." } section to src/site.json');
-const origin = new URL(cfg.wordpress).origin;               // e.g. https://www.example.com
-const host = new URL(cfg.wordpress).hostname.replace(/^www\./, ''); // e.g. example.com
+if (!cfg?.wordpressSiteAddress) throw new Error('Add an "wordpressImport": { "wordpressSiteAddress": "https://..." } section to src/site.json');
+const origin = new URL(cfg.wordpressSiteAddress).origin;               // e.g. https://www.example.com
+const host = new URL(cfg.wordpressSiteAddress).hostname.replace(/^www\./, ''); // e.g. example.com
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');  // makes text safe inside a regex
 
 // --- HTML to Markdown converter settings -------------------------------------------
@@ -88,7 +88,7 @@ const OWN = new RegExp(`https?://(?:www\\.)?${esc(host)}(?=/)`, 'g');
 
 // --- Read a list (posts or pages) from the WordPress API ----------------------------------
 async function api(route) {
-  const bases = [`${origin}/wp-json/wp/v2/`, ...(cfg.extraApiBases ?? [])];
+  const bases = [`${origin}/wp-json/wp/v2/`, ...(cfg.extraWordpressApiAddresses ?? [])];
   const failures = [];                                   // why each address failed, for the report
   for (const base of bases) {
     const out = [];
@@ -120,8 +120,8 @@ async function api(route) {
 // Old links can point to a folder that no longer exists, so also try the site root,
 // the folder of every extra API address, and any listed in "uploadFolders".
 const FOLDERS = ['',
-  ...(cfg.extraApiBases ?? []).map((u) => new URL(u).pathname.split('/wp-json')[0]),
-  ...(cfg.uploadFolders ?? [])];
+  ...(cfg.extraWordpressApiAddresses ?? []).map((u) => new URL(u).pathname.split('/wp-json')[0]),
+  ...(cfg.extraImageUploadFolders ?? [])];
 
 // Download one address. Returns null for a failure or an error page.
 async function get(url) {
@@ -194,7 +194,7 @@ async function save(dir, data, md) {
 
 // --- Posts ------------------------------------------------------------------------------------------------------
 const posts = await api('posts');
-const wanted = cfg.pages;                                // page names to import (all if unset)
+const wanted = cfg.pageSlugsToImportAsPages;                                // page names to import (all if unset)
 const allPages = await api('pages');
 
 // --- Start clean: remove everything a previous import produced ---------------------------------------------
@@ -255,7 +255,7 @@ console.log('Not checked: drafts, private posts and comments need a WordPress lo
 if (missing.length) {
   console.error(`\n${missing.length} file(s) could not be downloaded; their old links were kept:`);
   for (const u of missing) console.error(`  ${u}`);
-  console.error('Fix the addresses (see "uploadFolders") and run the import again.');
+  console.error('Fix the addresses (see "extraImageUploadFolders") and run the import again.');
   process.exit(1);                                       // fail loudly: the workflow commits nothing
 }
 console.log('All referenced files downloaded.');

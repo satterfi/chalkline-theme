@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// chalkline-new: copies the starter site into a folder.
-//   chalkline-new <folder> <domain> [github-name]
-//   for example:  chalkline-new . mysite.com your-github-name
+// chalkline-create-a-new-chalkline-site: copies the starter site into a folder.
+//   chalkline-create-a-new-chalkline-site <folder> <domain> [github-name]
+//   for example:  chalkline-create-a-new-chalkline-site . mysite.com your-github-name
 // The GitHub name fills in the web editor (public/admin/config.yml) so
 // /admin/ can save edits back to the repo. Without it, the starter keeps
 // the placeholder YOUR-GITHUB-NAME, which you replace by hand.
@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const [folder, domain, owner] = process.argv.slice(2);
 if (!folder || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(domain ?? '')) {
-  console.error('Usage: chalkline-new <folder> <domain> [github-name]   (domain like mysite.com, without www)');
+  console.error('Usage: chalkline-create-a-new-chalkline-site <folder> <domain> [github-name]   (domain like mysite.com, without www)');
   process.exit(1);
 }
 const bare = domain.toLowerCase().replace(/^www\./, '');   // mysite.com

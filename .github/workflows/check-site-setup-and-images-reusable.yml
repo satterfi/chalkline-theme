@@ -1,0 +1,35 @@
+# Central Chalkline logic. Sites call this through a thin stub;
+# editing this file updates every site on its next run (within v4).
+name: Check site setup and images (central logic)
+on: workflow_call
+jobs:
+  check-site-setup-and-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Copy this site into the runner
+        uses: actions/checkout@v5
+      - name: Copy the latest Chalkline v4 tools beside the site
+        uses: actions/checkout@v5
+        with: { repository: satterfi/chalkline-theme, ref: v4, path: .chalkline-theme }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Install the site packages
+        run: npm install
+      - name: Check the site setup (settings, scripts, workflow stubs)
+        id: setup
+        continue-on-error: true
+        run: node .chalkline-theme/bin/check-site-setup.mjs
+      - name: Report site images (unused files are listed in the summary)
+        if: always()
+        run: node .chalkline-theme/bin/report-site-images.mjs
+      - name: Make image-report.csv downloadable from this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-report
+          path: image-report.csv
+          if-no-files-found: warn
+      - name: Fail the run if the setup check found problems to fix
+        if: steps.setup.outcome == 'failure'
+        run: exit 1

@@ -41,7 +41,7 @@ const [first, ...rest] = posts; // first = featured card, rest = the "latest" gr
         {name === 'topics' && (
           <Fragment>
             <h2>Topics</h2>
-              <TopicChips {topics} showCount={site.showCounts} />
+              <TopicChips {topics} showCount={site.showArticleCountsBesideTopics} />
               {tagsUrl && <p><a href={tagsUrl}>Browse the tag cloud →</a></p>}
           </Fragment>
         )}
@@ -50,7 +50,7 @@ const [first, ...rest] = posts; // first = featured card, rest = the "latest" gr
           <Fragment>
             <h2>{cloud.title}</h2>
             
-            <TagCloud tags={cloud.tags} showCount={site.showCounts} />
+            <TagCloud tags={cloud.tags} showCount={site.showArticleCountsBesideTopics} />
             
             {tagsUrl && <p><a href={tagsUrl}>All tags →</a></p>}
           </Fragment>

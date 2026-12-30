@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Image audit: lists every image stored beside a post, so you can decide which
-// to keep, replace or delete. Run it with:  npm run images  (the site maps it to "chalkline-images")
-// It prints a summary and writes image-report.csv (open it in Excel or Sheets).
+// Report site images: lists every image stored beside an article, so you can
+// decide which to keep, replace, or delete. Run: npm run report-site-images
+// Prints unused filenames and writes image-report.csv (downloadable artifact
+// in GitHub Actions; open it in Excel or Sheets).
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
@@ -40,4 +41,11 @@ const largest = [...rows.slice(1)].sort((a, b) => b[5] - a[5]).slice(0, 5);
 console.log(`${rows.length - 1} images, ${totalMb.toFixed(1)} MB total; ${noCredit} have no image_credit note; ${unused.length} unused.`);
 console.log('Largest:');
 for (const r of largest) console.log(`  ${r[5]} KB  ${r[0]}/${r[1]}  (${r[2]})`);
+if (unused.length) { console.log('Unused images:'); for (const r of unused) console.log(`  ${r[0]}/${r[1]} (${r[5]} KB)`); }
 console.log('Details: image-report.csv');
+if (process.env.GITHUB_STEP_SUMMARY) {
+  const md = ['## Site images', '', `${rows.length - 1} images, ${totalMb.toFixed(1)} MB total; ${noCredit} have no image credit note; ${unused.length} unused.`, '',
+    ...(unused.length ? ['Unused images:', ...unused.map((r) => `- ${r[0]}/${r[1]} (${r[5]} KB)`), ''] : []),
+    'Download the image-report.csv artifact for every image.'].join('\n');
+  await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, md + '\n').catch(() => {});
+}

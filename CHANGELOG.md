@@ -1,6 +1,41 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 4.0.0 (2026-12-29)
+
+Major version because the maintenance contract changes: sites no longer
+own copies of workflow logic.
+
+### Changed
+- Site workflows are thin stubs (when to run + permission only) calling
+  reusable workflows in this repo at the moving `v4` tag. Checks and
+  tools expand centrally; sites pick expansions up on the next run.
+  Manual copying remains only for a new action or a new major version,
+  and the site setup check fails loudly naming the stub to copy.
+- Self-documenting names everywhere. "Doctor" is now the site setup
+  check; actions read "Check that the site builds", "Check site setup
+  and images", "Check links to other websites", "Import articles from
+  WordPress (one time only)", "Update the Chalkline theme". Settings,
+  scripts, commands, and files renamed to match (old names are listed
+  in the migration guide; the updater renames them preserving values).
+- site.json notes shortened to one line each; names carry the meaning.
+
+### Added
+- Weekly theme update action: newest v4.x pin, settings/scripts
+  migration, setup check + full build, then a pull request into the
+  production branch (or automatic merge / off, by `themeUpdates`).
+  Built-in GitHub token only; never touches workflow files or content.
+- `productionBranch` setting. Link fixing refuses to run on it;
+  report mode runs anywhere; the monthly run is report-only.
+- Readable link report: plain summary first, grouped by action
+  needed / automatically fixable / probably fine, article title and
+  link text, old/new addresses on separate lines, downloadable
+  link-report.md/.csv. Trivial redirects listed separately.
+- Setup-and-images check uploads image-report.csv as a downloadable
+  artifact and lists unused images in the run summary.
+- Setup check prints a PASS/WARN/FIX audit; old or unknown setting
+  names fail with the exact rename instead of silently doing nothing.
+
 ## 3.10.7 (2026-12-29)
 
 ### Fixed
