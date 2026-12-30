@@ -5,13 +5,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "import": "chalkline-import",
-    "external-links": "chalkline-external-links",
-    "images": "chalkline-images",
-    "doctor": "chalkline-doctor"
+    "check-site-setup": "chalkline-check-site-setup",
+    "report-site-images": "chalkline-report-site-images",
+    "check-links-to-other-websites": "chalkline-check-links-to-other-websites",
+    "import-articles-from-wordpress": "chalkline-import-articles-from-wordpress",
+    "update-the-chalkline-theme": "chalkline-update-the-chalkline-theme"
   },
   "dependencies": {
     "astro": "^7.5.1",
-    "chalkline-theme": "github:satterfi/chalkline-theme#v3.10.7"
+    "chalkline-theme": "github:satterfi/chalkline-theme#v4.0.0"
   }
 }
