@@ -1,3 +1,5 @@
+# branch: the branch the web editor saves to. Change it if your
+# workflow does not use a dev branch.
 backend: { name: github, repo: YOUR-GITHUB-NAME/example-com, branch: dev }
 # Required by Sveltia even though collections below keep images beside
 # each post (media_folder: '' = entry-relative). Without a top-level
