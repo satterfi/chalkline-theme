@@ -18,12 +18,12 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 // Defaults. Anything in the site's src/site.json replaces these.
 const DEFAULTS = {
   look: 'professional',         // "professional", "warm" or "accessible" (see global.css); old names still work
-  homeCount: 12,                // articles shown on the home page under the featured one
-  showCounts: true,             // show article counts beside categories and tags; set false in site.json to hide them
-  showReadTime: true,           // "4 min read" on cards and articles; set false to hide
-  showRelated: true,            // related articles under each article; set false to hide
-  relatedCount: 3,              // how many related articles to show
-  showPrevNext: true,           // older/newer article links; set false to hide           // show "4 min read" on cards and articles; set false in site.json to hide it
+  latestArticleCountOnHomePage: 12,                // articles shown on the home page under the featured one
+  showArticleCountsBesideTopics: true,             // show article counts beside categories and tags; set false in site.json to hide them
+  showReadingTime: true,           // "4 min read" on cards and articles; set false to hide
+  showRelatedArticles: true,            // related articles under each article; set false to hide
+  relatedArticleCount: 3,              // how many related articles to show
+  showOlderAndNewerArticleLinks: true,           // older/newer article links; set false to hide           // show "4 min read" on cards and articles; set false in site.json to hide it
   home: {
     // Which blocks the home page shows, top to bottom. Available: featured, topics,
     // carousel, tagCloud, latest. Keep "featured" first so it overlaps the header band.
@@ -44,10 +44,12 @@ const DEFAULTS = {
   footer: {},
   style: {},
   redirects: {},
-  internalLinkCheck: 'fail',    // internal links/assets validated at build: "fail", "warn" or "off"
-  externalLinkArrow: true,      // mark external links (menu and article text) with an arrow; set false to hide it
-  externalLinkCheck: 'warn',    // external outlink report: "warn" or "off"
-  doctorCheck: 'warn',          // doctor in Build check: "warn", "fail" or "off"
+  brokenLinksWithinThisSite: 'fail',    // internal links/assets validated at build: "fail", "warn" or "off"
+  markLinksToOtherWebsitesWithArrow: true,      // mark external links (menu and article text) with an arrow; set false to hide it
+  checkLinksToOtherWebsites: 'warn',    // external outlink report: "warn" or "off"
+  siteSetupCheckWarnings: 'warn', // setup-check warnings: "warn", "fail" or "off"
+  productionBranch: 'main',       // branch that publishes the live site
+  themeUpdates: 'pull-request',   // weekly update: "pull-request", "merge-automatically" or "off"
 };
 
 export default function chalkline(site) {
@@ -102,10 +104,10 @@ export default function chalkline(site) {
       // page) so feed readers follow it: Cloudflare reads _redirects.
       'astro:build:done': async ({ dir, logger }) => {
         await appendFile(new URL('_redirects', dir), '/feed /feed.xml 301\n');
-        // External links inside article/page text get the same arrow
-        // as menu links (externalLinkArrow). Own-domain links do not.
+        // Links to other websites inside article text get the same arrow
+        // as menu links. Own-domain links do not.
         // Done on generated HTML so it works with any Markdown setup.
-        if (config.externalLinkArrow !== false) {
+        if (config.markLinksToOtherWebsitesWithArrow !== false) {
           const root0 = fileURLToPath(dir);
           const own0 = config.url ? new URL(config.url).host : null;
           const walk0 = async (d) => {
@@ -129,8 +131,8 @@ export default function chalkline(site) {
         // Internal link check: every site-relative link and asset in the
         // generated HTML must point at a generated file. Deterministic,
         // no network. External links are NOT checked here; see
-        // bin/external-links.mjs (npm run external-links) for the outlink report.
-        if (config.internalLinkCheck === 'off') return;
+        // bin/check-links-to-other-websites.mjs for the other-websites report.
+        if (config.brokenLinksWithinThisSite === 'off') return;
         const root = fileURLToPath(dir);
         const exists = async (p) => {
           for (const c of [p, join(p, 'index.html'), `${p.replace(/\/$/, '')}.html`]) {
@@ -165,8 +167,8 @@ export default function chalkline(site) {
         };
         await walk(root);
         if (broken.length) {
-          const msg = `Internal link check: ${broken.length} broken internal link(s):\n  ${[...new Set(broken)].join('\n  ')}`;
-          if (config.internalLinkCheck === 'warn') logger.warn(msg);
+          const msg = `Broken links within this site: ${broken.length} broken internal link(s):\n  ${[...new Set(broken)].join('\n  ')}`;
+          if (config.brokenLinksWithinThisSite === 'warn') logger.warn(msg);
           else throw new Error(msg);
         }
       },
