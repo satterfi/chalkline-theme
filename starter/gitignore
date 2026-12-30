@@ -2,3 +2,7 @@ node_modules
 dist
 .astro
 image-report.csv
+.chalkline-theme/
+.chalkline-update-result.json
+link-report.md
+link-report.csv
