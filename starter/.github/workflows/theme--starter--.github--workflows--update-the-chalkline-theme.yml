@@ -1,0 +1,20 @@
+# Chalkline stub: this file only says WHEN to run and WHAT permission
+# to grant. The real steps live in the chalkline-theme repo and update
+# automatically within v4. Do not add steps here; your own automation
+# goes in a separate custom-<something>.yml file.
+# Weekly check for a newer Chalkline v4.x. Opens a pull request
+# into the production branch (site.json productionBranch), or merges
+# automatically / stays off if site.json themeUpdates says so.
+# Uses only GitHub's built-in token; no credentials to set up.
+name: Update the Chalkline theme
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # Mondays 06:00 UTC
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+concurrency:
+  group: update-the-chalkline-theme
+  cancel-in-progress: false
+jobs:
+  update-the-chalkline-theme:
+    uses: satterfi/chalkline-theme/.github/workflows/update-the-chalkline-theme-reusable.yml@v4
