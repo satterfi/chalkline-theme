@@ -1,0 +1,45 @@
+---
+
+/*
+  TopicChips.astro: category/topic links shown as chips.
+
+  Used by:
+    - Landing.astro   home-page Topics section
+    - CloudView.astro Topics section under the tag cloud
+    - ListView.astro  topic chips on the all-articles page
+
+  Props:
+    topics    list of { name, count, url }
+              name  category name shown to the visitor
+              count number of articles in that category
+              url   category page address
+
+    showCount true shows the article count in parentheses, for example
+              "Computer security (18)". False shows only the name.
+              The value comes from site.json "showArticleCountsBesideTopics" and defaults
+              to true in src/integration.mjs.
+*/
+
+const { topics = [], showCount = true } = Astro.props;
+---
+
+{topics.length > 0 && (
+  <p class="topics">
+    {topics.map((topic) => (
+      <a
+        href={topic.url}
+        data-filter-item
+
+        aria-label={
+          showCount
+            ? `${topic.name}, ${topic.count} article${topic.count === 1 ? '' : 's'}`
+            : topic.name
+        }
+      >
+        {topic.name}
+        {showCount && <span class="count">({topic.count})</span>}
+      </a>
+    ))}
+  </p>
+)}
+
