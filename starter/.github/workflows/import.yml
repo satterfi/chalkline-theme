@@ -7,7 +7,8 @@
 # Site settings belong in src/site.json, not here.
 # ============================================================
 # One-click import of the WordPress site. Run it from the Actions tab
-# (choose "Import from WordPress", then "Run workflow").
+# (choose "Import from WordPress", then "Run workflow", normally
+# on the dev branch; imported content lands on that branch).
 # ONE RUN ONLY: it replaces the starter's sample content. If real
 # content already exists it stops with an error and changes nothing,
 # because re-running would destroy every edit made since the import.
@@ -27,7 +28,6 @@ jobs:
     timeout-minutes: 15        # a hung import cannot run up minutes
     steps:
       - uses: actions/checkout@v5           # copy the repo into the job
-        with: { ref: dev }                  # imported content lands on dev
       - uses: actions/setup-node@v5         # install Node.js
         with: { node-version: 22 }
       # If the importer reports missing files it exits with an error and
@@ -37,4 +37,4 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add -A src public
-          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Import WordPress content" && git push origin HEAD:dev; fi
+          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Import WordPress content" && git push origin HEAD:${{ github.ref_name }}; fi
