@@ -1,6 +1,13 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 3.10.7 (2026-12-29)
+
+### Fixed
+- Manual workflows (external links, import, site checks) run on
+  the branch you start them from instead of hard-coded dev.
+  Commits land on that same branch.
+
 ## 3.10.6 (2026-12-29)
 
 ### Fixed
