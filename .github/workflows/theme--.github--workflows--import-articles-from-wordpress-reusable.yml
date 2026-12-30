@@ -1,0 +1,24 @@
+# Central Chalkline logic. Sites call this through a thin stub;
+# editing this file updates every site on its next run (within v4).
+name: Import articles from WordPress, one time only (central logic)
+on:
+  workflow_call:
+    inputs:
+      branchName: { type: string, required: true }
+jobs:
+  import-articles-from-wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copy this site into the runner
+        uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Import articles from WordPress (stops if real content exists)
+        run: npm install && npm run import-articles-from-wordpress
+      - name: Commit the imported articles to this branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A src public
+          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Import articles from WordPress" && git push origin "HEAD:${{ inputs.branchName }}"; fi

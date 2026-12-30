@@ -1,0 +1,40 @@
+# Central Chalkline logic. Sites call this through a thin stub;
+# editing this file updates every site on its next run (within v4).
+name: Check links to other websites (central logic)
+on:
+  workflow_call:
+    inputs:
+      whatToDo: { type: string, required: true }
+      branchName: { type: string, required: true }
+jobs:
+  check-links-to-other-websites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Copy this site into the runner
+        uses: actions/checkout@v5
+      - name: Copy the latest Chalkline v4 tools beside the site
+        uses: actions/checkout@v5
+        with: { repository: satterfi/chalkline-theme, ref: v4, path: .chalkline-theme }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Report only - check links, change nothing
+        if: inputs.whatToDo == 'report-only'
+        run: node .chalkline-theme/bin/check-links-to-other-websites.mjs --branch "${{ inputs.branchName }}"
+      - name: Fix links and commit to this branch (refuses on production)
+        if: inputs.whatToDo == 'fix-and-commit-to-this-branch'
+        run: |
+          node .chalkline-theme/bin/check-links-to-other-websites.mjs --fix --branch "${{ inputs.branchName }}"
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A src
+          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Fix links to other websites: update moved, unlink dead" && git push origin "HEAD:${{ inputs.branchName }}"; fi
+      - name: Make the link report downloadable from this run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: |
+            link-report.md
+            link-report.csv
+          if-no-files-found: warn
