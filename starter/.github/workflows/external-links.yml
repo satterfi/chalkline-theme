@@ -10,7 +10,8 @@
 # month, and manually from the Actions tab ("External links" > Run).
 # Report mode lists dead/moved/unverified outlinks in the run log.
 # Fix mode (manual only) updates moved links to their new address and
-# unlinks dead links, committing to dev for your review. Unverified
+# unlinks dead links, committing to the branch you run it from
+# (normally dev) for your review. Unverified
 # links (blocked checker) are never touched. Internal links are
 # checked at build time instead (internalLinkCheck in src/site.json).
 # Cost: about a minute monthly on a standard runner. Free/unlimited on
@@ -24,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: report (preview) or fix (update moved, unlink dead, commit to dev)
+        description: report (preview) or fix (update moved, unlink dead, commit to this branch)
         type: choice
         options: [report, fix]
         default: report
@@ -35,7 +36,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-        with: { ref: dev }
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm install
@@ -47,4 +47,4 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
           git add -A src
-          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Fix external links: update moved, unlink dead" && git push origin HEAD:dev; fi
+          if git diff --cached --quiet; then echo "Nothing to commit."; else git commit -m "Fix external links: update moved, unlink dead" && git push origin HEAD:${{ github.ref_name }}; fi
