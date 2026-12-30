@@ -1,0 +1,16 @@
+# Chalkline stub: this file only says WHEN to run and WHAT permission
+# to grant. The real steps live in the chalkline-theme repo and update
+# automatically within v4. Do not add steps here; your own automation
+# goes in a separate custom-<something>.yml file.
+# Runs on every push and pull request. Read-only; changes nothing.
+# Off switch: repository variable CHALKLINE_CHECK_THAT_THE_SITE_BUILDS=off.
+name: Check that the site builds
+on: [push, pull_request]
+permissions: { contents: read }
+concurrency:
+  group: check-that-the-site-builds-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check-that-the-site-builds:
+    if: vars.CHALKLINE_CHECK_THAT_THE_SITE_BUILDS != 'off'
+    uses: satterfi/chalkline-theme/.github/workflows/check-that-the-site-builds-reusable.yml@v4

@@ -1,0 +1,29 @@
+# Chalkline stub: this file only says WHEN to run and WHAT permission
+# to grant. The real steps live in the chalkline-theme repo and update
+# automatically within v4. Do not add steps here; your own automation
+# goes in a separate custom-<something>.yml file.
+# Monthly report-only run, plus a manual button. Report mode changes
+# nothing and may run on any branch. Fix mode commits link fixes to
+# the branch you start it from and refuses to run on the production
+# branch (site.json productionBranch).
+name: Check links to other websites
+on:
+  schedule:
+    - cron: '0 6 1 * *'   # 06:00 UTC on the 1st of each month, report only
+  workflow_dispatch:
+    inputs:
+      whatToDo:
+        description: Report only, or fix links and commit to this branch?
+        type: choice
+        options: [report-only, fix-and-commit-to-this-branch]
+        default: report-only
+permissions: { contents: write }
+concurrency:
+  group: check-links-to-other-websites-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check-links-to-other-websites:
+    uses: satterfi/chalkline-theme/.github/workflows/check-links-to-other-websites-reusable.yml@v4
+    with:
+      whatToDo: ${{ github.event_name == 'schedule' && 'report-only' || inputs.whatToDo }}
+      branchName: ${{ github.ref_name }}
