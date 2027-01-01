@@ -19,6 +19,7 @@
     "chalkline-create-a-new-chalkline-site": "./bin/create-a-new-chalkline-site.mjs",
     "chalkline-import-articles-from-wordpress": "./bin/import-articles-from-wordpress.mjs",
     "chalkline-report-site-images": "./bin/report-site-images.mjs",
+    "chalkline-create-posts-index": "./bin/create-posts-index.mjs",
     "chalkline-check-links-to-other-websites": "./bin/check-links-to-other-websites.mjs",
     "chalkline-check-site-setup": "./bin/check-site-setup.mjs",
     "chalkline-update-the-chalkline-theme": "./bin/update-the-chalkline-theme.mjs"

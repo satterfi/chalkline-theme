@@ -7,6 +7,7 @@
     "build": "astro build",
     "check-site-setup": "chalkline-check-site-setup",
     "report-site-images": "chalkline-report-site-images",
+    "create-posts-index": "chalkline-create-posts-index",
     "check-links-to-other-websites": "chalkline-check-links-to-other-websites",
     "import-articles-from-wordpress": "chalkline-import-articles-from-wordpress",
     "update-the-chalkline-theme": "chalkline-update-the-chalkline-theme"
