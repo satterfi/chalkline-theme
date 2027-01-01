@@ -119,7 +119,7 @@ Style variables: --cols --page --gap --bg --card --ink --soft --hero --on --acce
 
 ## Actions: thin stubs in the site, real logic in the theme
 
-Each site carries five tiny workflow files in `.github/workflows/`. A stub only
+Each site carries six tiny workflow files in `.github/workflows/`. A stub only
 says **when** to run and **what permission** to grant; the real steps live in
 this theme repo as reusable workflows and are fetched fresh on every run from
 the moving `v4` tag. Improving a check here improves every site on its next
@@ -139,6 +139,11 @@ site setup check fails loudly and names the one stub file to copy.
   downloadable (`link-report.md` / `.csv`) with a plain summary first.
 - **Import articles from WordPress (one time only)** — manual; commits imported
   articles to the branch you start it from; stops if real content exists.
+- **Update posts index** — when an article changes, and manual. Regenerates
+  `POSTS.md` (every article: date, folder, updated date, draft/published,
+  words) and `DRAFTS.md` (unfinished articles only) at the site root and
+  commits them, so drafts are easy to find and stale articles easy to scan.
+  Generated files; do not edit them by hand.
 - **Update the Chalkline theme** — weekly. Finds the newest v4.x, updates the
   pin/settings/scripts, runs the setup check and a full build, then opens a
   pull request into `productionBranch`. `themeUpdates` in `src/site.json`:
@@ -146,13 +151,14 @@ site setup check fails loudly and names the one stub file to copy.
   GitHub's built-in token — no credentials to create or share. It never
   creates or changes workflow files, content, or custom files.
 
-Forking the theme? Change `satterfi/chalkline-theme` in the five stubs (and
+Forking the theme? Change `satterfi/chalkline-theme` in the six stubs (and
 the package pin) to your fork; that owner name is the one place it appears.
 
 ## Tools (run from a site folder)
 - `chalkline-create-a-new-chalkline-site <folder> <domain> [github-name]` copies the starter.
 - `npm run check-site-setup` — PASS/WARN/FIX audit with exact remedies.
 - `npm run report-site-images` — every article image, size, credit, unused list.
+- `npm run create-posts-index` — regenerate POSTS.md and DRAFTS.md.
 - `npm run check-links-to-other-websites` — report; add `-- --fix` on a
   non-production branch to update moved and unlink dead links.
 - `npm run import-articles-from-wordpress` — one-time WordPress import.

@@ -57,6 +57,7 @@ export const REQUIRED_WORKFLOW_STUBS = [
   'check-links-to-other-websites.yml',
   'import-articles-from-wordpress.yml',
   'update-the-chalkline-theme.yml',
+  'update-posts-index.yml',
 ];
 export const OLD_WORKFLOW_FILES = [
   'build-check.yml', 'external-links.yml', 'import.yml', 'site-checks.yml',
@@ -68,6 +69,7 @@ export const REQUIRED_NPM_SCRIPTS = {
   'check-links-to-other-websites': 'chalkline-check-links-to-other-websites',
   'import-articles-from-wordpress': 'chalkline-import-articles-from-wordpress',
   'update-the-chalkline-theme': 'chalkline-update-the-chalkline-theme',
+  'create-posts-index': 'chalkline-create-posts-index',
 };
 export const OLD_NPM_SCRIPTS = {
   doctor: 'check-site-setup',
