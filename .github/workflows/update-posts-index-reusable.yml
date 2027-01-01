@@ -1,0 +1,29 @@
+# Central Chalkline logic. Sites call this through a thin stub;
+# editing this file updates every site on its next run (within v4).
+name: Update posts index (central logic)
+on: workflow_call
+jobs:
+  update-posts-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Copy this site into the runner
+        uses: actions/checkout@v5
+      - name: Copy the latest Chalkline v4 tools beside the site
+        uses: actions/checkout@v5
+        with: { repository: satterfi/chalkline-theme, ref: v4, path: .chalkline-theme }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Regenerate POSTS.md and DRAFTS.md from the articles
+        run: node .chalkline-theme/bin/create-posts-index.mjs
+      - name: Commit the index files if they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add POSTS.md DRAFTS.md
+          if git diff --cached --quiet; then
+            echo "Posts index already up to date."
+          else
+            git commit -m "Update posts index (POSTS.md and DRAFTS.md)"
+            git push
+          fi
