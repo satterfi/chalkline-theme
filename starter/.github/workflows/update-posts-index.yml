@@ -1,0 +1,20 @@
+# Chalkline stub: this file only says WHEN to run and WHAT permission
+# to grant. The real steps live in the chalkline-theme repo and update
+# automatically within v4. Do not add steps here; your own automation
+# goes in a separate custom-<something>.yml file.
+# Runs when an article changes, and manually (Actions tab > Run
+# workflow). Regenerates POSTS.md and DRAFTS.md at the site root and
+# commits them, so drafts are easy to find and stale articles are
+# easy to scan. The index files themselves do not trigger this.
+name: Update posts index
+on:
+  workflow_dispatch:
+  push:
+    paths: ['src/content/posts/**']
+permissions: { contents: write }
+concurrency:
+  group: update-posts-index
+  cancel-in-progress: true
+jobs:
+  update-posts-index:
+    uses: satterfi/chalkline-theme/.github/workflows/update-posts-index-reusable.yml@v4
