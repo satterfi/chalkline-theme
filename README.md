@@ -37,7 +37,7 @@ Cloudflare. The commands run on any computer with Node 22.12 or newer and Git, o
 
 ```bash
 # Copy the starter into this folder and fill in your domain
-npx --yes --package=github:satterfi/chalkline-theme#v4.0.0 chalkline-create-a-new-chalkline-site . mysite.com your-github-name
+npx --yes --package=github:satterfi/chalkline-theme#v4.1.0 chalkline-create-a-new-chalkline-site . mysite.com your-github-name
 # Install, then check that the site builds
 npm install && npm run build
 # Save to main, then create the dev branch for your edits
