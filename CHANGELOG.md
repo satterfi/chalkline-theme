@@ -1,6 +1,18 @@
 <!-- What changed in each version of chalkline-theme, and how. Newest goes on top. -->
 # Changelog
 
+## 4.1.0 (2027-01-01)
+
+### Added
+- Generated posts index: the new Update posts index action regenerates
+  POSTS.md (every article: date, title, folder, updated date,
+  draft/published, words) and DRAFTS.md (unfinished articles only) at
+  the site root whenever an article changes, so drafts are easy to find
+  and stale articles are easy to scan. Generated files; do not edit by
+  hand. Existing sites: copy the one new stub
+  .github/workflows/update-posts-index.yml from starter/ (the site
+  setup check names it) and add the create-posts-index script.
+
 ## 4.0.0 (2026-12-29)
 
 Major version because the maintenance contract changes: sites no longer
